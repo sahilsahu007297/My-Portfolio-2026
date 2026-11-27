@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-pnpm run format -- "$@"
+npx --yes oxfmt@0.2.0 "$@"

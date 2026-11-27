@@ -1,0 +1,750 @@
+.sea-preloader{position:fixed;inset:0;z-index:1000;background:#fff;display:grid;place-items:center;transition:transform 1.35s cubic-bezier(.76,0,.24,1),visibility 0s 1.35s;pointer-events:all}
+.sea-preloader.is-ready{transform:translateY(-102%);visibility:hidden;pointer-events:none}
+.sea-preloader svg{width:66px;height:80px;fill:none;stroke:#17363e;stroke-width:5;stroke-linecap:round;stroke-dasharray:240;animation:signature 1.6s ease-in-out infinite alternate}
+.sea-preloader .mark-fine{stroke-width:.65;opacity:.5}
+@keyframes signature{from{stroke-dashoffset:240;opacity:.3}to{stroke-dashoffset:0;opacity:1}}
+.hero .hero-far{inset:42% 0 -12%;z-index:1;transform:none;mask-image:linear-gradient(transparent,#000 2%)}
+.hero .water-name{z-index:3;transform:none}
+.hero .water-name canvas{transform:translateY(-100%)}
+.hero.scene-ready .water-name canvas{animation:monument-arrival 2.2s 2.7s both cubic-bezier(.45,0,.35,1)}
+.hero .hero-vessel{z-index:4;transform:translateX(115%)}
+.hero.scene-ready .hero-vessel{animation:ship-arrival 4.1s 1.05s both cubic-bezier(.22,.5,.26,1)}
+.hero .vessel-bob{animation:ocean-buoyancy 8s ease-in-out infinite}
+.sea-depth{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+.scene-ready .sea-depth{animation:depth-reveal 2s 1.4s both}
+.sea-depth>svg{width:100%;height:100%}
+.escort{position:absolute;height:auto;filter:saturate(.6);opacity:.65}
+.escort-far{width:15%;left:69%;top:45%;opacity:.4}
+.escort-near{width:24%;left:-8%;top:68%;z-index:1;filter:brightness(.65) saturate(.65)}
+.surface-contact{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.hero-bottom{opacity:0;animation:depth-reveal 1s 6s both}
+.hero .role,.hero .location,.gallery-heading>p,.bay-labels,.journey-caption>.eyebrow,.introduction-curtain>.eyebrow,.intro-foot{display:none}
+.motion span{display:none}.motion{right:24px!important;min-width:36px;min-height:36px;display:grid;place-items:center}
+@keyframes depth-reveal{from{opacity:0}to{opacity:1}}
+@keyframes ship-arrival{0%{transform:translate(115%,1%)}75%{transform:translate(2%,.5%)}88%{transform:translate(-.3%,.8%)}100%{transform:translate(0,0)}}
+@keyframes monument-arrival{0%{transform:translateY(-100%)}75%{transform:translateY(0)}84%{transform:translateY(.8%)}100%{transform:translateY(0)}}
+.paused .hero *{animation-play-state:paused!important}
+@media(max-width:700px){.hero .hero-far{inset:42% 0 -12%}.escort-near{width:40%;left:-17%;top:77%}.escort-far{width:23%;left:78%;top:49%}.sea-preloader svg{width:54px}}
+@media(prefers-reduced-motion:reduce){.sea-preloader{transition:none}.sea-preloader svg{animation:none}.hero.scene-ready .water-name canvas,.hero.scene-ready .hero-vessel{animation:none;transform:none}.scene-ready .sea-depth,.hero-bottom{animation:none;opacity:1}}
+.motion{top:auto!important;bottom:22px!important;width:38px;height:38px;padding:0}
+@media(max-width:700px){.hero .hero-vessel{inset:auto -35% 9%;height:auto;aspect-ratio:1672/941}.hero .hero-bottom{bottom:4%}}
+
+/* One shared horizon anchors the lettering, hull and distant silhouettes. */
+.hero{container-type:inline-size}
+.hero .hero-far{inset:58% 0 -12%;mask-image:linear-gradient(transparent,#000 1.2%)}
+.hero .hero-vessel{inset:auto;left:11%;top:calc(59% - 36.43cqw);width:78%;height:43.89cqw;aspect-ratio:1672/941;transform:translateX(-100vw)}
+.hero.scene-ready .hero-vessel{animation:ship-arrival 5.4s 1.05s both cubic-bezier(.18,.32,.24,1)}
+@keyframes ship-arrival{from{transform:translateX(-100vw)}to{transform:translateX(0)}}
+@keyframes monument-arrival{0%{transform:translateY(-100%)}82%{transform:translateY(0)}92%{transform:translateY(.15%)}100%{transform:translateY(0)}}
+.escort-far{width:5%;left:78%;top:calc(58.4% - 2.34cqw);opacity:.27}
+.escort-near{width:6%;left:9%;top:calc(59% - 2.8cqw);opacity:.35;filter:saturate(.3)}
+.hero .flight-traffic{display:none}
+@media(max-width:700px){.hero .hero-far{inset:58% 0 -12%}.hero .hero-vessel{inset:auto;left:-7%;top:calc(59.5% - 53.25cqw);width:114%;height:64.16cqw}.escort-far{width:8%;left:85%;top:calc(58.4% - 3.74cqw)}.escort-near{width:8%;left:3%;top:calc(59% - 3.74cqw)}}
+@media(prefers-reduced-motion:reduce){.hero.scene-ready .hero-vessel{animation:none;transform:none}}
+
+.hero-monogram{position:absolute;left:3.5%;top:30px;width:42px;height:42px;z-index:7;color:#17363e;display:block}
+.sahil-monogram{width:100%;height:100%;stroke:currentColor;stroke-width:4;stroke-linejoin:miter;stroke-linecap:square}
+.sahil-monogram .monogram-accent{stroke-width:1.2;opacity:.65}
+.sahil-monogram .monogram-axis{stroke-width:1.2;opacity:.4}
+.sea-preloader .sahil-monogram{width:64px;height:64px;stroke-width:4;stroke-dasharray:none;animation:none;overflow:visible}
+.sea-preloader .monogram-primary{stroke-dasharray:190;animation:monogram-draw 1.8s cubic-bezier(.45,0,.2,1) infinite alternate}
+@keyframes monogram-draw{from{stroke-dashoffset:190;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
+.hero .flight-traffic{display:block;opacity:0}
+.hero.scene-ready .flight-traffic{animation:flight-reveal .6s 6.5s forwards}
+@keyframes flight-reveal{to{opacity:1}}
+.journey-shade{display:none}
+.journey-camera .journey-caption{left:var(--caption-x,520px);top:592px;bottom:auto;width:380px;z-index:1;color:#eee9d9;text-shadow:0 1px 1px #0005;transform:rotate(-.6deg);transform-origin:0 0;pointer-events:none;mix-blend-mode:screen}
+.journey-camera .journey-caption h2{font-family:Display,Impact,sans-serif;text-transform:uppercase;font-size:38px;line-height:1;letter-spacing:.035em;font-weight:400;margin:0 0 9px;max-width:none}
+.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:13px;line-height:1.4;max-width:355px;margin:0;color:#e4e3d9}
+@media(max-width:700px){.hero-monogram{left:6%;top:24px;width:34px;height:34px}.journey-camera .journey-caption{width:330px}.journey-camera .journey-caption h2{font-size:34px}.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:14px;max-width:310px}}
+@media(prefers-reduced-motion:reduce){.sea-preloader .monogram-primary{animation:none}.hero .flight-traffic{display:none}}
+.journey-camera .journey-caption{top:582px;width:380px}
+.journey-camera .journey-caption h2{font-size:28px;margin-bottom:7px}
+.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:11px;line-height:1.35;max-width:350px}
+@media(max-width:700px){.journey-camera .journey-caption{width:330px}.journey-camera .journey-caption h2{font-size:28px}.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:12px;max-width:320px}}
+.raptor-flyover{--cover:0}
+.raptor-formation{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+.raptor-formation img{position:absolute;width:40vw;max-width:none;height:auto;left:var(--x);top:var(--y);transform:translate(-50%,-50%);filter:drop-shadow(-20px 35px 12px #00152288)}
+.formation-cover{position:absolute;inset:0;background:#8b969d;opacity:var(--cover)}
+.journey-camera .journey-caption{left:240px;top:575px;width:1200px;transform:none;mix-blend-mode:normal;text-shadow:0 1px 2px #0008}
+.journey-camera .journey-caption h2{font-size:66px;white-space:nowrap;letter-spacing:.025em;line-height:1;margin:6px 0 8px}
+.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:17px;line-height:1.35;max-width:1100px;color:#fff}
+.runway-step{font:600 13px/1 Arial,sans-serif;letter-spacing:.2em;color:#f8d788}
+.journey-controls{left:4%;right:4%;bottom:4%;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.journey-controls button{width:auto;height:auto;min-height:64px;padding:10px 12px;text-align:left;border-top:2px solid #ffffff40;background:#092631db;color:#e2eeee;border-radius:0 0 4px 4px}
+.journey-controls button[aria-pressed=true]{border-color:#f4d18a;background:#254653}
+.journey-controls .step-number{display:block;width:auto;height:auto;background:none;font-size:11px;color:#e6c489;margin-bottom:6px}
+.journey-controls .step-label{display:block;width:auto;height:auto;background:none;font-size:12px;line-height:1.3}
+@media(max-width:700px){.raptor-formation img{width:60vw}.journey-camera .journey-caption{left:570px;width:540px;top:575px}.journey-camera .journey-caption h2{font-size:48px;white-space:normal;max-width:540px}.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:17px;max-width:530px}.journey-controls{grid-template-columns:repeat(3,1fr);gap:7px;bottom:4%}.journey-controls button{min-height:64px;padding:8px}.journey-controls .step-label{font-size:10px}.runway-step{font-size:13px}}
+.raptor-formation img{width:29vw}
+.journey-controls button[aria-pressed=true] span{background:none;color:#fff}
+.journey-controls button[aria-pressed=true] .step-number{color:#f4d18a}
+.journey-camera .journey-caption{top:560px}
+.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:16px}
+@media(max-width:700px){.raptor-formation img{width:43vw}.journey-camera .journey-caption{top:555px}.journey-camera .journey-caption h2{font-size:42px}.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:16px}}
+/* Independent translate composes with the existing entrance transforms. */
+.hero .water-name{translate:0 calc(var(--scroll) * .16px);will-change:translate}
+.hero .hero-far{translate:0 calc(var(--scroll) * .08px);will-change:translate}
+.hero .sea-depth{translate:0 calc(var(--scroll) * .10px)}
+.hero .hero-vessel{translate:0 calc(var(--scroll) * -.09px);will-change:translate,transform}
+.hero .hero-sky{translate:0 calc(var(--scroll) * .04px)}
+.sahil-monogram.reference-monogram{stroke:none;fill:none}
+.sea-preloader .reference-monogram{width:68px;height:68px;stroke:none;animation:seal-breathe 1.8s ease-in-out infinite}
+@keyframes seal-breathe{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
+.raptor-unit{position:absolute;left:var(--x);top:var(--y);width:max(48vw,65vh);aspect-ratio:1.5;transform:translate(-50%,-50%);filter:drop-shadow(18px 20px 8px #00152266)}
+.raptor-formation .raptor-unit img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform:scaleX(-1) rotate(32deg);filter:none}
+.raptor-burner{position:absolute;left:81%;top:46%;width:38%;height:3%;border-radius:50%;background:linear-gradient(90deg,#fff 0%,#b3e8ff 13%,#5d9effbb 38%,#eeae7355 70%,transparent);filter:blur(1px) drop-shadow(0 0 5px #7ac8ff);transform-origin:left;animation:raptor-thrust .14s ease-in-out infinite alternate;animation-delay:var(--burn)}
+.raptor-burner.second{top:53%}
+@keyframes raptor-thrust{from{transform:scaleX(.85);opacity:.8}to{transform:scaleX(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .water-name,.hero .hero-far,.hero .hero-vessel,.hero .sea-depth,.hero .hero-sky{translate:none}.sea-preloader .reference-monogram,.raptor-burner{animation:none}}
+.raptor-burner{z-index:2;pointer-events:none}
+/* A cut-through signature: the reference S without its badge or flourishes. */
+.hero-monogram{width:28px;height:46px;top:25px}
+.sahil-monogram.signature-monogram{width:100%;height:100%;stroke:none;overflow:visible}
+.sea-preloader .signature-monogram{width:43px;height:72px;stroke:none;stroke-dasharray:none;animation:signature-light 2.4s ease-in-out infinite}
+@keyframes signature-light{0%,100%{opacity:.5;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.2)}}
+@media(max-width:700px){.hero-monogram{width:24px;height:40px;top:23px}}
+@media(prefers-reduced-motion:reduce){.sea-preloader .signature-monogram{animation:none}}
+/* Photographic cloud plate dissolves into the live ocean's atmospheric horizon. */
+.hero .hero-sky{inset:-3% -3% 0;background:#deedf3}
+.hero .hero-sky::before{content:'';position:absolute;inset:0 0 36%;background:url('/assets/marine-sky.png') center top/cover no-repeat;opacity:.8;mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%);filter:saturate(.7)}
+@media(max-width:700px){.hero .hero-sky::before{background-position:42% top;opacity:.72}}
+/* Shared sea/ship travel keeps the hull grounded; lettering rises independently. */
+.hero .water-name{translate:0 calc(var(--scroll) * -.23px);filter:drop-shadow(1px 1px 0 #45616a) drop-shadow(2px 2px 0 #27444e)}
+.hero .hero-far,.hero .hero-vessel{translate:0 calc(var(--scroll) * .11px)}
+.hero .sea-depth{translate:0 calc(var(--scroll) * .08px)}
+.hero .hero-ship{filter:drop-shadow(0 2px 1px #12323d44)}
+.journey-camera .journey-caption{left:var(--caption-x);top:580px;width:620px;transform:none}
+.journey-camera .journey-caption h2{font-size:40px;white-space:normal;max-width:620px;line-height:1.03}
+.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:15px;max-width:600px;line-height:1.35}
+.journey-camera[data-overview=true] .journey-caption h2{font-size:76px;white-space:nowrap}
+.raptor-unit{width:20vw;filter:drop-shadow(12px 18px 7px #00152255)}
+.raptor-burner{width:25%;opacity:.8}
+.passion.flyover-preview .gallery-sticky{clip-path:inset(0 0 0 var(--fleet-reveal,0%))}
+@media(max-width:700px){.journey-camera .journey-caption{left:var(--caption-x);width:450px;top:580px}.journey-camera .journey-caption h2{font-size:31px;max-width:450px}.journey-camera .journey-caption>p:last-child:not(.eyebrow){font-size:14px;max-width:440px}.journey-camera[data-overview=true] .journey-caption h2{font-size:60px}.raptor-unit{width:23vw}}
+@media(prefers-reduced-motion:reduce){.hero .water-name,.hero .hero-far,.hero .hero-vessel,.hero .sea-depth{translate:none}.passion.flyover-preview .gallery-sticky{clip-path:none}}
+/* The horizon opens like a lens into the introduction, entirely scroll-driven. */
+.hero-scroll{position:relative;height:200svh;z-index:1;pointer-events:none}
+.hero-scroll .hero{position:sticky;top:0;height:100svh;translate:0 var(--hold,0px);pointer-events:auto;transform-origin:50% 58%}
+.hero-scroll .hero .hero-far{scale:calc(1 + var(--dive,0)*.16);transform-origin:50% 0}
+.hero-scroll .hero .hero-vessel{scale:calc(1 + var(--dive,0)*.16);transform-origin:50% 83%}
+.hero-scroll .hero .hero-sky{filter:blur(calc(var(--dive,0)*2px))}
+.hero-scroll .hero .hero-bottom,.hero-scroll .hero .hero-monogram{opacity:calc(1 - var(--dive,0)*2)}
+.journey{z-index:2}
+.journey-entry .journey-stage{position:fixed;inset:0;height:100svh;clip-path:ellipse(var(--iris-x) var(--iris-y) at 50% 58%);z-index:8}
+.journey-entry .introduction-curtain{background:#f9fcfc}
+.journey-entry .introduction-curtain h2{transform:perspective(1200px) translateY(calc((1 - var(--entry))*70px)) rotateX(calc((1 - var(--entry))*9deg));filter:blur(calc((1 - var(--entry))*2px));transform-origin:50% 65%}
+.hero-scroll-reduced{height:100svh}
+.hero-scroll-reduced .hero{position:relative;translate:none}
+@media(prefers-reduced-motion:reduce){.hero-scroll .hero .hero-far,.hero-scroll .hero .hero-vessel{scale:1}.journey-entry .journey-stage{position:sticky;clip-path:none}.journey-entry .introduction-curtain h2{transform:none;filter:none}}
+.journey.journey-entry{background:transparent}
+.hero-scroll .hero .hero-sky{inset:-18% -3% 0}
+.hero-scroll .hero .hero-sky::before{inset:0 0 36%;background-position:center bottom}
+/* Stable sticky hero: remove scroll compensation and competing scale origins. */
+.hero-scroll .hero{translate:none}
+.hero-scroll:not(.hero-scroll-reduced)+.journey{margin-top:-100svh}
+.hero-scroll .hero .hero-far,.hero-scroll .hero .hero-vessel{scale:1}
+.hero-scroll .hero .hero-sky{filter:none}
+.hero .vessel-bob{animation:none}
+.hero-scroll .hero .hero-bottom,.hero-scroll .hero .hero-monogram{opacity:calc(1 - var(--dive,0))}
+/* White opens from the horizontal center; words enter only after it fills the view. */
+.journey-entry .journey-stage{clip-path:inset(var(--split,50%) 0);}
+.journey .introduction-curtain{background:#fff}
+.journey .introduction-curtain h2{opacity:var(--intro-rise,0);transform:translateY(calc((1 - var(--intro-rise,0))*70px));filter:none;will-change:transform,opacity}
+.passion.flyover-preview .gallery-sticky{clip-path:none;opacity:var(--fleet-opacity,0)}
+@media(prefers-reduced-motion:reduce){.hero-scroll:not(.hero-scroll-reduced)+.journey{margin-top:0}.journey .introduction-curtain h2{opacity:1;transform:none}.passion.flyover-preview .gallery-sticky{opacity:1}}
+
+/* Give the title its own rise before the seam opens across the cleared horizon. */
+.hero-scroll{height:260svh}
+.hero-scroll-reduced{height:100svh}
+.journey-entry .journey-stage{clip-path:inset(var(--split-top,48%) 0 var(--split-bottom,52%) 0)}
+@media(prefers-reduced-motion:reduce){.journey-entry .journey-stage{clip-path:none}}
+
+/* Both planes use the same photograph and horizon so snow, trees and shore align. */
+.hero-scroll .hero,.hero-scroll .hero .hero-sky {background:#e7f0f4}
+.hero-scroll .hero .hero-sky::before {display:none}
+.hero .dream-title {
+  top:calc(17% - var(--dive,0)*9%); left:4%; width:92%; height:clamp(132px,34svh,420px);
+  transform:scale(calc(1 - var(--dive,0)*.78),calc(1 - var(--dive,0)*.84));
+  transform-origin:center top; mix-blend-mode:normal; z-index:1;
+}
+.dream-title svg {mask-image:linear-gradient(#000 74%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.68) 92%,rgba(0,0,0,.32) 100%);display:block;width:100%;height:100%;overflow:visible}
+.dream-title text {font:180px Display,Impact,sans-serif;fill:#000;letter-spacing:0}
+.fjord-photo {
+  position:absolute;inset:0;pointer-events:none;
+  translate:0 calc(var(--scroll)*.27px);
+}
+.fjord-photo img {
+  position:absolute;left:50%;bottom:42%;width:max(100%,82svh);height:auto;max-width:none;
+  transform:translate(-50%,18.5%); filter:brightness(1.17) saturate(.8);
+  mask-image:linear-gradient(to bottom,transparent,#000 21%,#000 82%,transparent 99%);
+}
+.fjord-distance {z-index:0}
+.fjord-shore {z-index:3}
+.fjord-shore img {
+  clip-path:polygon(0 47%,3% 48%,6% 44%,9% 44%,14% 48%,18% 50%,22% 52%,25% 52%,31% 58%,34% 60%,40% 61%,45% 60%,49% 63%,53% 69%,56% 64%,59% 67%,63% 67%,67% 63%,71% 61%,75% 57%,79% 49%,84% 42%,88% 37%,92% 35%,95% 32%,100% 30%,100% 100%,0 100%);
+}
+.hero-scroll .hero .hero-far,.hero-scroll .hero .hero-vessel,.hero-scroll .hero .sea-depth {translate:0 calc(var(--scroll)*.27px)}
+.hero-scroll .hero .hero-far {z-index:2;filter:none}
+.hero .hero-vessel {left:7%;width:86%;height:51.5cqw;top:calc(59% - 42.75cqw)}
+.hero .hero-ship {filter:drop-shadow(0 2px 1px #192d39aa)}
+.hero-monogram {color:#234250}
+.distant-launches {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.distant-launches i {position:absolute;left:75%;top:15%;width:2px;height:2px;background:#fff4db;border-radius:50%;box-shadow:0 0 4px #ffe0b8;transform:rotate(38deg);animation:distant-ascent 31s linear infinite}
+.distant-launches i::after {content:"";position:absolute;top:2px;left:-1px;width:4px;height:clamp(24px,5vw,74px);background:linear-gradient(#e0d4be99,transparent);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(.5px)}
+.distant-launches i+i {left:21%;top:16%;animation-delay:-18s;animation-duration:43s}
+@keyframes distant-ascent {0%{opacity:0;transform:translate(-2vw,4vh) rotate(38deg)}15%,80%{opacity:.8}100%{opacity:0;transform:translate(6vw,-10vh) rotate(38deg)}}
+.journey.journey-entry .journey-stage {clip-path:none;opacity:var(--intro-rise)}
+.journey .introduction-curtain h2 {transform:translateY(calc((1 - var(--intro-rise,0))*22svh))}
+@media(max-width:700px){
+  .hero .hero-vessel{left:-11%;width:122%;height:76cqw;top:calc(59.5% - 63.08cqw)}
+  .hero .dream-title{height:27svh;top:calc(27% - var(--dive,0)*16%)}
+}
+@media(prefers-reduced-motion:reduce){.distant-launches i{animation:none}.journey .introduction-curtain h2{transform:none}}
+@media(min-width:701px){
+  .hero .dream-title {left:10%;width:80%;height:clamp(128px,29svh,360px);top:calc(11% - var(--dive,0)*4%)}
+}
+
+.hero-scroll .hero {background:white;--landscape:1;--paragraph:0}
+.hero-scroll:not(.hero-scroll-reduced)+.journey {margin-top:0}
+.hero-scroll {height:280svh}
+.hero-intro-anchor {position:absolute;top:148svh}
+.hero-corners {position:absolute;inset:clamp(18px,3vh,36px) 4% auto;display:flex;align-items:center;justify-content:space-between;z-index:8}
+.hero-corners a {font:600 clamp(16px,1.5vw,22px)/1 Body,sans-serif;letter-spacing:-.035em;color:#193b48;text-decoration:none}
+.resume-glass,.hero .role {border-radius:999px;border:1px solid #f5ffffb5;backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px #fff9,0 3px 12px #284e591a}
+.resume-glass {padding:10px 23px;background:linear-gradient(145deg,#ddf5f2cc,#87b7bfab);color:#163e49;font:600 14px Body,sans-serif;opacity:1}
+.hero .dream-title {left:5%;width:90%;height:38svh;top:calc(18% - var(--dive)*14%);transform:scale(calc(1 - var(--dive)*.79),calc(1 - var(--dive)*.87))}
+.hero .fjord-photo img {bottom:30%;width:max(110%,86svh)}
+.hero-scroll .hero .hero-far {top:70%}
+.hero .hero-vessel {top:calc(71% - 42.75cqw)}
+.hero-scroll .hero .sea-depth {margin-top:12svh}
+.hero-scroll .hero :is(.fjord-photo,.hero-far,.hero-vessel,.sea-depth,.hero-sky,.distant-launches,.surface-contact) {opacity:var(--landscape)}
+.hero-scroll .hero :is(.fjord-photo,.hero-far,.hero-vessel,.sea-depth,.distant-launches) {translate:0 calc(var(--scroll)*.16px)}
+.hero-scroll .hero .hero-bottom {animation:none;opacity:var(--landscape)}
+.hero .hero-intro {position:absolute;z-index:6;top:50%;left:50%;width:min(82%,1040px);margin:0;text-align:center;font:400 clamp(25px,3.25vw,54px)/1.24 Body,sans-serif;letter-spacing:-.035em;color:#193743;opacity:var(--paragraph);transform:translate(-50%,calc(-50% + (1 - var(--paragraph))*26svh));pointer-events:none}
+.journey:not(.journey-reduced){height:695svh}
+.journey .workflow-anchor {top:0}
+@media(max-width:700px){
+  .hero .dream-title {top:calc(27% - var(--dive)*17%);height:32svh}
+  .hero .hero-vessel {top:calc(71.5% - 63.08cqw)}
+}
+.hero-scroll-reduced {height:auto}
+.hero-scroll-reduced .hero {overflow:visible;margin-bottom:55svh}
+.hero-scroll-reduced .hero-intro {top:127svh;opacity:1;transform:translate(-50%,-50%)}
+.hero-scroll-reduced .hero-intro-anchor {top:100svh}
+.hero-intro {text-wrap:balance}
+.intro-readable {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.intro-word {white-space:nowrap}
+.intro-flight {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .hero .hero-intro {opacity:clamp(0,calc(var(--paragraph)*8),1);transform:translate(-50%,-50%)}
+  .intro-word span {opacity:clamp(.21,calc((var(--paragraph)*(var(--letters) + 4) - var(--letter))/4),1)}
+  .intro-flight {display:block;position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;
+    opacity:clamp(0,calc(var(--paragraph)*3),.52);filter:blur(.9px);
+    overflow:visible}
+}
+.journey-reduced .journey-stage {display:none}
+
+.hero-scroll .hero.scene-ready .sea-depth,
+.hero-scroll .hero .hero-vessel {animation:none;transform:none}
+
+/* Midday light washes the far peaks while the nearer shoreline retains detail. */
+.hero-scroll .hero .hero-sky {background:linear-gradient(#cce8f6 0%,#fff9df 57%,#eff7f7 76%)}
+.hero .fjord-photo img {bottom:26%;filter:brightness(1.2) saturate(.94);mask-image:linear-gradient(transparent,#0009 29%,#000 50%,#000 82%,transparent 99%)}
+.hero-scroll .hero .hero-far {top:74%}
+.hero .hero-vessel {top:calc(75% - 42.75cqw)}
+.hero-scroll .hero .sea-depth {margin-top:16svh}
+.hero .fjord-shore::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 29% 12% at 50% 68%,#fff2d43b,transparent);
+}
+.hero .hero-ship {filter:contrast(1.07) saturate(1.04) drop-shadow(0 1px 1px #29445366)}
+.hero .dream-title {
+  left:9%;width:82%;height:55svh;top:calc(19% - var(--dive)*11%);
+  transform:scale(calc(1 - var(--dive)*.78),calc(1 - var(--dive)*.90));
+}
+.solar-disc {
+  position:absolute;z-index:1;left:50%;top:calc(5svh - var(--dive)*2.8svh);
+  width:clamp(46px,8svh,86px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  transform:translateX(-50%) scale(calc(1 - var(--dive)*.66));transform-origin:center top;
+  background:radial-gradient(circle at 46% 42%,#fffef0 38%,#fff1a6 77%,#ffe68e);
+  box-shadow:0 0 12px 4px #fff6c4,0 0 45px 13px #fff3bcb0,0 0 90px 38px #fff3c05e;
+}
+.hero .distant-launches {z-index:1}
+.distant-launches i {width:3px;height:3px;background:#fff8da;box-shadow:0 0 3px 1px #e7b981}
+.distant-launches i::after {
+  width:7px;left:-2px;height:clamp(44px,6vw,94px);background:linear-gradient(#fff5df,#f8f8f4ce 32%,#cfdae05c 74%,transparent);
+  clip-path:polygon(43% 0,57% 0,62% 24%,70% 40%,68% 51%,82% 64%,85% 80%,100% 100%,0 100%,18% 75%,25% 55%,31% 47%,34% 25%);
+  filter:drop-shadow(1px 0 1px #788c99);
+}
+@media(max-width:700px){
+  .hero .hero-vessel {top:calc(75.5% - 63.08cqw)}
+  .hero .dream-title {left:5%;width:90%;height:46svh;top:calc(23% - var(--dive)*12%)}
+}
+
+/* Both layers share a single photograph so the ridgeline can cross the title. */
+.hero .fjord-photo {background:url('/assets/sunlit-inlet.jpg') center / 100% 100% no-repeat}
+
+.hero .fjord-shore::after {display:none}
+.hero-scroll .hero .hero-far {top:79%;bottom:0}
+.hero .ocean-horizon {background:transparent;opacity:.28}
+.hero .hero-vessel {left:15%;width:70%;height:93svh;top:calc(82.4% - 77.19svh)}
+.hero-scroll .hero .sea-depth {margin-top:21svh}
+.hero .dream-title {left:8.7%;width:83.4%;top:calc(19.4% - var(--dive)*11%);height:44svh}
+@media(max-width:700px){
+  .hero .hero-vessel {left:-6%;width:112%;height:68cqw;top:calc(82.4% - 56.44cqw)}
+  .hero .dream-title {left:4%;width:92%;height:33svh;top:calc(29% - var(--dive)*12%)}
+}
+
+.hero .role {display:block;top:13%;transform:translateY(-20%);width:max-content;padding:.48em 1em;margin:0;background:linear-gradient(115deg,#e2fff4aa,#e8e4ff99 52%,#ffe9cfaa);color:#102737;font:600 clamp(12px,1.15vw,20px)/1.2 Body,sans-serif;letter-spacing:.2em;opacity:var(--landscape)}
+.hero .hero-bottom {bottom:4%}
+.hero .location {display:block;margin:4.5svh 0 0;font-weight:600}
+.hero .hero-corners {left:3.5%;right:3.5%}
+.hero .hero-corners a {font-weight:400;letter-spacing:0}
+
+/* The cloud plate stays pinned throughout the sticky hero. */
+.inlet-sky {position:absolute;inset:0;background:linear-gradient(#a7cee9,#fbe4ce 60%,#f7eddf)}
+.inlet-sky::before {content:"";position:absolute;inset:0;background:url('/assets/sunlit-inlet.jpg') center / 100% 100%;mask-image:radial-gradient(ellipse 62% 60% at 50% 0%,#000 79%,transparent 100%),linear-gradient(#000 29%,transparent 38%);}
+.hero-scroll .hero .fjord-distance {
+  z-index:2;
+  background-image:url("/assets/inlet-ridgeline.webp");
+  translate:none;
+  transform:translate3d(0,calc(var(--scroll,0)*.27px),0);
+  will-change:transform;
+}
+.hero .fjord-shore {clip-path:polygon(0 43%,5% 46%,10% 51%,17% 59%,24% 65%,32% 71%,41% 75%,50% 79.3%,60% 75%,70% 70%,79% 62%,86% 55%,94% 47%,100% 43%,100% 100%,0 100%)}
+.hero-scroll .hero .fjord-shore {background-image:url("/assets/inlet-ridgeline.webp");translate:none;transform:translate3d(0,calc(var(--scroll,0)*.52px),0);will-change:transform}
+.hero .inlet-water {z-index:2;clip-path:inset(79.3% 0 0)}
+.hero-scroll .hero :is(.inlet-water,.hero-far,.hero-vessel,.sea-depth) {translate:0 calc(var(--scroll)*.52px)}
+.hero .fjord-shore {z-index:2}
+.hero .ocean-horizon {opacity:.43}
+
+.hero {
+  --hero-ink: #102c40;
+  --hero-tide: #007c80;
+}
+.dream-title text { fill: inherit; }
+.hero .role {
+  color: #07393f;
+  border-color: rgb(218 255 250 / 80%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 65%), transparent 46%),
+              color-mix(in srgb, var(--hero-tide) 32%, rgb(220 255 249 / 62%));
+  backdrop-filter: blur(14px) saturate(135%);
+  box-shadow: inset 0 1px 1px #fffd, inset 0 -1px 2px #007c8040, 0 3px 12px #102c4024;
+}
+
+.hero .dream-title.launch-title {left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:var(--landscape)}
+.launch-title svg {mask-image:none}
+.launch-title text {font-size:196px}
+.hero .inlet-sky::before {filter:saturate(1.45) contrast(1.15)}
+.hero .role {left:6.6%;top:17%;color:white;background:#12476475;letter-spacing:.22em}
+.hero .hero-corners a {color:white}
+@media(max-aspect-ratio:1/1){
+  .hero .dream-title.launch-title {top:16%;height:62%}
+  .hero .role {top:24%}
+}
+
+/* Keep the photographed sun and the texture of its reflected path. */
+.hero .inlet-sky {
+  background:linear-gradient(#176590 10%,#367fa8 40%,#ebcbaa 72%);
+}
+.hero .inlet-sky::before {
+  filter:saturate(1.1) contrast(1.06) brightness(.9);
+}
+.hero .inlet-sky::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 13%,#28618a36 31%,#325f7a2a 48%,transparent 68%),radial-gradient(ellipse at 49.6% 13%,#dbc9ad12 3%,#32678b28 24%,#196e9930 44%,#10537e80 84%);
+  mix-blend-mode:multiply;
+}
+.hero .inlet-water {filter:saturate(1.08) contrast(1.05) brightness(.96)}
+.hero .inlet-water::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 16% 100% at 49.6% 86%,transparent 22%,#164d7236 68%,#12466755 100%);
+  mix-blend-mode:multiply;
+}
+.hero .ocean-horizon {opacity:.28}
+.hero .role {
+  font:600 clamp(11px,.85vw,14px)/1.2 Body,sans-serif;
+  letter-spacing:.09em;padding:.58em .95em;color:#16384a;
+  background:linear-gradient(125deg,#eef3ffdd,#b4cce1b8);
+  border-color:#f2f6ffb3;backdrop-filter:blur(12px) saturate(120%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .vapor-wisp {animation:vapor-drift 5s ease-in-out infinite alternate}
+  @keyframes vapor-drift {to {transform:translateY(var(--drift))}}
+}
+@media(prefers-reduced-motion:no-preference){
+  .launch-puff {animation:puff-form .22s ease-out var(--birth) backwards}
+  .launch-puff:nth-child(4n) {animation:puff-form .22s ease-out var(--birth) backwards,vapor-drift 5s ease-in-out var(--birth) infinite alternate}
+  @keyframes puff-form {from {opacity:0} to {opacity:1}}
+}
+
+.hero .inlet-sky::before {
+  background:url("/assets/inlet-sky.webp") center top / 100% 68% no-repeat;
+}
+.inlet-sun {
+  position:absolute;left:49.56%;top:12.30%;translate:-50% -50%;
+  width:clamp(25px,5.5vmin,56px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 44% 40%,#fff9df,#ffedb6);
+  box-shadow:0 0 9px 3px #ffe6a487,0 0 24px 8px #ffc67655;
+}
+.hero .role::before {
+  content:"";display:inline-block;width:.49em;height:.49em;margin-right:.62em;
+  border-radius:50%;vertical-align:.12em;background:#fff000;box-shadow:0 0 5px #ffd72a;
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero .role::before {animation:live-light 1.9s ease-in-out infinite alternate}
+  .thruster-flame {animation:thruster-flicker .14s ease-in-out infinite alternate}
+  @keyframes live-light {to {opacity:.42}}
+  @keyframes thruster-flicker {to {transform:scale(.82,1.12)}}
+}
+
+.flyby-aircraft {position:absolute;left:50%;top:50%;pointer-events:none;will-change:transform}
+.flyby-aircraft img {display:block;width:100%;height:auto;transform:scaleX(-1) rotate(32deg);filter:drop-shadow(-3px 6px 4px #102a3a40)}
+.flyby-aircraft:nth-last-child(1) img {filter:drop-shadow(-8px 14px 8px #102a3a52)}
+.passion.flyover-preview .gallery-sticky {will-change:opacity;pointer-events:none}
+.gallery-section .gallery-heading h2 {
+  display:inline-block;text-transform:uppercase;letter-spacing:-.015em;
+  font-family:Display,Impact,sans-serif;font-weight:normal;font-style:normal;
+  color:#143953;
+}
+@supports (background-clip:text) {
+  .gallery-section .gallery-heading h2 {
+    background:radial-gradient(ellipse 112% 160% at 2% -68%,#174762 60%,#194c61 70%,#dca72c 70.5%,#f2c14e 77%,#0d3047 77.6%);
+    background-clip:text;color:transparent;
+  }
+  .passion .gallery-heading h2 {
+    background-image:radial-gradient(ellipse 105% 145% at 93% -50%,#303657 68%,#467584 69%,#50a69b 79%,#173b49 80%);
+  }
+}
+
+.gallery-section .gallery-heading {background:transparent;padding:0}
+.gallery-section .gallery-heading h2 {display:block;background:none;margin:0;filter:drop-shadow(0 2px 2px #0c273e55)}
+.gallery-heading svg {display:block;width:clamp(160px,28vw,490px);height:auto;overflow:visible}
+.gallery-heading svg text {font:80px Display,Impact,sans-serif;letter-spacing:0}
+.flyby-aircraft img {filter:contrast(1.14) drop-shadow(-4px 8px 4px #15263666)}
+.passion.flyover-preview .gallery-sticky {opacity:1;will-change:mask-image;mask-image:linear-gradient(97deg,transparent calc(var(--switch-edge,110%) - 7%),black calc(var(--switch-edge,110%) + 7%))}
+.contact-final.coast-footer {
+  box-sizing:border-box;width:100%;height:100svh;min-height:0;padding:0;
+  display:grid;grid-template: minmax(0,1.3fr) minmax(0,1fr) / minmax(0,1fr);
+  justify-content:stretch;background:white;color:#102a3b;
+}
+.coast-film {position:relative;overflow:hidden}
+.coast-film video {position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+.coast-film::after {content:"";position:absolute;inset:auto 0 0;height:10%;background:linear-gradient(transparent,white)}
+.coast-contact {min-height:0;display:grid;grid-template:auto minmax(0,1fr) / minmax(0,1fr);gap:1svh}
+.coast-details {
+  margin:0 clamp(5px,2.8vw,56px);display:flex;align-items:center;
+  gap:clamp(6px,2.4vw,44px);white-space:nowrap;
+  font:500 clamp(12px,1vw,17px)/1.3 Body,Arial,sans-serif;color:#183448;
+}
+.coast-signature {display:inline-flex;align-items:center;gap:.65em;margin-right:auto}
+.coast-signature b {font:900 1.65em/1 Arial,sans-serif;letter-spacing:-.08em}
+.coast-signature span,.coast-email {color:#596f7b}
+.coast-details a {display:inline-flex;align-items:center;min-height:44px;color:inherit}
+@media(max-width:550px){
+  .coast-details {margin-inline:1vw;justify-content:space-between;gap:.5vw;font-size:clamp(9px,2.65vw,13px)}
+  .coast-signature {margin-right:0;gap:.32em}
+}
+.contact-headline {grid-row:2;margin:0;position:relative;min-height:0;letter-spacing:normal}
+.contact-headline svg {position:absolute;inset:1.5px;width:calc(100% - 3px);height:calc(100% - 3px);display:block}
+
+.contact-headline text {font:100px Display,Impact,sans-serif;fill:#102a3b}
+.coast-contact .contact-final-row {border-color:#18344830;color:#183448;padding-top:1svh;gap:clamp(6px,2vw,32px);font-size:clamp(11px,1.65vmin,18px)}
+.coast-contact .contact-final-row a,.coast-contact .contact-pending {color:inherit}
+@media(max-width:700px){.coast-film video {width:168%;left:-34%}.contact-final.coast-footer {grid-template-rows:minmax(0,1.65fr) minmax(0,1fr)}}
+
+.gallery-section .gallery-heading {
+  left:5%; top:7%; padding:0; width:max-content; max-width:90%; background:transparent;
+}
+.gallery-section .gallery-heading h2 {filter:none}
+.gallery-heading svg {width:clamp(235px,40vw,650px)}
+.gallery-heading .heading-rocket {offset-path:path("M 0 87 Q 175 87 350 9");opacity:0}
+.heading-smoke {opacity:0}
+.launched .heading-rocket {animation:work-launch 2.8s linear both}
+.launched .heading-smoke {animation:work-vapor 2.8s linear both}
+@keyframes work-launch {0%{offset-distance:0%;opacity:0}4%,91%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes work-vapor {0%{clip-path:inset(0 100% 0 0);opacity:0}8%,72%{opacity:.95}100%{clip-path:inset(0);opacity:1}}
+.gallery-scene .floor-index button {background:#1c261f;color:white;border-color:#18211b}
+.gallery-scene .floor-index button[aria-current=true] {color:#fff000}
+.gallery-scene .project-link {background:#faf6e8;color:#122026;border:1px solid #182327;overflow:hidden}
+.gallery-scene .project-link > img {border:none;min-height:0;flex:1;object-fit:cover;object-position:center}
+.gallery-scene .project-caption {position:relative;flex:0 0 auto;justify-content:flex-start;gap:clamp(6px,1vw,16px);padding:clamp(6px,.8vw,14px);background:#faf6e8;border-top:1px solid #182327}
+.project-caption .project-number {align-self:stretch;display:grid;align-content:center;border-right:1px dashed #66716d;padding-right:.7em;margin:0;font:italic clamp(16px,2.2vw,36px)/1 Georgia,serif}
+.gallery-scene .project-caption h3 {font:500 clamp(16px,1.7vw,30px)/1 Body,Arial,sans-serif;letter-spacing:-.045em}
+.gallery-scene .project-caption p {color:#354239;font:500 clamp(9px,.7vw,12px)/1.25 monospace;letter-spacing:.04em}
+.gallery-scene .project-arrow {margin-left:auto;align-self:center;font-size:20px}
+.passion .project-caption {background:#17272a;color:#fff9e8}
+.passion .project-caption p,.passion .project-number {color:#dceba9}
+.passion .project-caption small {margin-top:3px;color:#e0e1d7}
+@media(prefers-reduced-motion:reduce){
+  .gallery-scene.launched::after {animation:none;clip-path:none}
+  .launched .heading-smoke {animation:none;opacity:1}.launched .heading-rocket {display:none}
+}
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+  .ocean-portfolio main>.domains {position:sticky;top:calc(100svh - 270svh)}
+  .ocean-portfolio main>.gallery-section {position:sticky;top:var(--gallery-pin,0px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .heading-smoke,.gallery-heading .heading-rocket{animation:none}
+  .gallery-heading .heading-rocket{offset-distance:100%}
+}
+.ocean-portfolio main > .gallery-section ~ section:not(.gallery-section),
+.ocean-portfolio main > .gallery-section ~ footer {position:relative;z-index:2}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .ocean-portfolio main>.free-gallery {position:sticky;top:min(0px,calc(100svh - 700px))}
+}
+
+.intro-rocket {offset-path:path("M70 350 Q540 290 872 55");offset-distance:calc(var(--paragraph)*100%)}
+.intro-contrail {stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--paragraph))}
+@media(prefers-reduced-motion:no-preference){
+  .ocean-portfolio main > :is(.hero-scroll,.journey,.domains,.portfolio-collection,.personal-statement,footer):nth-child(n) {position:sticky;top:var(--panel-pin,0px)}
+  .ocean-portfolio main > :is(.journey,.domains,.portfolio-collection,.personal-statement,footer)::before {pointer-events:none}
+  .ocean-portfolio main > :is(.journey,.domains,.portfolio-collection,.personal-statement,footer) {z-index:2}
+  .ocean-portfolio main > .gallery-section {z-index:2}
+
+}
+
+.gallery-scene .project-link {background:#161619;border:1px solid #575452;color:#f7f3ec}
+.gallery-scene .project-link > img {width:100%;object-fit:cover;object-position:center 48%}
+.gallery-scene .project-caption {display:grid;justify-content:stretch;justify-items:center;text-align:center;gap:3px;padding:clamp(6px,.65vw,12px) 4%;background:#161619;color:#f8f5ee;border-top:1px solid #504d49}
+.card-product {font:600 clamp(9px,.65vw,12px)/1.15 Body,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e3bb97}
+.gallery-scene .project-caption h3 {margin:0;font:italic 400 clamp(17px,1.75vw,30px)/1 Editorial,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.gallery-scene .project-caption p {margin:0;font:400 clamp(10px,.8vw,14px)/1.25 Body,sans-serif;color:#d6d1ca;text-transform:none;letter-spacing:0;text-wrap:balance}
+.editorial-page .detail-question,.editorial-page .detail-question + .detail-intro {text-align:center;margin-inline:auto}
+
+@media(prefers-reduced-motion:no-preference){
+  .gallery-section.passion {
+    margin-top:-100vh;
+    clip-path:inset(0 0 0 var(--sweep-edge,100%));
+  }
+}
+
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .ocean-portfolio main>.free-gallery {top:var(--gallery-pin,0px)}
+  .gallery-section.featured {margin-bottom:100vh}
+  .gallery-section.passion .gallery-sticky {position:sticky;top:0}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title-drop {animation: hero-title-land 1.15s cubic-bezier(.32,.02,.16,1) both}
+  @keyframes hero-title-land {
+    from {transform:translateY(-640px)}
+    to {transform:translateY(0)}
+  }
+}
+
+.gallery-scene .project-link.project-cover {
+  height:auto;
+  max-height:100%;
+  aspect-ratio:3 / 2;
+  margin-block:auto;
+  border:0;
+  background:#101010;
+}
+.project-slot:has(.project-cover) {display:flex;align-items:center}
+.gallery-scene .project-cover > img {height:100%;object-fit:contain}
+
+/* The seams and fasteners travel with each plate, inside a fixed hull opening. */
+.gallery-scene .gallery-viewport {
+  background:#222a2d;
+  box-shadow:inset 0 2px 3px #101518,0 1px 0 #a7aba5;
+  mask-image:linear-gradient(to right,transparent,#000 1.4%,#000 98.6%,transparent);
+}
+.gallery-scene .project-slot {
+  position:relative;
+  background:
+    radial-gradient(circle at 8px 6px,#a6aca6 0 1px,#273034 1.5px 2px,transparent 2.5px),
+    radial-gradient(circle at 8px calc(100% - 6px),#89918c 0 1px,#263035 1.5px 2px,transparent 2.5px),
+    linear-gradient(90deg,#141b1e,#586164 1px,#323a3c 3px,transparent 4px),
+    linear-gradient(#697174 0,#333c40 3px,#273034 12px,#30383b 50%,#242c2e calc(100% - 9px),#596266 calc(100% - 2px),#242b2e);
+}
+.gallery-scene .project-cover {position:relative;box-shadow:0 1px 0 #86908b66,0 0 0 2px #171c1d}
+.free-gallery .gallery-viewport {scroll-snap-type:none;overscroll-behavior-x:contain}
+.project-original {display:block;width:100%;height:auto;margin:0 0 2rem}
+
+/* Anchor the ship and live water to the photographed shoreline at every crop. */
+.hero-landscape {
+  --fjord-water-height:max(13svh,7.32vw);
+}
+.alpine-panorama {
+  position:absolute;
+  inset:0;
+  background:#456173 url("/assets/alpine-dawn.webp") center bottom / cover no-repeat;
+}
+[data-theme=dark] .alpine-panorama {
+  background-image:linear-gradient(180deg,#080b134a,transparent 65%,#05081033),
+    url("/assets/alpine-night.webp");
+}
+.hero-scroll .hero .hero-far {
+  top:calc(100% - var(--fjord-water-height));
+  mask-image:linear-gradient(transparent,#000a 44%,#000);
+}
+.hero-scroll .hero .hero-vessel {
+  top:calc(100% - var(--fjord-water-height) + 2svh - 77.19svh);
+}
+@media (max-width:700px) {
+  .alpine-panorama {background-position:43% bottom}
+  .hero-scroll .hero .hero-vessel {
+    top:calc(100% - var(--fjord-water-height) + 2svh - 56.44cqw);
+  }
+}
+
+.hero .hero-title-layer {
+  mask:url("/assets/fjord-sky-mask.svg") center bottom / cover no-repeat;
+}
+.hero .hero-title-layer .fixed-launch-title svg {
+  transform-origin:50% 35%;
+  transform:translateY(calc(5% * (1 - var(--dive,0)))) scale(calc(.78 + .22 * var(--dive,0)),calc(.74 + .26 * var(--dive,0)));
+}
+@media (max-width:700px) {
+  .hero .hero-title-layer {mask-position:43% bottom}
+  .hero .hero-title-layer .fixed-launch-title svg {transform:translateY(9%) scale(.95,.82)}
+}
+
+.hull-gate {
+  position:absolute;z-index:3;left:50%;top:53%;translate:-50% -50%;
+  width:min(75%,80svh);aspect-ratio:1.56;
+  padding:clamp(5px,.65vw,12px);
+  background:linear-gradient(165deg,#a8b2b5,#49535a 5%,#161d23 35%,#677177 88%,#a0a8a9);
+  border:1px solid #242c31;border-radius:5px;
+  box-shadow:0 8px 18px #080d13aa,inset 0 1px 1px #d4dade;
+}
+.hull-gate::before,.hull-gate::after {
+  content:"";position:absolute;left:50%;translate:-50% 0;width:100vw;height:5px;
+  background:linear-gradient(#acb5b3,#343d42 35%,#141b20 65%,#778288);
+  box-shadow:0 2px 3px #10151988;pointer-events:none;
+}
+.hull-gate::before {top:-3px}
+.hull-gate::after {bottom:-3px}
+.gallery-section .hull-gate .gallery-viewport {
+  position:relative;inset:auto;width:100%;height:100%;border:0;mask:none;
+  background:#151b1e;box-shadow:0 0 0 1px #0b1014;transform:none;
+}
+.gallery-section .hull-gate .project-slot {
+  flex:0 0 100%;padding:clamp(8px,1.2vw,18px) clamp(15px,2vw,34px);
+  box-sizing:border-box;border-inline:3px ridge #566068;
+  background:
+    radial-gradient(circle at 8px 10px,#c0c7c9 0 1px,#354047 2px,#10161a 3px,transparent 4px) left top / 100% 33.33% repeat-y,
+    repeating-linear-gradient(176deg,#ffffff04 0 1px,transparent 1px 4px),
+    linear-gradient(112deg,#515b60,#293136 24%,#384046 70%,#596166);
+}
+.gallery-section .hull-gate .project-cover {
+  width:100%;height:100%;max-height:none;aspect-ratio:auto;
+  box-shadow:0 0 0 2px #151b1e,0 2px 3px #a0a6a766;
+}
+.gallery-section .hull-gate .project-cover img {object-fit:contain;animation:none}
+.free-gallery .hull-gate .gallery-viewport {scroll-snap-type:x mandatory;scrollbar-width:none}
+@media(max-width:700px) {
+  .hull-gate {width:90%;top:55%;aspect-ratio:1.38}
+}
+.gallery-section .gallery-scene .scene-plate {
+  left:0;width:100%;height:100%;object-fit:fill;filter:brightness(.9);
+}
+.gallery-section .gallery-scene .gallery-heading {
+  top:19%;left:50%;translate:-50% 0;color:#ffe5c8;text-align:center;
+}
+.gallery-section .gallery-scene .gallery-heading h2 {
+  font:350 clamp(21px,2.2vw,36px)/1.1 "Segoe UI",Arial,sans-serif;
+  color:inherit;letter-spacing:-.025em;text-transform:none;white-space:nowrap;
+}
+.gallery-section .hull-gate {top:53%;width:min(66%,73svh);box-shadow:inset 0 1px 2px #858078,0 3px 6px #080808}
+.hull-gate::before,.hull-gate::after {width:104%}
+.repair-sparks {position:absolute;width:180px;height:155px;right:-152px;bottom:-127px;pointer-events:none;z-index:5}
+@media(max-width:700px){
+  .gallery-section .gallery-scene .scene-plate {width:136%;left:-18%}
+  .gallery-section .hull-gate {width:85%}
+  .gallery-section .gallery-scene .gallery-heading {top:28%}
+}
+[data-theme=dark] .hero .hero-ship {visibility:hidden}
+[data-theme=dark] .alpine-panorama::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:inherit;background-position:inherit;
+  mask-image:linear-gradient(to top,#000 0%,#0009 6%,transparent 11%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-theme=dark] .alpine-panorama::after {animation:harbor-reflection 3.8s ease-in-out infinite alternate}
+  @keyframes harbor-reflection {
+    from {opacity:.18;transform:scaleX(1.002)}
+    to {opacity:.73;transform:translateY(1px) scaleX(1.009);filter:brightness(1.18)}
+  }
+}
+.gallery-scene>.repair-sparks {left:calc(8.1% - 28px);top:calc(63.3% - 28px);right:auto;bottom:auto}
+@media(max-width:700px) and (orientation:portrait) {
+  [data-theme=dark] .alpine-panorama {background:#070609 url("/assets/alpine-night-portrait.webp") center bottom / cover no-repeat}
+  .gallery-section .gallery-scene .scene-plate {width:100%;left:0}
+  .gallery-section .hull-gate {top:49%;width:81%}
+  .gallery-scene>.repair-sparks {left:calc(7% - 28px);top:calc(67.5% - 28px)}
+}
+.hero-landscape[data-ready=false] > :not(.valley-panorama) {visibility:hidden}
+html:has(#arrival:not([hidden])) .theme-switch {visibility:hidden}
+.night-cloudbank {display:none}
+[data-theme=dark] .night-cloudbank {
+  display:block;position:absolute;inset:0;pointer-events:none;
+  background:url("/assets/alpine-dawn.webp") center bottom / cover;
+  background-color:#a34640;background-blend-mode:multiply;filter:brightness(.82);
+  mix-blend-mode:screen;opacity:.62;
+  mask-image:radial-gradient(ellipse 32% 30% at 22% 22%,black 16%,transparent 90%),radial-gradient(ellipse 28% 29% at 86% 25%,black 10%,transparent 88%);
+}
+@media(max-width:700px) and (orientation:portrait){
+  [data-theme=dark] .night-cloudbank {background-size:auto 65%;background-position:34% top;background-repeat:no-repeat;mask-image:radial-gradient(ellipse 78% 31% at 5% 17%,#000b,transparent 94%)}
+}
+.fjord-flight {position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fjord-flight img {
+  position:absolute;left:-14vw;top:64%;width:clamp(30px,5.5vw,90px);height:auto;
+  animation:fjord-flyby 22s linear infinite both;transform-origin:center;
+}
+.fjord-flight img+img {top:61%;width:clamp(20px,3.7vw,58px);animation-delay:1.1s}
+[data-theme=dark] .fjord-flight img {filter:sepia(.8) saturate(1.4) hue-rotate(324deg) brightness(.52) drop-shadow(0 .5px 0 #e19781)}
+@keyframes fjord-flyby {
+  0%,12% {transform:translate(0,6vh) rotate(15deg) scale(.74);opacity:0}
+  16% {opacity:.88}
+  61% {opacity:.88}
+  66%,100% {transform:translate(126vw,-30vh) rotate(11deg) scale(1.05);opacity:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-landscape[data-ready=true] :is(.hero-corners,.role,.hero-bottom) {animation:hero-chrome-arrive .8s .3s backwards}
+  @keyframes hero-chrome-arrive {from {opacity:0;translate:0 6px}}
+}
+[data-theme=dark] .journey .journey-stage .overhead-carrier {filter:grayscale(.76) sepia(.52) saturate(1.65) hue-rotate(320deg) brightness(.52) contrast(1.13)}
+[data-theme=dark] .journey .journey-stage::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 85% 14%,#ff4c292d,transparent 53%),linear-gradient(120deg,#04050c35,transparent 56%,#51120d2e);
+  mix-blend-mode:screen;
+}
+.opening-landscape {display:none}
+[data-theme=dark] .opening-landscape {
+  display:block;position:absolute;inset:0;pointer-events:none;
+  background:#100708 url("/assets/fjord-opening.webp") center bottom / cover no-repeat;
+  opacity:0;transition:opacity 1s ease-out;
+}
+[data-theme=dark] .hero-landscape[data-ready=false] .opening-landscape {opacity:1}
+@media(prefers-reduced-motion:reduce){.opening-landscape {display:none!important}}
+
+.valley-panorama {
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#071b2e60,transparent 52%),url("/assets/valley-jet-day.webp") center / cover no-repeat;
+}
+[data-theme=dark] .valley-panorama {
+  background-image:linear-gradient(180deg,#17030730,transparent 50%),url("/assets/valley-jet-night.webp");
+}
+.hero .hero-title-layer {mask:none}
+.hero .hero-title-layer .fixed-launch-title svg {
+  transform-origin:50% 38%;
+  transform:translateY(calc(-13% * (1 - var(--dive,0)))) scale(calc(.66 + .34 * var(--dive,0)));
+}
+.hero .hero-title-layer .hero-title-drop {fill:#fff9ef}
+@media(max-aspect-ratio:1/1) {
+  .hero .hero-title-layer .fixed-launch-title svg {
+    transform:translateY(calc(-23% * (1 - var(--dive,0)))) scale(.92);
+  }
+  .hero .role {top:8%}
+  .valley-panorama {background-image:linear-gradient(180deg,#12213560,transparent 46%),url("/assets/valley-jet-day.webp")}
+}
+@media(prefers-reduced-motion:reduce) {
+  .journey-reduced .journey-stage {display:block;height:min(65svh,55vw);min-height:240px}
+  .journey-reduced .river-port {inset:0;width:100%;height:100%;transform:none!important}
+  .journey-reduced .journey-camera {left:50%;top:50%;width:min(30%,450px);height:auto;aspect-ratio:1672/941;translate:-50% -50%;transform:none!important}
+  .journey-reduced .overhead-carrier {width:100%;height:100%}
+  .journey-reduced :is(.launch-cable,.launch-jet,.deck-marshaller,.ocean-canvas) {display:none}
+}

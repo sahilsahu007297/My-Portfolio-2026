@@ -1,3 +1,4 @@
+import { isConstrainedDevice } from "./renderQuality"
 import { useEffect, useRef } from "react"
 import "./RippleCursor.css"
 
@@ -8,19 +9,20 @@ export default function RippleCursor() {
   const mark=useRef<HTMLCanvasElement>(null),waves=useRef<HTMLCanvasElement>(null)
   const lens=useRef<HTMLDivElement>(null),mapImage=useRef<SVGFEImageElement>(null)
   useEffect(()=>{
+    if(isConstrainedDevice())return
     const cursor=mark.current!,canvas=waves.current!
     const ctx=cursor.getContext("2d"),water=canvas.getContext("2d")
     if(!ctx||!water)return
     const mapCanvas=document.createElement("canvas"),mapContext=mapCanvas.getContext("2d")!
     let displacement:ImageData
     const reduced=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover: hover) and (pointer: fine)")
-    let w=0,h=0,pressure=new Float32Array(),next=new Float32Array(),velocity=new Float32Array(),pixels:ImageData
+    let cellSize=6,lastMap=0,w=0,h=0,pressure=new Float32Array(),next=new Float32Array(),velocity=new Float32Array(),pixels:ImageData
     let frame=0,last=0,accumulator=0,activeUntil=0,injectUntil=0,rotation=0,seen=false
     let mx=0,my=0,sx=0,sy=0,speed=0,lastMove=0,hover=false
     const nativeCursorActive=()=>!!document.querySelector('[data-native-cursor]')
     const enabled=()=>fine.matches&&!reduced.matches&&!nativeCursorActive()
     const resize=()=>{
-      w=Math.ceil(innerWidth/4);h=Math.ceil(innerHeight/4);canvas.width=w;canvas.height=h
+      cellSize=Math.max(6,Math.ceil(Math.sqrt(innerWidth*innerHeight/24000)));w=Math.ceil(innerWidth/cellSize);h=Math.ceil(innerHeight/cellSize);canvas.width=w;canvas.height=h
       pressure=new Float32Array(w*h);next=new Float32Array(w*h);velocity=new Float32Array(w*h);pixels=water.createImageData(w,h)
       mapCanvas.width=w;mapCanvas.height=h;displacement=mapContext.createImageData(w,h)
       for(let i=0;i<w*h;i++){displacement.data[i*4]=128;displacement.data[i*4+1]=128;displacement.data[i*4+3]=255}
@@ -36,8 +38,8 @@ export default function RippleCursor() {
       const follow=1-Math.exp(-dt*24);sx+=(mx-sx)*follow;sy+=(my-sy)*follow;speed*=Math.exp(-dt*8)
       rotation+=dt*(.55+speed*.018)
       ctx.clearRect(0,0,64,64);ctx.save();ctx.translate(32,32);ctx.rotate(rotation*.6)
-      ctx.strokeStyle="rgba(102,128,134,.94)";ctx.lineWidth=1.65;ctx.beginPath()
-      const lobes=4+Math.sin(rotation*.5)*2.4,radius=7+(hover?1.4:0)+Math.min(1.5,speed*.045)
+      ctx.strokeStyle="rgba(102,128,134,.94)";ctx.lineWidth=1.25;ctx.beginPath()
+      const lobes=4+Math.sin(rotation*.5)*2.4,radius=4+(hover ? .8 : 0)+Math.min(.8,speed*.025)
       for(let i=0;i<=64;i++){const a=i/64*Math.PI*2,r=radius*(.65+.35*Math.abs(Math.sin(lobes*a/2)));if(i===0)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
       ctx.closePath();ctx.stroke();ctx.restore()
       cursor.style.transform=`translate3d(${sx-32}px,${sy-32}px,0)`
@@ -45,18 +47,19 @@ export default function RippleCursor() {
       while(accumulator>=1/60&&steps<3){
         for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
           const i=y*w+x,p=pressure[i]
-          let v=velocity[i]+(pressure[i-1]+pressure[i+1]+pressure[i-w]+pressure[i+w]-4*p)*.25
-          const value=(p+v)*.985;v=(v-.012*value)*.965
+          let v=velocity[i]+(pressure[i-1]+pressure[i+1]+pressure[i-w]+pressure[i+w]-4*p)*.17
+          const value=(p+v)*.965;v=(v-.012*value)*.93
           next[i]=value;velocity[i]=v
         }
-        if(now<injectUntil){const px=mx/4,py=my/4
-          for(let y=Math.max(1,Math.floor(py-4));y<Math.min(h-1,py+4);y++)for(let x=Math.max(1,Math.floor(px-4));x<Math.min(w-1,px+4);x++){
-            const d=Math.hypot(x-px,y-py);if(d<3.3)next[y*w+x]+=(1-d/3.3)*.78
+        if(now<injectUntil){const px=mx/cellSize,py=my/cellSize
+          for(let y=Math.max(1,Math.floor(py-2));y<Math.min(h-1,py+2);y++)for(let x=Math.max(1,Math.floor(px-2));x<Math.min(w-1,px+2);x++){
+            const d=Math.hypot(x-px,y-py);if(d<1.8)next[y*w+x]+=(1-d/1.8)*.64
           }
         }
         ;[pressure,next]=[next,pressure];accumulator-=1/60;steps++
       }
-      if(steps){
+      if(steps&&now-lastMap>=33){
+        lastMap=now
         for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
           const i=y*w+x,gx=(pressure[i+1]-pressure[i-1])*.5,gy=(pressure[i+w]-pressure[i-w])*.5
           // Encode the water normal in RG for true live-content refraction.
@@ -80,10 +83,10 @@ export default function RippleCursor() {
       mx=e.clientX;my=e.clientY;if(!seen){sx=mx;sy=my;seen=true}
       hover=!!(e.target instanceof Element&&e.target.closest("a,button,input,textarea,select,[data-cursor-hover]"))
       document.documentElement.classList.add("has-ripple-cursor");cursor.style.opacity="1"
-      activeUntil=now+2200;injectUntil=now+24;wake()
+      activeUntil=now+1100;injectUntil=now+24;wake()
     }
     const reset=()=>{if(lens.current)lens.current.style.display="none";cancelAnimationFrame(frame);frame=0;seen=false;cursor.style.opacity="0";document.documentElement.classList.remove("has-ripple-cursor");water.clearRect(0,0,w,h);pressure.fill(0);velocity.fill(0);next.fill(0);accumulator=0}
-    const click=()=>{if(enabled()&&seen){injectUntil=performance.now()+38;activeUntil=performance.now()+2200;wake()}}
+    const click=()=>{if(enabled()&&seen){injectUntil=performance.now()+38;activeUntil=performance.now()+1100;wake()}}
     const modalObserver=new MutationObserver(()=>{if(nativeCursorActive())reset()})
     modalObserver.observe(document.body,{childList:true,subtree:true})
     resize();window.addEventListener("resize",resize);window.addEventListener("pointermove",move,{passive:true});window.addEventListener("pointerdown",click,{passive:true});window.addEventListener("blur",reset)
@@ -94,7 +97,7 @@ export default function RippleCursor() {
     <svg className="ripple-cursor-filter" width="0" height="0"><defs>
       <filter id="portfolio-water-refraction" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
         <feImage ref={mapImage} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="waterNormal"/>
-        <feDisplacementMap in="SourceGraphic" in2="waterNormal" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+        <feDisplacementMap in="SourceGraphic" in2="waterNormal" scale="22" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
     </defs></svg>
     <div ref={lens} className="ripple-cursor-refraction" style={{backdropFilter:"url(#portfolio-water-refraction)",WebkitBackdropFilter:"url(#portfolio-water-refraction)"}}/>

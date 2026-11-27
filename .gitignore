@@ -1,35 +1,12 @@
-node_modules/
-dist/
-build/
-.cache/
-.env*
-.vite/
-vite.config.*.timestamp-*
-*.tsbuildinfo
-*-debug.log*
-logs/
-*.log
-.claude-replay.*
-.tmp-*
-
-# Platform-managed agentplat state, not project source. In the
-# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
-# repo root IS the workspace root, so these land inside this repo rather than
-# beside it.
+/node_modules/
+/dist/
+/.cache/
+/.vite/
+/.env*
+/.vercel/
 /.plugins/
 /.opencode-skills/
-
-.vercel
-.env*
-
-# Local PDF verification dependencies.
-artifacts/case-studies/python-libs/
-
-# Local design originals and review outputs; deployable artwork lives in public/.
+/.tmp-*
 /Graphic Files/
-/artifacts/
-/output/
-/public/project-posters/*.png
-/public/project-posters/canact.jpg
-/public/project-posters/meridian.jpg
-/public/portfolio-sky-4k.png
+*.tsbuildinfo
+*.log

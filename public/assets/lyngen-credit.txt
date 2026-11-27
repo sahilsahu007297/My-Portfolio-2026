@@ -1,0 +1,8 @@
+Mountain image credit
+
+Lyngsalpene panorama, photographed by Harald Groven.
+https://commons.wikimedia.org/wiki/File:Lyngsalpene_panorama.jpg
+Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+
+lyngen-west.webp and lyngen-east.webp are cropped and masked details of the photograph, color graded for the hero.
+lyngen-inlet.webp is a continuous crop of the same photograph, brightened in the hero.

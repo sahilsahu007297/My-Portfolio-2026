@@ -38,7 +38,7 @@ export default function NavigationScroll() {
   }, [])
 
   useLayoutEffect(() => {
-    const graphicHome = /^\/(graphic-design|graphics)\/?$/.test(location.pathname) && !location.hash
+    const graphicHome = /^\/(graphic-design|graphics)\/?$/i.test(location.pathname) && !location.hash
     const saved = !graphicHome && router.state.historyAction === "POP" ? positions.get(location.key) : undefined
     restoring.current = true
     let frame = 0, finished = false, settleTimer = 0
@@ -55,18 +55,13 @@ export default function NavigationScroll() {
       if (finished) return
       if (saved) {
         window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" })
-        window.dispatchEvent(new CustomEvent("portfolio:restore-scroll", { detail: saved }))
         if (document.documentElement.scrollHeight - innerHeight >= saved.y - 2) settle()
       } else if (location.hash) {
-        const id = decodeURIComponent(location.hash.slice(1))
-        const target = Array.from(document.querySelectorAll<HTMLElement>(`[id="${CSS.escape(id)}"]`)).find(el => el.getClientRects().length > 0)
-        if (target) { target.scrollIntoView({ behavior: "instant" }); window.dispatchEvent(new CustomEvent("portfolio:restore-scroll", { detail: { x: scrollX, y: scrollY } })); settle() }
+        const target = document.getElementById(location.hash.slice(1))
+        if (target) { target.scrollIntoView({ behavior: "instant" }); settle() }
       } else {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" })
-        window.dispatchEvent(new CustomEvent("portfolio:restore-scroll", { detail: { x: 0, y: 0 } }))
-        // The gallery replaces a very long pinned page. Keep the reset active
-        // while its layout and Lenis dimensions settle, rather than finishing
-        // before the first resize can restore the old scroll position.
+        // Let the gallery finish laying out before releasing the scroll reset.
         if (graphicHome) settle()
         else finish()
       }

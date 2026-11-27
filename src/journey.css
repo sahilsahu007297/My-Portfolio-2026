@@ -1,0 +1,162 @@
+.hero .water-name { position:absolute; inset:0; width:100%; height:100%; margin:0; transform:translateY(calc(var(--scroll)*-.29px)); z-index:3; mix-blend-mode:normal; }
+.water-name canvas { width:100%;height:100%;display:block; }
+.hero .hero-far { inset:43% 0 -20%; mask-image:linear-gradient(transparent 0 27%,#000 28%); }
+.hero-boost { position:absolute;width:4.6%;aspect-ratio:3;animation:carrier-flight 28s linear infinite;animation-delay:var(--flight-delay);transform-origin:65% 80%; }
+.hero-boost i { position:absolute;right:92%;top:56%;width:130%;height:13%;background:linear-gradient(90deg,transparent,#ff8b2b66 40%,#88baff,#f9feff);clip-path:polygon(0 50%,100% 0,100% 100%);filter:blur(.5px);animation:hero-thrust 28s linear infinite;animation-delay:var(--flight-delay);transform-origin:right; }
+.hero-boost i+i {top:70%;}
+@keyframes hero-thrust {0%,59%,98%,100%{opacity:0;transform:scaleX(.1)}63%{opacity:.6;transform:scaleX(.4)}73%,87%{opacity:1;transform:scaleX(1.4)}95%{opacity:.4;transform:scaleX(.7)}}
+.journey { position:relative;height:950svh;background:#06343b;color:#fbf4e6;--engine:0;scroll-margin-top:0; }
+.workflow-anchor { position:absolute;top:255svh;left:0;scroll-margin-top:0; }
+.journey-stage { position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate; }
+.journey-camera { position:absolute;top:0;left:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform;z-index:1; }
+.carrier-motion {position:absolute;inset:0;animation:carrier-surge 8s ease-in-out infinite;}
+.overhead-carrier {position:absolute;inset:0;width:1672px;height:941px;filter:drop-shadow(-3px 8px 5px #001a22aa);}
+.launch-cable {position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.launch-cable path {fill:none;stroke:#161b1d;stroke-width:2.2;filter:drop-shadow(1px 2px 1px #0008);}
+.launch-cable circle {fill:#d4c8ae;stroke:#313a3f;stroke-width:2;}
+.launch-jet {position:absolute;top:510px;left:430px;width:120px;height:80px;transform:translate(-50%,-50%);z-index:2;will-change:left,transform;}
+.launch-jet>img {position:absolute;inset:0;width:100%;height:100%;}
+.engine-pair {position:absolute;inset:0;opacity:var(--engine);}
+.engine-pair i {position:absolute;right:94%;top:43%;width:110px;height:7px;background:radial-gradient(ellipse at 92% 50%,#fff 0%,#bfeaff 12%,#639bff99 40%,#f9a36d55 65%,transparent 76%);border-radius:70% 15% 15% 70%;filter:blur(.8px) drop-shadow(0 0 3px #2c8bff);transform-origin:right;animation:exhaust-flicker .12s infinite alternate;}
+.engine-pair i:after {content:'';position:absolute;inset:20% 0;background:repeating-linear-gradient(90deg,transparent 0 14px,#d7f5ff99 16px,transparent 20px);mask-image:linear-gradient(90deg,transparent,#000);filter:blur(1px);}
+.engine-pair i+i {top:53%;animation-delay:-.06s;}
+.journey-shade {position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#00151ddd);pointer-events:none;z-index:2;}
+.journey-caption {position:absolute;left:5%;bottom:12%;width:min(600px,65%);z-index:3;text-shadow:0 2px 15px #001b2c55;}
+.journey-caption .eyebrow {font-size:10px;letter-spacing:.25em;color:#b7d1d3;}
+.journey-caption h2 {font-size:clamp(32px,4.2vw,70px);letter-spacing:-.05em;line-height:1.06;font-weight:500;margin:16px 0;}
+.journey-caption>p:last-child:not(.eyebrow) {max-width:490px;font-size:clamp(15px,1.35vw,21px);line-height:1.6;color:#d1e0de;margin-bottom:0;}
+.journey-controls {position:absolute;bottom:7%;left:5%;display:flex;gap:13px;z-index:3;}
+.journey-controls button {width:44px;height:30px;padding:12px 0;background:none;border:0;cursor:pointer;}
+.journey-controls span {display:block;width:100%;height:2px;background:#92b6bf70;}
+.journey-controls button[aria-pressed=true] span {background:#f6f0df;}
+.journey-skip {position:absolute;right:4%;top:100px;z-index:3;font-size:12px;letter-spacing:.05em;}
+.introduction-curtain {position:absolute;inset:0;z-index:5;background:#fff;color:#102833;display:flex;align-items:center;justify-content:center;padding:130px 8%;will-change:transform;}
+.introduction-curtain>.eyebrow {position:absolute;top:100px;left:5%;font-size:10px;letter-spacing:.23em;}
+.introduction-curtain h2 {max-width:1120px;text-align:center;font-size:clamp(30px,3.9vw,64px);line-height:1.3;font-weight:400;letter-spacing:-.035em;margin:0;}
+.introduction-curtain .intro-foot {bottom:45px;}
+.journey-reduced {height:auto;}
+.journey-reduced .journey-stage {position:relative;}
+.journey-reduced .journey-controls,.journey-reduced .journey-caption,.journey-reduced .journey-skip {display:none;}
+.journey-reduced .workflow-anchor {top:100svh;}
+.journey-reduced .introduction-curtain {transform:none!important;}
+.journey-accessible {padding:90px 8%;display:grid;grid-template-columns:1fr 1fr;gap:35px;}
+.journey-accessible>h2 {grid-column:1/-1;font-size:42px;}
+.journey-accessible p {line-height:1.6;color:#c8d9d9;}
+.c17-flyover {position:fixed;inset:0;z-index:45;pointer-events:none;visibility:hidden;overflow:hidden;}
+.c17-flyover>img {position:absolute;width:100vw;height:auto;left:0;top:0;transform-origin:50% 50%;will-change:transform;}
+.flyover-occlusion {position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#4a5155,#202a30 70%);opacity:0;}
+.personal-statement {position:relative;min-height:900px;height:100svh;max-height:1100px;overflow:hidden;background:#fbf4e6;color:#09214a;padding:0 3.1%;}
+.statement-mark {position:absolute;left:3.2%;top:4.5%;font:900 40px/1 Arial,sans-serif;letter-spacing:-3px;z-index:2;}
+.personal-copy {position:relative;z-index:2;margin:0;padding-top:22vh;font-size:clamp(55px,6.6vw,112px);letter-spacing:-.055em;line-height:1.02;max-width:66%;font-weight:900;}
+.personal-copy>span {display:block;}
+.statement-planes {font:italic 400 clamp(65px,8.0vw,133px)/.91 Editorial,Georgia,serif;color:#163bd7;letter-spacing:-.035em;padding-top:23px;}
+.statement-art {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.contact-final {background:#030e20;color:#fbf4e6;min-height:100svh;padding:110px 3% 34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;}
+.contact-final>p {font-size:clamp(21px,2.4vw,38px);margin:0 0 32px;letter-spacing:-.035em;}
+.wind-headline {position:relative;width:100%;height:clamp(240px,33vw,600px);margin:0 0 80px;font:400 16vw/1 Display,Impact,sans-serif;white-space:nowrap;}
+.wind-headline>span {display:block;}
+.wind-headline[data-ready=true]>span {opacity:0;}
+.wind-headline canvas {position:absolute;inset:0;width:100%;height:100%;}
+.contact-final-row {border-top:1px solid #fbf4e680;display:flex;align-items:center;gap:35px;padding-top:25px;font-size:clamp(14px,1.6vw,25px);}
+.contact-final-row>span:first-child {display:flex;align-items:center;gap:15px;}
+.contact-final-row b {font:900 32px/1 Arial,sans-serif;letter-spacing:-2px;}
+.footer-slash {opacity:.55;}
+.contact-pending {margin-left:auto;font-size:14px;opacity:.6;}
+.contact-final-row a {min-height:44px;display:flex;align-items:center;}
+body.closing-page .motion {visibility:hidden;}
+@keyframes exhaust-flicker {from{transform:scaleX(.87);opacity:.8}to{transform:scaleX(1.12);opacity:1}}
+@keyframes carrier-surge {0%,100%{transform:translate(0,0)}50%{transform:translate(3px,1px)}}
+@media(max-width:700px){
+  .hero .water-name {inset:0;width:100%;height:100%;transform:translateY(calc(var(--scroll)*-.29px));}
+  .hero .hero-far {inset:43% 0 -20%;}
+  .introduction-curtain {padding:120px 7%;}
+  .introduction-curtain h2 {font-size:31px;line-height:1.35;}
+  .introduction-curtain>.eyebrow {top:100px;left:7%;font-size:8px;}
+  .introduction-curtain .intro-foot {font-size:9px;text-align:center;max-width:85%;}
+  .journey-caption {left:7%;width:86%;bottom:15%;}
+  .journey-caption h2 {font-size:37px;max-width:300px;}
+  .journey-caption>p:last-child:not(.eyebrow) {font-size:15px;max-width:310px;}
+  .journey-controls {left:7%;bottom:8%;gap:9px;}
+  .journey-controls button {width:37px;}
+  .journey-skip {top:85px;right:7%;font-size:10px;}
+  .journey-accessible {grid-template-columns:1fr;padding:60px 7%;}
+  .journey-accessible>h2 {font-size:34px;}
+  .personal-statement {height:830px;min-height:830px;padding:0 6%;}
+  .statement-mark {left:6%;top:5%;font-size:31px;}
+  .personal-copy {max-width:100%;padding-top:295px;font-size:11.2vw;line-height:1.08;}
+  .statement-planes {font-size:13.7vw;line-height:1.02;padding-top:22px;}
+  .statement-art {width:100%;height:auto;aspect-ratio:16/9;left:0;right:auto;top:65px;}
+  .contact-final {min-height:65svh;padding:75px 6% 30px;}
+  .contact-final>p {font-size:23px;margin-bottom:30px;}
+  .wind-headline {height:205px;margin-bottom:70px;}
+  .contact-final-row {gap:15px;flex-wrap:wrap;font-size:13px;}
+  .contact-final-row b {font-size:25px;}
+  .contact-final-row>span:first-child {gap:9px;}
+  .contact-pending {order:3;margin-left:0;width:100%;font-size:11px;}
+  .contact-final-row>a {margin-left:auto;}
+}
+@media(prefers-reduced-motion:reduce){.hero-boost,.hero-boost i,.engine-pair i,.carrier-motion{animation:none!important}.c17-flyover{display:none}.engine-pair{display:none}}
+
+/* Reference hero: monumental title terminating exactly at the distant waterline. */
+.hero .hero-sky {background:linear-gradient(120deg,#e6f2f7,#deedf3);}
+.hero .role {top:13.2%;left:3.7%;font-size:clamp(10px,1.15vw,19px);letter-spacing:.18em;}
+.hero .hero-far {inset:66.4% 0 -12%;z-index:3;mask-image:linear-gradient(transparent,#000 2%);}
+.hero .water-name {z-index:2;}
+.hero .hero-vessel {inset:-7% 2% 0;z-index:4;}
+.hero .hero-bottom {bottom:3.6%;left:3.5%;right:3.5%;}
+.hero .location {margin-top:38px;}
+.c17-flyover>img {width:140vw;max-width:none;left:-20vw;top:50%;transform-origin:center;filter:drop-shadow(-55px 80px 35px #00132088);}
+.carrier-motion {animation:carrier-forward 12s ease-in-out infinite;}
+@keyframes carrier-forward {0%,100%{transform:translate(-12px,1px) rotate(-.1deg)}50%{transform:translate(14px,-2px) rotate(.1deg)}}
+@media(max-width:700px){
+ .hero .role {top:14%;font-size:10px;}
+ .hero .hero-vessel {inset:12% -35% 0;}
+ .hero .hero-far {inset:66.4% 0 -12%;}
+ .hero .hero-bottom {bottom:5%;}
+}
+.motion {left:auto;right:85px;bottom:24px;}
+.hero .role {margin:0;font-weight:600;}
+@media(max-width:700px){.motion {right:55px;bottom:18px;font-size:9px;padding:8px 10px;}}
+
+/* The incoming gallery is exposed only behind the fully covering fuselage. */
+.passion.flyover-preview .gallery-sticky {position:fixed;inset:0;height:100svh;z-index:40;}
+.c17-flyover>img {left:50%;top:50%;max-width:none;will-change:transform;}
+.introduction-curtain {isolation:isolate;overflow:hidden;--aurora:0;}
+.introduction-curtain h2,.introduction-curtain>.eyebrow,.introduction-curtain .intro-foot {position:relative;z-index:1;}
+.introduction-curtain>.eyebrow,.introduction-curtain .intro-foot {position:absolute;}
+.intro-aurora {position:absolute;inset:0;z-index:0;pointer-events:none;opacity:calc(.08 + var(--aurora)*.62);transform:scale(calc(.55 + var(--aurora)*.65));transform-origin:50% 65%;filter:blur(45px);}
+.intro-aurora i {position:absolute;width:62%;height:45%;left:12%;top:40%;border-radius:50%;background:radial-gradient(ellipse,#99e9e3aa,transparent 68%);transform:rotate(-25deg) skewX(-25deg);}
+.intro-aurora i:nth-child(2) {left:40%;top:16%;width:48%;height:65%;background:radial-gradient(ellipse,#b3b9ffbb,transparent 66%);transform:rotate(28deg);}
+.intro-aurora i:nth-child(3) {left:5%;top:52%;height:30%;width:78%;background:radial-gradient(ellipse,#97d6ffcc,transparent 68%);transform:rotate(-14deg);}
+@media(prefers-reduced-motion:reduce){.intro-aurora{transform:none;opacity:.25}.passion.flyover-preview .gallery-sticky{position:relative}}
+
+.deck-marshaller {
+  position:absolute;left:var(--crew-x,480px);top:540px;width:32px;height:30px;
+  translate:-50% -50%;z-index:2;pointer-events:none;
+  filter:drop-shadow(-1px 2px 1px #0d171caf);
+}
+.marshaller-arm {transform-origin:3px 0;transform:rotate(var(--crew-signal,0deg))}
+
+.journey-stage .ocean-canvas {background:#123440}
+.journey-stage .ocean-canvas::before {
+  content:"";position:absolute;inset:-4%;
+  background:url("/assets/deck-sea.webp") center / cover;
+}
+.journey-stage .ocean-canvas canvas {position:relative;mix-blend-mode:screen;opacity:.72}
+.journey-stage .ocean-canvas[data-fallback] canvas {opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .journey-stage .ocean-canvas::before {animation:deck-swell 22s ease-in-out infinite alternate}
+  @keyframes deck-swell {to {transform:translate(-2.5%,1.5%) scale(1.025)}}
+}
+
+.journey-stage .river-port {
+  position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;
+  background:#345955 url("/assets/river-port-day.webp") center / cover;
+}
+[data-theme=dark] .journey-stage .river-port {background-image:url("/assets/river-port-night.webp")}
+.journey .journey-stage .ocean-canvas {
+  clip-path:inset(max(0px,var(--river-top,41%)) 0 max(0px,var(--river-bottom,40%)) 0);
+  opacity:.26;mix-blend-mode:soft-light;
+}
+.journey-stage .ocean-canvas::before {display:none}
+.journey-camera[data-overview=true] .journey-caption h2 {color:#fff5df}

@@ -1,0 +1,143 @@
+.theme-switch {
+  position:fixed;top:max(12px,env(safe-area-inset-top));right:max(16px,2vw);
+  z-index:60;display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:1px solid #273c4a50;border-radius:50%;background:#f4f3eb;color:#192d39;
+  box-shadow:0 2px 10px #03080f26;cursor:pointer
+}
+.theme-switch svg{width:20px;height:20px}
+.theme-switch:focus-visible{outline:2px solid #69bcff;outline-offset:4px}
+.hero .hero-corners{right:calc(max(16px,2vw) + 54px)}
+html .reader-nav{padding-right:calc(max(16px,2vw) + 58px)}
+html .graphic-filters{top:64px}
+::view-transition-group(root){animation-duration:.32s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root){animation-duration:0s}}
+html[data-theme=dark]{
+  --launch-ink:#ffe0c9;--paper:#080b0f;--ink:#eeefeb;--panel:#11171b;--muted:#b5c1c7;
+  --edge:#344047;--accent:#f5d88e;--ice:#a9d7ea;
+  background:var(--paper);color-scheme:dark
+}
+[data-theme=dark] .theme-switch{background:#10171cee;color:var(--accent);border-color:#70808b88}
+[data-theme=dark] :is(.ocean-portfolio,.gallery-section,.gallery-sticky,.gallery-scene,.graphic-portfolio,.study-reader,.personal-statement,.detail,.contact-final.coast-footer){background:var(--paper);color:var(--ink)}
+[data-theme=dark] .hero-scroll .hero.scene-ready{background:#121c27}
+[data-theme=dark] .hero .inlet-sky{background:linear-gradient(#101c2b,#1c2f41 45%,#324554 78%,#142429)}
+[data-theme=dark] .hero .inlet-sky::before{filter:brightness(.46) saturate(.52)}
+[data-theme=dark] .hero :is(.fjord-photo,.hero-far,.sea-depth){filter:brightness(.48) saturate(.66)}
+[data-theme=dark] .hero .hero-ship{filter:brightness(.65) saturate(.6)}
+[data-theme=dark] .hero .role,[data-theme=dark] .hero .resume-glass{background:#10202cdd;color:#e6edf1;border-color:#93adba66}
+[data-theme=dark] .hero .role::before{background:var(--accent)}
+[data-theme=dark] .fixed-launch-title .hero-title-drop{fill:var(--launch-ink)}
+[data-theme=dark] .fixed-launch-title[data-adaptive=true]{mix-blend-mode:normal}
+[data-theme=dark] .fixed-launch-title[data-adaptive=true] .hero-title-drop{fill:var(--launch-ink)}
+[data-theme=dark] .beyond-mark{color:var(--launch-ink);mix-blend-mode:normal}
+[data-theme=dark] .hero-landscape::after{opacity:calc(var(--shade,0)*.42)}
+[data-theme=dark] .manifesto{background:var(--paper);color:var(--ink)}
+[data-theme=dark] .hero .manifesto{background:transparent}
+[data-theme=dark] .manifesto-line em{color:var(--accent)}
+[data-theme=dark] .hero-scroll-reduced .manifesto{background:linear-gradient(#0b1422cf,#08121cd9),url("/assets/sunlit-inlet.jpg") center/cover}
+[data-theme=dark] .journey{background:#091417;color:var(--ink)}
+[data-theme=dark] .journey-stage :is(.ocean-canvas,.overhead-carrier){filter:brightness(.62) saturate(.65)}
+[data-theme=dark] .domains{background:#101a23}
+[data-theme=dark] :is(.flight-sky,.near-clouds){filter:brightness(.36) saturate(.52)}
+[data-theme=dark] .domain-panel h2{color:var(--ink);text-shadow:0 2px 10px #0008}
+[data-theme=dark] .domain-panel h2 em{color:var(--ice)}
+[data-theme=dark] .cockpit-frame{filter:brightness(.74)}
+[data-theme=dark] .flight-horizon i{border-color:#92d7ce}
+[data-theme=dark] :is(.scene-plate,.hangar-foreground img,.coast-film video){filter:brightness(.48) saturate(.67)}
+[data-theme=dark] .gallery-heading svg>g:first-of-type{fill:var(--ink)}
+[data-theme=dark] .gallery-heading>p,[data-theme=dark] .bay-labels{color:var(--ink)}
+[data-theme=dark] .study-collection{background:#101519;color:var(--ink)}
+[data-theme=dark] .artwork-collection{background:#0a0f13}
+[data-theme=dark] :is(.study-index li,.reader-byline,.reader-table,.reader-text h2,.reader-end,.reader-table td,.reader-table th,.reader-contents summary,.reader-top){border-color:var(--edge)}
+[data-theme=dark] :is(.study-category,.study-action,.collection-heading p,.reader-deck,.reader-contents li,.reader-note,.reader-nav>span){color:var(--muted)}
+[data-theme=dark] .study-index-link:hover h3,[data-theme=dark] .reader-note strong{color:var(--ice)}
+[data-theme=dark] .study-action strong{color:var(--ink)}
+[data-theme=dark] .artwork-preview img{background:var(--panel)}
+[data-theme=dark] .statement-planes{color:var(--ice)}
+[data-theme=dark] .signature-trail{stroke:#a9d7ea}
+[data-theme=dark] .signature-plane>g{fill:var(--ice);stroke:var(--ice)}
+[data-theme=dark] .coast-film::after{background:linear-gradient(transparent,var(--paper))}
+[data-theme=dark] :is(.coast-details,.coast-signature span,.coast-contact .contact-final-row){color:var(--muted);border-color:var(--edge)}
+[data-theme=dark] .contact-headline text{fill:var(--ink)}
+[data-theme=dark] .editorial-page{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--edge)}
+[data-theme=dark] .editorial-page>p:not(.eyebrow):not(.detail-intro),[data-theme=dark] .artifacts figcaption{color:var(--muted)}
+[data-theme=dark] :is(.reader-table th,.reader-next,.reader-nav,.graphic-return,.graphic-filters,.graphic-card__open,.sky-nav){background:#151d22;color:var(--ink);border-color:var(--edge)}
+[data-theme=dark] .reader-download{background:#d0dfd7;color:#16231e}
+[data-theme=dark] .graphic-portfolio{--graphic-red:#ffa98e}
+[data-theme=dark] :is(.graphic-collection h2,.graphic-contact h2){color:var(--graphic-red)}
+[data-theme=dark] .graphic-card__frame{background:var(--panel)}
+[data-theme=dark] .graphic-filters button:is(:hover,[aria-pressed=true]){color:#27170e}
+[data-theme=dark] .graphic-portfolio .sky-hero{background:#101c2c;color:var(--ink)}
+[data-theme=dark] .sky-hero__background{filter:brightness(.34) saturate(.58)}
+[data-theme=dark] .sky-hero::after{background:linear-gradient(#0a101c19,#080b0f55)}
+[data-theme=dark] .sky-hero .sky-hero__identity h1{color:var(--ink)}
+[data-theme=dark] .sky-hero__identity h1>span{color:var(--accent)}
+[data-theme=dark] .sky-hero__links a{background:#111b24cf;border-color:#737e88}
+[data-theme=dark] .sky-hero :focus-visible{outline-color:var(--ice)}
+@media(max-width:700px){.theme-switch{top:9px;right:12px}.hero .hero-corners{right:66px}}
+
+[data-theme=dark] .hero .inlet-sky,
+[data-theme=dark] .flight-sky {
+  background:#020409 url("/assets/midnight-sky.webp") center / cover;
+}
+[data-theme=dark] .hero .inlet-sky::before{background:none;filter:none;mask:none}
+[data-theme=dark] .hero .inlet-sky::after{
+  background:radial-gradient(ellipse 50% 27% at 50% 66%,#a98f813a,transparent),
+    linear-gradient(to bottom,#0d0c0de6,#13121499 44%,#27242477 72%,#101013aa);
+  mix-blend-mode:normal;
+}
+[data-theme=dark] .hero .inlet-sun,
+[data-theme=dark] .flight-sky::after {
+  background:transparent url("/assets/lunar-disc.webp") center / contain no-repeat;
+  border-radius:50%;box-shadow:0 0 8px #c3dcff29,0 0 42px #97c4ff28,0 0 95px #7caff515;
+}
+[data-theme=dark] .flight-sky::after {
+  content:"";position:absolute;top:15%;left:49.5%;width:clamp(28px,5.2vmin,62px);aspect-ratio:1;translate:-50% -50%;
+}
+[data-theme=dark] .flight-sky::after{left:72%;top:24%}
+[data-theme=dark] .flight-sky{filter:none}
+[data-theme=dark] .near-clouds {
+  background:transparent url("/assets/midnight-clouds.webp") center / cover;filter:none;
+  mask-image:linear-gradient(105deg,#000, #0008 47%,#000);opacity:.96;
+}
+[data-theme=dark] .hero-scroll .hero .fjord-distance{filter:grayscale(.96) brightness(.56) contrast(.84)}
+[data-theme=dark] .hero-scroll .hero .fjord-shore{filter:grayscale(.97) brightness(.31) contrast(1.1)}
+[data-theme=dark] .hero-scroll .hero .inlet-water {
+  background:transparent url("/assets/moonlit-water.webp") center bottom / 100% 22% no-repeat;
+  filter:grayscale(.85) brightness(.72);
+}
+[data-theme=dark] .hero .inlet-water::after{display:none}
+[data-theme=dark] .hero .hero-far,[data-theme=dark] .hero .sea-depth{visibility:hidden}
+[data-theme=dark] .hero .hero-ship{filter:grayscale(.98) sepia(.55) hue-rotate(164deg) brightness(.6) contrast(1.1)}
+[data-theme=dark] .hero-boost {filter:drop-shadow(0 0 4px #74b4ff) drop-shadow(0 0 9px #a36bff)}
+[data-theme=dark] .hero-boost i{width:190%;height:20%;background:linear-gradient(90deg,transparent,#794cff55 18%,#6098ff 61%,#bcefff 85%,#fff)}
+[data-theme=dark] .engine-pair,[data-theme=dark] .thruster-flame{filter:drop-shadow(0 0 4px #82b4ff) drop-shadow(0 0 8px #aa7cff)}
+[data-theme=dark] .manifesto-exhaust{background:radial-gradient(ellipse at 94% 50%,white 0 8%,#a3e9ff 18%,#769aff 37%,#9d5bff99 58%,transparent 74%);filter:drop-shadow(0 0 5px #76acff)}
+[data-theme=dark] .graphic-portfolio .sky-hero{background:#020409 url("/assets/midnight-sky.webp") center / cover}
+[data-theme=dark] .sky-hero__background{visibility:hidden}
+[data-theme=dark] .sky-hero::after{background:url("/assets/lunar-disc.webp") 74% 22% / clamp(28px,5.2vmin,62px) auto no-repeat}
+[data-theme=dark] .hero-scroll-reduced .manifesto{background:#020409 url("/assets/midnight-sky.webp") center / cover}
+[data-theme=dark] :is(.scene-plate,.hangar-foreground img,.coast-film video,.overhead-carrier){filter:grayscale(.88) sepia(.7) hue-rotate(163deg) saturate(1.4) brightness(.4) contrast(1.15)}
+[data-theme=dark] .journey-stage .ocean-canvas{filter:saturate(.62) brightness(.68) contrast(1.08)}
+[data-theme=dark] .domain-panel h2{text-shadow:0 2px 14px #030710}
+
+[data-theme=dark] .hero::after{background:none}
+[data-theme=dark] .hero .inlet-water::after{
+  display:block;inset:79.3% -1% 0;background:url("/assets/moonlit-water.webp") center / 100% 100%;
+  mix-blend-mode:screen;opacity:.36
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-theme=dark] .hero .inlet-water::after{animation:moon-ripple 4.8s ease-in-out infinite alternate}
+  @keyframes moon-ripple{to{transform:translate3d(.35%,2px,0) scaleY(1.025);opacity:.18}}
+}
+.theme-hint {
+  position:fixed;z-index:61;right:max(16px,2vw);top:calc(max(12px,env(safe-area-inset-top)) + 54px);
+  display:flex;align-items:center;gap:8px;padding:10px 13px;max-width:235px;border:1px solid #e7b69878;
+  border-radius:14px 4px 14px 14px;background:#271a17f5;color:#ffe1cb;font:13px/1.4 Body,sans-serif;
+  box-shadow:0 5px 20px #0e060944;transform-origin:90% 0;
+}
+.theme-hint::before {content:"";position:absolute;right:16px;top:-5px;width:8px;height:8px;background:#271a17;transform:rotate(45deg);border-left:1px solid #e7b69878;border-top:1px solid #e7b69878}
+.theme-hint button {border:0;background:none;color:#ffbe9d;cursor:pointer;font-size:19px;min-width:28px;min-height:32px}
+@media(prefers-reduced-motion:no-preference){
+  .theme-hint {animation:theme-hint-in .34s cubic-bezier(.2,.9,.34,1.18) both}
+  @keyframes theme-hint-in {from {opacity:0;transform:translateY(-5px) scale(.9)}}
+}

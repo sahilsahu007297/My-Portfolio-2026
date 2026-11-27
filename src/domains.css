@@ -1,0 +1,36 @@
+.domains {
+  position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;
+  min-height:100svh;padding:clamp(64px,8vh,102px) 5.8vw;
+  background:#0b1015;color:#f8ece2;
+}
+.port-panorama {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:65% center}
+.domains::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0d10ed,#0a0d10b8 31%,transparent 57%)}
+.port-directory {width:min(40vw,575px)}
+.port-directory h2 {display:flex;align-items:flex-end;gap:clamp(12px,1.7vw,28px);margin:0 0 clamp(24px,4vh,46px);color:#ffe1bc}
+.port-directory h2 strong {font:400 clamp(78px,8.4vw,150px)/.82 Display,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em}
+.port-directory h2>span {padding-bottom:.05em;font:italic 400 clamp(29px,2.7vw,51px)/.88 Editorial,Georgia,serif;letter-spacing:-.045em;color:#e8b892}
+.port-directory ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:0;border-bottom:1px solid #d7ad8160}
+.port-directory li {border-top:1px solid #d7ad8160}
+.port-directory li:nth-child(even) {border-left:1px solid #d7ad813b;padding-left:clamp(12px,1.8vw,30px)}
+.port-directory a {display:grid;justify-items:start;align-content:start;gap:4px;padding:clamp(10px,1.65vh,19px) 6px clamp(12px,1.8vh,22px) 0;text-decoration:none;color:inherit}
+.industry-symbol {width:clamp(27px,2.5vw,41px);height:auto;color:#efb277;margin-bottom:5px}
+.industry-name {font:500 clamp(17px,1.55vw,26px)/1.08 Body,sans-serif;letter-spacing:-.03em}
+.port-directory small {font:400 clamp(10px,.8vw,13px)/1.4 Body,sans-serif;color:#d5beb1}
+.port-directory small span {margin-left:.3em;color:#ffc68c}
+.port-directory a:is(:hover,:focus-visible) {color:#ffcd98}
+.port-directory a:focus-visible {outline:2px solid #f9bf82;outline-offset:2px}
+@media(max-width:700px){
+  .domains {display:block;padding:0 6% 42px;min-height:auto}
+  .port-panorama {position:relative;display:block;margin-inline:-6.82%;width:113.64%;max-width:none;height:39svh;min-height:220px;object-position:81% center;mask-image:linear-gradient(#000 82%,transparent)}
+  .domains::before {display:none}
+  .port-directory {width:100%;position:relative;margin-top:-20px}
+  .port-directory h2 {gap:16px;margin-bottom:23px}
+  .port-directory h2 strong {font-size:clamp(75px,22vw,108px)}
+  .port-directory h2>span {font-size:33px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .port-directory[data-visible=false] :is(h2,li) {opacity:0}
+  .port-directory[data-visible=true] h2 {animation:port-type-in .8s both}
+  .port-directory[data-visible=true] li {animation:port-type-in .66s calc(.16s + var(--row)*.1s) both}
+  @keyframes port-type-in {from{opacity:0;clip-path:inset(0 0 100%);transform:translateY(8px)}to{opacity:1;clip-path:inset(-4px);transform:none}}
+}

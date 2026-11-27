@@ -1,5 +1,0 @@
-﻿.flight-manifesto{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:8vh 8vw;color:#edf2ef;opacity:0;visibility:hidden;will-change:transform,opacity;pointer-events:none}
-.flight-manifesto h2{max-width:1120px;text-align:center;font-family:Inter,Arial,sans-serif;font-weight:750;font-size:clamp(32px,4.5vw,76px);line-height:1.075;letter-spacing:-.065em;text-wrap:balance;text-shadow:0 3px 25px #000}
-.flight-manifesto h2 span{display:inline;transition:color 70ms linear}
-@media(max-width:767px){.flight-manifesto{padding:8vh 6vw}.flight-manifesto h2{font-size:clamp(29px,7.6vw,49px);line-height:1.12;letter-spacing:-.06em}}
-@media(prefers-reduced-motion:reduce){.flight-manifesto{position:relative;min-height:75svh;opacity:1!important;visibility:visible!important;transform:none!important;padding-block:12vh}.flight-manifesto h2 span{color:#edf2ef!important;text-shadow:none!important;transition:none}}

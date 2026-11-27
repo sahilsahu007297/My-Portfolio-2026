@@ -1,0 +1,150 @@
+.portfolio-collection {
+  padding: clamp(4rem, 9vw, 9rem) max(5vw, calc((100% - 82rem) / 2));
+  scroll-margin-top: 1rem;
+}
+
+.study-collection {
+  background: #e9f0f3;
+}
+
+.collection-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.collection-heading h2 {
+  margin: 0;
+  font: 400 clamp(3.5rem, 12vw, 11rem) / .9 Display, Impact, sans-serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+
+.collection-heading p {
+  max-width: 28rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.study-index,
+.artwork-preview {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.study-index li {
+  border-top: 1px solid #10283340;
+}
+
+.study-index li:last-child {
+  border-bottom: 1px solid #10283340;
+}
+
+.study-index-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 2rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0;
+}
+
+.study-category,
+.study-action {
+  color: #405966;
+  font-size: .875rem;
+}
+
+.study-index-link h3 {
+  margin: .4rem 0;
+  font-size: clamp(1.3rem, 2.7vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.study-index-link p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.study-action {
+  display: grid;
+  gap: .35rem;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.study-action strong {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.study-index-link:hover h3 {
+  color: #185775;
+}
+
+.artwork-collection {
+  background: #102833;
+  color: #fcfdfc;
+}
+
+.artwork-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem clamp(.75rem, 2vw, 1.75rem);
+}
+
+.artwork-preview figure {
+  margin: 0;
+}
+
+.artwork-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: #182f39;
+}
+
+.artwork-preview figcaption {
+  margin-top: .75rem;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.collection-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 2.25rem;
+  padding: .7rem 1.35rem;
+  border: 1px solid #fcfdfc80;
+  border-radius: 2rem;
+}
+
+.collection-link:hover {
+  color: #102833;
+  background: #fcfdfc;
+}
+
+@media (max-width: 36rem) {
+  .study-index-link {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .study-action {
+    display: flex;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .artwork-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

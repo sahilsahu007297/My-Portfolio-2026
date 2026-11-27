@@ -1,0 +1,803 @@
+﻿@font-face {
+  font-family: Display;
+  src: url("/assets/display.ttf");
+}
+@font-face {
+  font-family: Body;
+  src: url("/assets/body.ttf");
+}
+@font-face {
+  font-family: Editorial;
+  src: url("/assets/serif.ttf");
+  font-style: italic;
+}
+:root {
+  --ink: #102833;
+  --paper: #fcfdfc;
+  --blue: #80dfff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Body, Arial, sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #03b6e6;
+  outline-offset: 6px;
+}
+:where(.ocean-portfolio) header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 27px 3.5%;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+:where(.ocean-portfolio) header.scrolled {
+  background: rgba(252, 253, 252, 0.94);
+}
+:where(.ocean-portfolio) header.dark {
+  color: #fff;
+  background: linear-gradient(#001a2266, transparent);
+}
+.monogram {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-size: 40px;
+  letter-spacing: -3px;
+}
+:where(.ocean-portfolio) nav {
+  display: flex;
+  gap: 54px;
+  align-items: center;
+}
+:where(.ocean-portfolio) nav a {
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 44px;
+}
+.arrow {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  letter-spacing: 0;
+}
+.hero {
+  height: 100svh;
+  min-height: 620px;
+  position: relative;
+  overflow: hidden;
+  background: #ddecf4;
+}
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.hero-scene img,
+.hero-scene video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  position: absolute;
+  inset: 0;
+}
+.hero-scene video:not([src]),
+video.failed {
+  display: none;
+}
+.role {
+  position: absolute;
+  top: 12.5%;
+  left: 3.7%;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 16px;
+  z-index: 2;
+}
+:where(.ocean-portfolio) h1 {
+  position: absolute;
+  left: 3.5%;
+  top: 19%;
+  width: 93%;
+  margin: 0;
+  font-family: Display, Impact, "Arial Narrow", sans-serif;
+  font-size: 23vw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform-origin: top center;
+  transform: scaleY(1.28);
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+.hero-bottom {
+  position: absolute;
+  bottom: 4%;
+  left: 3.5%;
+  right: 3.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  color: white;
+  z-index: 4;
+}
+.explore {
+  border-radius: 40px;
+  background: #102c3be8;
+  padding: 14px 25px;
+  display: inline-flex;
+  gap: 14px;
+  font-size: 16px;
+}
+.explore:hover {
+  background: #0e465b;
+}
+.location {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-top: 36px;
+}
+.scroll-cue {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+.mouse {
+  height: 36px;
+  width: 20px;
+  border: 1px solid white;
+  border-radius: 20px;
+}
+.mouse:before {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 6px;
+  background: white;
+  margin: 7px auto;
+  border-radius: 3px;
+  animation: scroll 2s infinite;
+}
+@keyframes scroll {
+  50% {
+    transform: translateY(9px);
+    opacity: 0.3;
+  }
+}
+.intro {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 150px 5% 120px;
+  isolation: isolate;
+}
+.intro:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  background: linear-gradient(#e5f2fa80, transparent);
+}
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+.intro > .eyebrow {
+  position: absolute;
+  top: 70px;
+  left: 3.7%;
+}
+.intro h2 {
+  font-size: clamp(30px, 3.9vw, 66px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  text-align: center;
+  margin: 0;
+  max-width: 1250px;
+  z-index: 2;
+}
+em {
+  font-family: Editorial, Georgia, serif;
+  font-weight: 400;
+  font-size: 1.14em;
+  line-height: 1;
+}
+.intro-jet {
+  position: absolute;
+  width: 62%;
+  right: -3%;
+  top: 18%;
+  opacity: 0.1;
+  z-index: -1;
+  transform: translate(-35px, 40px);
+  transition: transform 1.5s ease-out;
+}
+.intro.visible .intro-jet {
+  transform: translate(0, 0);
+}
+.aura {
+  position: absolute;
+  right: 8%;
+  top: 37%;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  background: radial-gradient(#bde4fc75, transparent 68%);
+  z-index: -2;
+}
+.intro-foot {
+  position: absolute;
+  bottom: 40px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: #63757b;
+}
+.workflow {
+  height: 350svh;
+  position: relative;
+  background: #002b32;
+  color: white;
+}
+.stage {
+  height: 100svh;
+  min-height: 540px;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+.camera {
+  position: absolute;
+  width: 1672px;
+  height: 941px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.master,
+.camera video,
+.overlays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.camera video:not([src]) {
+  display: none;
+}
+.highlight {
+  fill: #53cfff13;
+  stroke: #91e8ff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0;
+  filter: url(#glow);
+  transition: opacity 0.4s;
+}
+.highlight.active {
+  opacity: 1;
+}
+#runway {
+  fill: none;
+  stroke: #9eeaff;
+  stroke-width: 3;
+}
+#deck-title {
+  fill: #e8e4d7;
+  font-family: Display, Impact, sans-serif;
+  font-size: 79px;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  transition: opacity 0.4s;
+}
+.caption-shade {
+  position: absolute;
+  inset: 40% 0 0 35%;
+  background: radial-gradient(
+    ellipse at bottom right,
+    #001b24bb,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.caption {
+  position: absolute;
+  right: 3.5%;
+  bottom: 13%;
+  width: 39%;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.caption h2 {
+  font-weight: 400;
+  font-size: clamp(25px, 3.3vw, 54px);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 23px 0 18px;
+  white-space: nowrap;
+}
+.caption > p:not(.eyebrow) {
+  font-size: clamp(17px, 1.5vw, 25px);
+  line-height: 1.5;
+  margin: 0 0 25px;
+  color: #e0ecee;
+}
+#counter {
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+.step-controls {
+  position: absolute;
+  bottom: 4%;
+  right: 3.5%;
+  display: flex;
+  gap: 10px;
+}
+.step-controls button {
+  color: #b8d5da;
+  border: 1px solid #90c6d855;
+  background: #062e3a80;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.step-controls button[aria-pressed="true"] {
+  color: #062631;
+  background: #8ee5ff;
+  border-color: #8ee5ff;
+}
+.skip-sequence {
+  position: absolute;
+  top: 100px;
+  right: 3.5%;
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  padding: 12px 0;
+}
+.entrance-cue {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+.entrance-cue span + span {
+  font-size: 32px;
+}
+.contact {
+  background: #061321;
+  color: #f6f0df;
+  padding: 100px 3.5% 30px;
+  min-height: 80svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact > p {
+  font-size: 28px;
+}
+.contact h2 {
+  font-family: Display, Impact, sans-serif;
+  font-size: 16vw;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 10px 0 70px;
+}
+.contact-row {
+  border-top: 1px solid #e8e4d777;
+  padding: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  font-size: 17px;
+}
+.contact-row b {
+  font: 900 28px Arial;
+  letter-spacing: -2px;
+  margin-right: 14px;
+}
+#contact-destination {
+  font-size: 14px;
+  color: #b8c5cd;
+}
+.motion {
+  position: fixed;
+  bottom: 19px;
+  left: 3.5%;
+  z-index: 30;
+  background: #15313de6;
+  color: white;
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 11px;
+  min-height: 40px;
+  backdrop-filter: blur(10px);
+}
+body:has(.hero:hover) .motion {
+  opacity: 0.9;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  z-index: 100;
+  background: white;
+  padding: 15px;
+}
+.skip-link:focus {
+  top: 15px;
+}
+.paused * {
+  animation-play-state: paused !important;
+}
+.paused .intro-jet {
+  transition: none;
+}
+.motion {
+  bottom: 12px;
+}
+.hero .hero-bottom {
+  bottom: 7%;
+}
+@media (max-width: 700px) {
+  :where(.ocean-portfolio) header {
+    padding: 20px 6%;
+  }
+  .monogram {
+    font-size: 30px;
+  }
+  :where(.ocean-portfolio) nav {
+    gap: 20px;
+  }
+  :where(.ocean-portfolio) nav a {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    gap: 0;
+  }
+  .arrow {
+    display: none;
+  }
+  .hero {
+    min-height: 600px;
+  }
+  .role {
+    top: 17%;
+    left: 6%;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  :where(.ocean-portfolio) h1 {
+    top: 26%;
+    left: 5%;
+    width: 90%;
+    font-size: 22.2vw;
+    transform: scaleY(2.25);
+  }
+  .hero-scene img,
+  .hero-scene video {
+    object-fit: cover;
+    object-position: 50% 50%;
+    width: 150%;
+    left: -25%;
+  }
+  .hero-bottom {
+    left: 6%;
+    right: 6%;
+  }
+  .explore {
+    font-size: 14px;
+    padding: 13px 20px;
+  }
+  .location {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+  .intro {
+    padding: 130px 7%;
+    min-height: 90svh;
+  }
+  .intro > .eyebrow {
+    left: 7%;
+    top: 55px;
+    font-size: 9px;
+  }
+  .desktop-break {
+    display: none;
+  }
+  .intro h2 {
+    font-size: 35px;
+    line-height: 1.32;
+  }
+  .intro-jet {
+    width: 125%;
+    right: -55%;
+    top: 28%;
+    opacity: 0.12;
+  }
+  .aura {
+    width: 100vw;
+    height: 100vw;
+    right: -35%;
+    top: 30%;
+  }
+  .intro-foot {
+    font-size: 10px;
+    text-align: center;
+    max-width: 80%;
+  }
+  .caption {
+    left: 7%;
+    right: 7%;
+    bottom: 115px;
+    width: auto;
+  }
+  .caption .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  .caption h2 {
+    font-size: 30px;
+    white-space: normal;
+    margin: 16px 0;
+  }
+  .caption > p:not(.eyebrow) {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .caption-shade {
+    inset: 42% 0 0;
+    background: linear-gradient(transparent, #001c26ee 48%);
+  }
+  .step-controls {
+    bottom: 48px;
+    right: 7%;
+    gap: 7px;
+  }
+  .step-controls button {
+    width: 40px;
+    height: 40px;
+  }
+  .skip-sequence {
+    top: 77px;
+    right: 7%;
+    font-size: 10px;
+  }
+  .motion {
+    left: 6%;
+    bottom: calc(9px + env(safe-area-inset-bottom));
+    font-size: 10px;
+    padding: 8px 12px;
+  }
+  .motion span {
+    display: none;
+  }
+  .entrance-cue {
+    bottom: 20%;
+    width: 100%;
+    font-size: 13px;
+  }
+  .contact {
+    min-height: 65svh;
+    padding: 70px 6% 60px;
+  }
+  .contact > p {
+    font-size: 20px;
+  }
+  .contact h2 {
+    font-size: 16vw;
+    margin-bottom: 45px;
+  }
+  .contact-row {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  #contact-destination {
+    font-size: 12px;
+    order: 3;
+    width: 100%;
+  }
+  .contact-row b {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .intro-jet {
+    transform: none !important;
+  }
+}
+/* A registered foreground copy masks only the waterline and tower. It never moves independently. */
+.hero-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: polygon(
+    0 67.8%,
+    30.7% 67.8%,
+    30.7% 65%,
+    32.8% 65%,
+    32.8% 63%,
+    34% 63%,
+    34% 65%,
+    35.5% 65%,
+    35.5% 67.8%,
+    100% 67.8%,
+    100% 100%,
+    0 100%
+  );
+}
+.hero-foreground img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 20px;
+  background: linear-gradient(transparent, #e5f2fa50);
+  z-index: 3;
+  pointer-events: none;
+}
+.workflow {
+  height: 650svh;
+}
+@font-face {
+  font-family: Body;
+  src: url("/assets/body.ttf");
+  font-weight: 500;
+  font-display: swap;
+}
+@media (max-width: 700px) {
+  .hero {
+    background: #e6f3ff;
+  }
+  .hero-scene {
+    background: linear-gradient(#e6f3ff, #e2f0fc);
+  }
+  .hero-scene img,
+  .hero-scene video,
+  .hero-foreground img {
+    width: 115%;
+    left: -7.5%;
+    height: 55%;
+    top: auto;
+    bottom: 0;
+    object-fit: fill;
+    position: absolute;
+  }
+  .hero-foreground {
+    clip-path: inset(80% 0 0);
+  }
+  :where(.ocean-portfolio) h1 {
+    top: 27%;
+    transform: scaleY(3.8);
+    font-size: 22.2vw;
+  }
+  .role {
+    top: 17%;
+  }
+  .hero-bottom {
+    bottom: 7% !important;
+  }
+  .caption h2 {
+    font-size: 28px;
+  }
+  .contact-row a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+.sea-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+}
+.camera .master {
+  mask-image: linear-gradient(transparent, #000 12px);
+}
+:where(.ocean-portfolio) header.scrolled:not(.dark) {
+  background: var(--paper);
+}
+@media (max-width: 700px) {
+  :where(.ocean-portfolio) h1 {
+    transform: scaleY(5.5);
+  }
+}
+.hero-foreground {
+  clip-path: polygon(
+    0 67.8%,
+    30.7% 67.8%,
+    30.7% 67%,
+    32% 67%,
+    32% 66%,
+    33.2% 66%,
+    33.2% 64.8%,
+    33.4% 64.8%,
+    33.4% 63.3%,
+    33.6% 63.3%,
+    33.6% 64.8%,
+    33.9% 64.8%,
+    33.9% 66%,
+    35% 66%,
+    35% 67.8%,
+    100% 67.8%,
+    100% 100%,
+    0 100%
+  );
+}
+@media (max-width: 700px) {
+  .hero-foreground {
+    clip-path: inset(80% 0 0);
+  }
+}
