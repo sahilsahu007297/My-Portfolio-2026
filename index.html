@@ -68,7 +68,11 @@
   <script>
     (() => {
       const loader = document.getElementById("arrival");
-      if (location.pathname !== "/" || location.search || location.hash) { loader.remove(); return; }
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      if (location.pathname !== "/" || location.search || location.hash || motion.matches) {
+        loader.remove();
+        return;
+      }
       const canvas = loader.querySelector("canvas");
       const readout = loader.querySelector(".readout");
       const counter = loader.querySelector("output");
@@ -76,10 +80,9 @@
       photo.fetchPriority = "high";
       photo.src = document.documentElement.dataset.theme === "dark"
         ? "/assets/valley-jet-night.webp" : "/assets/valley-jet-day.webp";
-      const motion = matchMedia("(prefers-reduced-motion: reduce)");
       const ctx = canvas.getContext("2d");
 
-      if (!ctx || motion.matches) { loader.remove(); return; }
+      if (!ctx) { loader.remove(); return; }
 
       const duration = 3400;
       const paper = getComputedStyle(loader).getPropertyValue("--paper").trim();
@@ -90,7 +93,7 @@
         return t * t * (3 - 2 * t);
       };
 
-      let width, height, columns, pitch, frame;
+      let width, height, columns, pitch, frame, timeout;
       let start;
       let ready = photo.complete;
       let stopped = false;
@@ -162,8 +165,11 @@
       }
 
       function finish() {
+        if (stopped) return;
         stopped = true;
         cancelAnimationFrame(frame);
+        clearTimeout(timeout);
+        window.removeEventListener("hero-mounted", begin);
         window.removeEventListener("resize", resize);
         motion.removeEventListener("change", onMotionChange);
         loader.remove();
@@ -183,11 +189,17 @@
         else frame = requestAnimationFrame(animate);
       }
 
+      function begin() {
+        clearTimeout(timeout);
+        frame = requestAnimationFrame(animate);
+      }
+
       loader.hidden = false;
       resize();
       window.addEventListener("resize", resize, { passive: true });
       motion.addEventListener("change", onMotionChange);
-      window.addEventListener("hero-mounted", () => { if (!stopped) frame = requestAnimationFrame(animate); }, { once: true });
+      window.addEventListener("hero-mounted", begin, { once: true });
+      timeout = setTimeout(finish, 8000);
     })();
   </script>
     <script type="module" src="/src/main.jsx"></script>
