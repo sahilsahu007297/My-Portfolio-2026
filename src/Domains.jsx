@@ -17,7 +17,7 @@ export default function Domains() {
   const visible = useSeen(directory, "0px");
   return <section className="domains" id="domains" aria-labelledby="domains-title">
     <img className="port-panorama" src="/assets/fjord-port.webp" loading="lazy" decoding="async"
-      width="1672" height="941" alt="An amber ring rises behind the mountain port, reflecting across the water beside the red-lit harbor tower."/>
+      width="1672" height="941" alt="A mountain harbor with ships and a red control tower overlooking the fjord."/>
     <div className="port-directory" ref={directory} data-visible={visible}>
       <h2 id="domains-title"><strong>Areas</strong> <span>I’ve<br/> worked in.</span></h2>
       <ul>{featured.map((project, i) => <li key={project.id} style={{"--row":Math.floor(i/2)}}>

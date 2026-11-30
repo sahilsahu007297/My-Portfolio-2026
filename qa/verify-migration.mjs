@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { chromium, expect } from "@playwright/test";
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -73,7 +73,7 @@ try {
   }
   await mobile.goto(base);
   await expect(mobile.locator(".ripple-cursor-layer")).toBeHidden();
-  await expect(mobile.locator(".journey-accessible article")).toHaveCount(6);
+  await expect(mobile.locator(".journey-accessible article")).toHaveCount(8);
   const projectLink = mobile.locator("#featured .project-link").first();
   await projectLink.click();
   await expect(mobile.locator(".editorial-page")).toBeVisible();
@@ -84,4 +84,3 @@ try {
 } finally {
   await browser.close();
 }
-

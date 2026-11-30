@@ -1,0 +1,89 @@
+﻿.warehouse{--show:0;--cloth:.002;--door:0%;--camera:1;height:600svh;position:relative;color:#fff2d8;background:#17100e;z-index:2}
+.warehouse-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.warehouse-camera{position:absolute;inset:0;transform:scale(var(--camera));background:url('/assets/warehouse-open.webp') center/100% 100%}
+.shutter-aperture{position:absolute;inset:16.7% 7.1% 13.1%;overflow:hidden}
+.shutter-sheet{width:100%;height:100%;background:url('/assets/warehouse-door.webp') center/100% 100%;transform:translateY(var(--door));box-shadow:0 9px 15px #000b}
+.warehouse-exhibit{position:absolute;inset:0;opacity:var(--show);background:linear-gradient(90deg,#100e0b80,transparent 60%);font-family:Body,sans-serif}
+.warehouse-exhibit h2,.warehouse-exhibit h3{font-family:"Bodoni MT",Didot,Georgia,serif;font-weight:400;letter-spacing:-.055em;margin:0;color:inherit}
+.warehouse-exhibit h2{position:absolute;top:9%;left:5%;font-size:clamp(65px,9vw,175px);line-height:.83}
+.warehouse-caption{position:absolute;top:52%;left:5.4%;max-width:37%;animation:exhibit-caption .55s both}
+@keyframes exhibit-caption{from{opacity:0;transform:translateY(.6em)}}
+.warehouse-caption h3{font-size:clamp(32px,3.9vw,82px);line-height:1.05}
+.warehouse-caption p{font-size:clamp(10px,1vw,16px);letter-spacing:.24em;text-transform:uppercase;margin:12px 0 24px}
+.warehouse-caption .project-link{display:inline-flex;position:static;width:auto;height:auto;color:inherit;text-decoration:none;border:1px solid #e2d5bd;border-radius:99px;padding:10px 18px;background:#18171688;font:15px Body,sans-serif}
+.hanging-frame{position:absolute;top:20%;right:5%;width:49%;height:59%;perspective:1000px}
+.hanging-frame:before{content:"";position:absolute;bottom:99%;height:70%;width:100%;background:repeating-linear-gradient(90deg,#927c56 0 1px,transparent 2px 19.9%)}
+.hanging-print{position:absolute;inset:0;transform-origin:top;transform:rotateY(-9deg) skewY(-4deg) scaleY(var(--cloth));background:#e2c396;border:2px solid #b69a76;border-radius:1% 0 1.6% 1%;box-shadow:2px 12px 22px #0007;overflow:hidden}
+.hanging-print:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(97deg,#0000 0%,#81623e24 10%,#fff3 12%,transparent 17%),repeating-linear-gradient(0deg,transparent 0 2px,#4c3b2514 3px);mix-blend-mode:multiply;box-shadow:inset 0 0 18px #75624350}
+.print-layer,.hangar-print,.study-art{position:absolute;inset:0}
+.print-layer{transition:clip-path .72s cubic-bezier(.33,0,.15,1)}
+.hangar-print{background:repeating-radial-gradient(ellipse at 8% 120%,transparent 0 11px,#51442d22 12px,transparent 13px 19px),var(--paper-tone);overflow:hidden;color:#1e261e}
+.print-lettering{position:absolute;top:7%;left:5%;font:600 clamp(25px,4.2vw,76px)/1 Body,sans-serif;letter-spacing:-.07em}
+.print-lettering small{display:block;font:12px Body,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
+.print-device{position:absolute;width:79%;height:60%;right:-3%;bottom:3%;border:clamp(4px,.6vw,11px) solid #24231f;border-radius:12px;overflow:hidden;transform:rotate(-4deg);background:#252521;box-shadow:-12px 18px 16px #30241766}
+.print-device img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone-photo{width:48%;height:95%;right:0;bottom:-5%;border:none;box-shadow:none;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 18%);transform:none}
+.warehouse-index{position:absolute;bottom:4%;left:3.5%;right:3.5%;display:flex;overflow-x:auto;border-bottom:1px solid #d6c5a85c}
+.warehouse-index button{border:0;border-bottom:2px solid transparent;background:transparent;color:#fff2d6aa;padding:10px 1.4vw;font:clamp(12px,1vw,18px) Body,sans-serif;white-space:nowrap;cursor:pointer}
+.warehouse-index button[aria-current]{color:white;border-color:#f4e0ba}
+.independent h2{font-size:clamp(46px,5.3vw,100px);top:16%;left:10%}
+.independent .hanging-frame{top:39%;height:32%;right:10%;width:47%}
+.independent .hanging-frame:before{display:none}
+.independent .hanging-print{transform:scaleY(var(--cloth));border-radius:0}
+.independent .warehouse-caption{top:45%;left:10%;max-width:31%}
+.independent .warehouse-caption p{text-transform:none;letter-spacing:0;font:italic clamp(16px,1.5vw,26px) Georgia,serif}
+.study-art{background:#0c2734;color:#65c9da;overflow:hidden}
+.study-art i{position:absolute;left:calc(-22% + var(--i)*2%);top:calc(33% + var(--i)*1%);width:95%;height:75%;border:2px solid currentColor;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 9px currentColor}
+.print-frequency .study-art{background:#311e16;color:#ffb244}.print-frequency i{left:calc(3% + var(--i)*4%);top:20%;width:2%;height:calc(25% + mod(var(--i)*13,53)*1%);transform:none}
+.print-afterlight .study-art{background:linear-gradient(15deg,#221f54,#aa5372,#feb882)}.print-afterlight i{border-radius:0;filter:blur(5px);opacity:.3}
+.print-type-play .study-art{background:#e8d6b9;color:#9d402d}.print-type-play i{border:0;box-shadow:none;font:italic 7vw Georgia;left:calc(-10% + var(--i)*12%);top:calc(12% + var(--i)*2%)}
+.print-small-hours .study-art{background:#dcd2c0;color:#434339}.print-small-hours i{left:50%;top:50%;width:2px;height:36%;border:0;background:currentColor;transform-origin:top;transform:rotate(calc(var(--i)*15deg));box-shadow:none;clip-path:inset(72% 0 0)}
+.print-terrain .study-art{background:#334037;color:#d7c995}.print-terrain i{border-radius:45% 37% 62% 33%;width:calc(26% + var(--i)*4%);height:calc(22% + var(--i)*6%);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-13deg);box-shadow:none}
+.warehouse.still{height:100svh;--show:1;--cloth:1;--door:-101%;--camera:1.25}
+.warehouse.still *{animation:none;transition:none}
+@media(max-width:700px){.warehouse-camera{width:180%;left:-40%}.warehouse-exhibit h2{font-size:15vw;left:6%;top:9%}.warehouse-exhibit h2 br{display:none}.warehouse-exhibit h2 br:after{content:' '}.warehouse-exhibit .hanging-frame{top:29%;height:34%;width:83%;right:8%}.warehouse-exhibit .warehouse-caption{top:69%;left:7%;max-width:90%}.warehouse-caption p{margin:6px 0 12px}.warehouse-index{bottom:2%}.print-lettering{font-size:8vw}.independent h2{font-size:11vw}.warehouse-index button{padding:9px}}
+.warehouse.independent:not(.still){margin-top:-100svh}.warehouse.independent.still{visibility:visible!important}
+.print-pattern{position:absolute;inset:32% 0 0;opacity:.66;mask-image:linear-gradient(155deg,transparent,#000 48%)}
+.print-canact .print-pattern{background:repeating-linear-gradient(33deg,transparent 0 26px,#6c593f 27px,#f1dfa8 29px,transparent 32px 60px),repeating-linear-gradient(112deg,transparent 0 34px,#826e4a 35px,#f3dca3 38px,transparent 39px 55px);transform:scale(1.12) rotate(-5deg)}
+.print-dtps .print-pattern,.print-algae-tree .print-pattern{background:repeating-radial-gradient(ellipse at 1% 94%,transparent 0 18px,#304d30 19px,transparent 21px 25px)}
+.print-mwfuturetech .print-pattern,.print-talio .print-pattern,.print-teamio .print-pattern{background-image:linear-gradient(#262e382e 1px,transparent 1px),linear-gradient(90deg,#262e3838 1px,transparent 1px);background-size:26px 26px;transform:skew(-15deg)}
+.phone-photo{width:50%;height:100%;bottom:-3%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.phone-photo img{mask-image:linear-gradient(0deg,#000 75%,transparent)}
+.cloth-hem{position:absolute;inset:0;pointer-events:none;border:3px double #82694d78;background:repeating-linear-gradient(90deg,transparent 0 19.65%,#43301d70 19.8%,transparent 20%) top/100% 7px no-repeat;box-shadow:inset 0 -5px 5px #714e262e}
+body:has(.curtain-dialog[open]){overflow:hidden}
+.curtain-dialog{position:fixed;inset:0;margin:auto;width:84vw;height:88svh;max-width:1600px;max-height:none;border:0;padding:0;background:#ead0a4 url('/assets/warehouse-linen.webp') center/100% 100%;color:#30251c;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 85px #0008}
+.curtain-dialog::backdrop{background:#150f0a58;backdrop-filter:blur(10px)}
+.curtain-dialog .detail{padding:0;background:transparent;color:inherit;min-height:0}
+html .curtain-dialog .editorial-page{min-height:88svh;padding:clamp(32px,5vw,90px) 7%;background:none;box-shadow:none;color:#30251c}
+html .curtain-dialog .editorial-page p,html .curtain-dialog .artifacts figcaption{color:#403328}
+.curtain-dialog .editorial-page h1{font:400 clamp(45px,6vw,105px)/1 "Bodoni MT",Georgia,serif;letter-spacing:-.055em}
+.curtain-dialog .detail-cover{max-height:55svh;object-fit:contain}
+.curtain-dialog .back-link{color:inherit;margin-bottom:20px}
+.hanging-print{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.warehouse:not(.independent) .hanging-print{border:none;border-radius:0;background:url('/assets/warehouse-linen.webp') center/100% 100%;clip-path:polygon(1% 1%,18% 3%,50% 4%,82% 3%,99% 1%,99% 87%,84% 92%,66% 95%,50% 96%,31% 95%,15% 92%,1% 88%);animation:linen-breathe 7s ease-in-out infinite alternate}
+@keyframes linen-breathe{from{rotate:-.32deg}to{rotate:.38deg}}
+.warehouse:not(.independent) .hanging-print:after{background:url('/assets/warehouse-linen.webp') center/100% 100%;mix-blend-mode:multiply;box-shadow:none}
+.warehouse:not(.independent) .cloth-hem{display:none}
+.warehouse:not(.independent) .hangar-print{background:linear-gradient(122deg,#fffaf0,#f6eddd)}
+.warehouse:not(.independent) .print-pattern{opacity:.26}
+.print-lettering{top:11%;left:7%}
+.print-device{bottom:10%;right:5%;width:76%;height:58%;border-width:5px;box-shadow:0 5px 8px #30241735}
+.print-device.phone-photo{width:45%;height:85%;right:4%;bottom:8%;border:0}
+.print-layer{transition:clip-path 1.35s cubic-bezier(.35,.02,.23,1)}
+.warehouse.still .hanging-print{animation:none}
+#detail-content.curtain-dialog .detail,#detail-content.curtain-dialog .editorial-page{background:transparent;color:#30251c}#detail-content.curtain-dialog .editorial-page :is(h1,h2,a){color:#30251c}
+.warehouse:not(.still){height:920svh}
+.warehouse:not(.still) .print-layer{transition:none;mask-image:linear-gradient(95deg,#000 calc(var(--ink-edge,-8%) - 6%),transparent calc(var(--ink-edge,-8%) + 6%))}
+.warehouse:not(.independent) .hanging-frame{transform:perspective(1000px) rotateY(-9deg) skewY(-4deg);transform-origin:top center}
+.warehouse:not(.independent) .hanging-frame:before{display:none}
+.warehouse:not(.independent) .hanging-print{transform:scaleY(var(--cloth));animation:none}
+.curtain-cords{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scaleY(var(--cloth));transform-origin:top;z-index:1}
+.curtain-cords path{fill:none;stroke:#bb9c70;stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(1px 1px 1px #352715)}
+.warehouse .print-device{left:50%;right:auto;top:48%;bottom:auto;transform:translate(-50%,-50%);width:76%;height:auto;aspect-ratio:2.15;border:clamp(3px,.48vw,9px) solid #242421;border-radius:9px;overflow:visible;box-shadow:0 8px 12px #30241742}
+.warehouse .print-device img{display:block;width:100%;height:100%;border-radius:3px;object-fit:contain}
+.warehouse .print-device:not(.phone-photo):after{content:"";position:absolute;left:-5%;right:-5%;top:100%;height:6%;background:linear-gradient(#555653,#b7b4aa 58%,#383833);clip-path:polygon(5% 0,95% 0,100% 75%,98% 100%,2% 100%,0 75%)}
+.warehouse .print-device.phone-photo{height:76%;width:auto;aspect-ratio:106/208;border:0;mask:none;background:none;mix-blend-mode:normal;box-shadow:none;filter:drop-shadow(3px 5px 4px #37251366)}
+.warehouse .phone-photo img{object-fit:fill;mask:none;clip-path:polygon(7% 4%,83% 0%,89% 1%,94% 5%,100% 92%,98% 97%,92% 99%,12% 100%,7% 97%,5% 93%,0 10%,2% 6%)}
+html[data-theme=light] .warehouse-camera{background-image:url('/assets/warehouse-open-day.webp')}
+html[data-theme=light] .shutter-sheet{background-image:url('/assets/warehouse-door-day.webp')}
+html[data-theme=light] .warehouse-exhibit{background:linear-gradient(90deg,#101b2096,transparent 60%),linear-gradient(0deg,#101619a8,transparent 14%)}

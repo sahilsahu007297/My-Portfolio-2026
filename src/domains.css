@@ -34,3 +34,9 @@
   .port-directory[data-visible=true] li {animation:port-type-in .66s calc(.16s + var(--row)*.1s) both}
   @keyframes port-type-in {from{opacity:0;clip-path:inset(0 0 100%);transform:translateY(8px)}to{opacity:1;clip-path:inset(-4px);transform:none}}
 }
+html[data-theme=light] .domains{color:#162e36;background:#e7eef0}
+html[data-theme=light] .port-panorama{content:url('/assets/fjord-port-day.webp')}
+html[data-theme=light] .domains::before{background:linear-gradient(90deg,#f6f2e9ed,#edf0e7bb 30%,transparent 62%)}
+html[data-theme=light] .port-directory :is(h2,h2>span,.industry-symbol,small,small span){color:#25434a}
+html[data-theme=light] .port-directory :is(ul,li){border-color:#3d575b55}
+html[data-theme=light] .port-directory a:is(:hover,:focus-visible){color:#733b1d}

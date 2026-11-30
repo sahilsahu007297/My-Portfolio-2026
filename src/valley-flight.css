@@ -1,0 +1,102 @@
+.valley-scroll,.flight-journal{--cream:#fff4df;--serif:"Baskerville","Times New Roman",serif;position:relative;color:var(--cream);background:#101416}
+.valley-scroll{height:290svh}
+.valley-still,.flight-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.valley-image,.valley-cover,.valley-intro{position:absolute;inset:0}
+.valley-image{background:url('/assets/eclipse-valley.webp') center/cover;transform:scale(calc(1 + var(--zoom,0)*.065))}
+.valley-cover,.valley-intro{transition:opacity .5s ease;color:#fff8ec}
+.valley-scroll a,.flight-mast a{color:inherit;text-decoration:none}
+.valley-cover .valley-nav,.valley-cover footer{position:absolute;left:3.4%;right:3%;display:flex;align-items:center;justify-content:space-between}
+.valley-cover .valley-nav{top:20px;right:calc(2% + 60px);font-size:clamp(18px,1.6vw,26px)}
+.valley-cover footer{bottom:5%;align-items:flex-end;background:transparent}
+.valley-cover footer small,.valley-intro>small,.valley-cover h1 small{display:block;font:600 12px/1.2 Body,sans-serif;text-transform:uppercase;letter-spacing:.37em}
+.valley-cover footer small{margin-top:20px;font-size:10px}
+.valley-pill{display:inline-flex;align-items:center;padding:10px 21px;border:1px solid #b0d8e270;border-radius:99px;background:linear-gradient(145deg,#173438bb,#12212799);box-shadow:inset 0 1px 1px #ffffff60;backdrop-filter:blur(9px);font:400 14px/1.2 Body,sans-serif}
+.valley-role{position:absolute;top:15%;left:6.4%;text-transform:uppercase;padding:7px 13px}
+.valley-role i{width:5px;height:5px;border-radius:50%;background:#fff152;box-shadow:0 0 8px gold;margin-right:9px}
+.valley-cover h1,.valley-intro h2,.flight-heading h2,.flight-paper h3{font-family:var(--serif);font-weight:400;letter-spacing:-.055em;margin:0}
+.valley-cover h1{position:absolute;top:13.3%;width:100%;text-align:center;text-transform:uppercase;font-size:14.8vw;line-height:.91;pointer-events:none}
+.valley-cover h1 small{font-size:clamp(16px,2vw,40px);letter-spacing:.52em;margin-bottom:1vw}
+.valley-intro{text-align:center;opacity:0;pointer-events:none}
+.valley-intro>small{margin-top:23px}
+.valley-intro>div{position:absolute;top:23%;width:100%;padding:0 6%}
+.valley-intro h2{font-size:clamp(36px,4.5vw,88px);line-height:1}
+.valley-intro p{max-width:820px;margin:15px auto;font:400 clamp(15px,1.22vw,23px)/1.55 Body,sans-serif;opacity:0;transition:opacity .55s}
+:is(.valley-scroll,.purpose-harbor)[data-phase="1"] .valley-intro,:is(.valley-scroll,.purpose-harbor)[data-phase="1"] .valley-intro p{opacity:1}
+:is(.valley-scroll,.purpose-harbor)[data-phase="1"] .valley-intro p{transition-delay:150ms}
+.valley-scroll:not([data-phase="0"]) .valley-cover{opacity:0;pointer-events:none}
+.valley-scroll #about{position:absolute;top:40%;scroll-margin-top:0}
+.flight-journal{height:670svh}
+.flight-world{position:absolute;inset:0 auto 0 0;width:max(168vw,200svh);background:url('/assets/harbor-flight.webp') center/cover;will-change:transform}
+.flight-route{position:absolute;width:100%;height:100%;inset:0;fill:none;stroke:#f9dfb3bd;stroke-width:1.4;stroke-dasharray:5 5}
+.flight-route path{vector-effect:non-scaling-stroke}
+.flight-marker,.flight-plane{position:absolute;transform:translate(-50%,-50%)}
+.flight-marker{font:16px var(--serif);white-space:nowrap;transform:translate(-50%,-6px);text-align:center;text-shadow:0 2px 4px #000}
+.flight-marker i{display:block;width:12px;height:12px;border-radius:50%;background:#152b2e;border:1.5px solid #f7deab;margin:0 auto 10px}
+.flight-marker[data-current=true] i{background:#ad4834}
+.flight-plane{width:clamp(50px,4vw,90px);filter:drop-shadow(3px 10px 3px #0009);margin-top:-8px}
+.flight-mast{position:absolute;inset:0 0 auto;text-align:center;padding:20px;background:linear-gradient(#0710129e,transparent);text-transform:uppercase}
+.flight-mast small{font:12px Body,sans-serif;letter-spacing:.16em}
+.flight-mast strong{font:23px var(--serif);letter-spacing:.015em}
+.flight-mast a{position:absolute;right:max(78px,6%);top:26px;font:15px Body,sans-serif;text-transform:none}
+.flight-heading{position:absolute;left:5.5%;top:42%;text-shadow:0 2px 18px #06191a}
+.flight-heading h2{font-size:clamp(58px,7.6vw,150px);line-height:1}
+.flight-heading p{margin:8px;font-size:clamp(15px,1.4vw,24px)}
+.flight-note{position:absolute;left:3%;top:50%;transform:translateY(-50%);width:clamp(260px,24vw,390px);animation:note-arrive .36s ease}
+.flight-note.right{left:auto;right:3%}
+@keyframes note-arrive{from{opacity:0}}
+.flight-paper{padding:clamp(22px,2vw,38px);color:#30291f;background:repeating-linear-gradient(8deg,#f4eddd 0px,#f0e7d7 3px,#f4ecdf 6px);border:5px double #75634d;box-shadow:0 12px 34px #0005;font:clamp(16px,1.24vw,21px)/1.45 var(--serif)}
+.flight-paper small{display:flex;align-items:center;gap:12px;font:11px Body,sans-serif;letter-spacing:.14em}
+.flight-paper small:after{content:"";height:1px;background:#ad9e85;flex:1}
+.flight-paper h3{font-size:clamp(35px,3.6vw,65px);line-height:.98;margin:22px 0 10px}
+.paper-sketch{display:grid;justify-items:center;gap:3px;margin-top:22px;padding:20px 0 8px;border-top:1px solid #b4a893;font-style:italic}
+.paper-sketch span{border:1px solid #8d7964;padding:3px 12px;transform:rotate(-2deg)}
+.paper-sketch span:last-child{border-color:#a54935;transform:rotate(1deg)}
+.flight-static{height:auto}.flight-static .flight-stage{position:relative;height:65svh}
+.flight-static .flight-notes{display:grid;position:relative;inset:auto;width:auto;height:auto;overflow:visible;clip-path:none;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;padding:4vw;background:#172628}
+@media(max-width:700px){.valley-role{top:17%;left:5%;font-size:10px}.valley-cover h1{top:25%;font-size:18.3vw}.valley-intro>div{top:20%}.valley-intro p{max-width:44ch}.flight-note,.flight-note.right{top:auto;bottom:3%;left:5%;right:5%;width:auto;transform:none}.flight-note .paper-sketch{display:none}.flight-note h3{margin:10px 0}.flight-note p{margin:8px 0 0}.flight-mast{text-align:left}.flight-heading{top:35%}}
+@media(prefers-reduced-motion:reduce){.valley-cover,.valley-intro,.valley-intro p{transition:none}}
+
+.flight-notes .flight-paper p{color:inherit}
+.valley-cover h1{left:0;transform:none;mix-blend-mode:normal;color:inherit;font-family:"Bodoni MT",Didot,"Baskerville Old Face","Times New Roman",serif;font-size:min(14.7vw,31svh);line-height:.82;letter-spacing:-.045em}
+.valley-cover h1 small{margin-bottom:.65vw}
+.valley-intro>div{top:23.6%}
+.valley-intro h2{font:500 clamp(16px,1.42vw,30px)/1.35 Body,sans-serif;text-transform:uppercase;letter-spacing:.48em;text-wrap:balance}
+.valley-intro p{max-width:95%;font-size:clamp(15px,1.14vw,22px);letter-spacing:.055em;line-height:1.5;margin:13px auto 0}
+.valley-intro>small{font-size:clamp(11px,.92vw,17px);letter-spacing:.44em}
+html[data-theme=light] :is(.valley-image){background-image:url('/assets/eclipse-valley-day.webp')}
+html[data-theme=light] .flight-world{background-image:url('/assets/harbor-flight-day.webp')}
+html[data-theme=light] :is(.valley-cover,.valley-intro){color:#172e39}
+html[data-theme=light] :is(.valley-cover footer,.valley-cover .valley-pill){color:#fff8ed}
+.valley-cover footer>a{display:grid;justify-items:center;gap:3px;font-size:21px}
+.valley-cover footer>a:before{content:"";width:16px;height:30px;border:2px solid currentColor;border-radius:14px;background:radial-gradient(ellipse at 50% 25%,currentColor 1px,transparent 2px)}
+@media(max-width:700px){.valley-cover h1{font-size:18vw}.valley-intro h2{letter-spacing:.24em}.valley-intro p{max-width:38ch;font-size:15px;letter-spacing:.025em}.intro-break{display:none}}
+
+.valley-camera{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.valley-scroll{position:sticky;top:-190svh}
+.flight-journal{z-index:1}
+.valley-cover .valley-nav{top:max(12px,env(safe-area-inset-top));height:44px;right:calc(max(16px,2vw) + 55px)}
+.valley-nav>a:first-child{font:italic 700 clamp(23px,1.8vw,35px)/1 Georgia,serif;letter-spacing:-.065em}
+.valley-cover{opacity:var(--chrome,1);transition:none}
+.valley-scroll[data-ready=false] :is(.valley-cover,.title-dock){visibility:hidden}
+.title-dock{position:absolute;pointer-events:none;left:0;right:0;top:calc(13.3% * (1 - var(--dock)) + 14px * var(--dock));transform-origin:50% 0;transform:scale(calc(1 - .9 * var(--dock)));color:#fff8ed}
+.title-dock h1{position:static;width:auto;margin:0;text-align:center;font:400 min(14.7vw,31svh)/.82 "Bodoni MT",Didot,Georgia,serif;letter-spacing:-.045em;text-transform:uppercase;transform:none;mix-blend-mode:normal;color:inherit}
+.title-dock small{display:block;margin-bottom:.65vw;font:600 2vw/1.2 Body,sans-serif;letter-spacing:.52em}
+html[data-theme=light] .title-dock{color:#172e39}
+@media(prefers-reduced-motion:no-preference){
+.valley-scroll[data-ready=true] :is(.valley-nav,.valley-role,.valley-cover footer,.title-dock h1){animation:valley-arrive 1.05s cubic-bezier(.2,.7,.2,1) both}
+.valley-scroll[data-ready=true] .title-dock h1{animation-delay:.18s}
+.valley-scroll[data-ready=true] .valley-cover footer{animation-delay:.35s}
+@keyframes valley-arrive{from{opacity:0;translate:0 12px;filter:blur(3px)}}
+.valley-intro :is(h2,p span){display:block;opacity:0;translate:0 13px;transition:translate .85s ease,opacity .85s ease}
+:is(.valley-scroll,.purpose-harbor)[data-phase="1"] .valley-intro :is(h2,p span){opacity:1;translate:0}
+.valley-intro p span{transition-delay:.15s}.valley-intro p span+span{transition-delay:.26s}
+}
+.flight-world{transform-origin:0 50%;width:100%}
+.flight-plane{width:clamp(64px,5.4vw,104px);margin-top:-18px}
+.flight-journal :is(.flight-route,.flight-marker,.flight-plane){opacity:var(--approach,0)}
+.flight-heading{top:50%;left:50%;width:95%;text-align:center;transform:translate(-50%,-50%);opacity:calc(1 - var(--approach,0))}
+.flight-journal[data-paper=right] .flight-note{left:auto;right:3%}
+.flight-journal[data-paper=left] .flight-note{left:3%;right:auto}
+@media(max-width:700px){.valley-cover .valley-nav{top:9px;right:66px}.title-dock{top:calc(25% * (1 - var(--dock)) + 16px * var(--dock));transform:scale(calc(1 - .72 * var(--dock)))}.title-dock h1{font-size:18vw}.title-dock small{font-size:15px}.flight-journal[data-paper] .flight-note{left:5%;right:5%}.flight-note{max-height:40svh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){.valley-scroll{position:relative;top:0}.valley-intro p span{display:block}}
+body:has(.valley-scroll:not([data-phase="0"])) .theme-hint{visibility:hidden}.title-dock small{font-size:calc(2vw + var(--dock)*2.6vw)}

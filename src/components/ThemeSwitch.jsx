@@ -1,16 +1,31 @@
 import { useEffect, useState } from "react";
 import "../theme.css";
 
+function pop() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  const audio = new Audio();
+  audio.resume().then(() => {
+    const tone = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime;
+    tone.frequency.setValueAtTime(790,now);
+    tone.frequency.exponentialRampToValueAtTime(280,now+.09);
+    gain.gain.setValueAtTime(.055,now);
+    gain.gain.exponentialRampToValueAtTime(.001,now+.105);
+    tone.connect(gain).connect(audio.destination);
+    tone.onended=()=>audio.close();
+    tone.start(now); tone.stop(now+.11);
+  }).catch(()=>audio.close());
+}
 export default function ThemeSwitch() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
   const [hint, setHint] = useState(false);
   useEffect(() => {
     let show, hide;
     function cue() {
-      try { if (sessionStorage.getItem("theme-hint-seen")) return; } catch {}
+      if (location.pathname !== "/" || location.search || location.hash) return;
       show = setTimeout(() => {
         setHint(true);
-        try { sessionStorage.setItem("theme-hint-seen", "1"); } catch {}
+        if (navigator.userActivation?.hasBeenActive) pop();
         hide = setTimeout(() => setHint(false), 8500);
       }, 1250);
     }
@@ -21,6 +36,7 @@ export default function ThemeSwitch() {
     };
   }, []);
   function toggle() {
+    pop();
     setHint(false);
     const next = dark ? "light" : "dark";
     const apply = () => {

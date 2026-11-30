@@ -1,0 +1,9 @@
+html .ocean-portfolio main > .personal-statement.purpose-harbor{height:100svh;min-height:0;max-height:none;margin:0;padding:0;isolation:isolate;color:#fff0d7;background:#18151b url('/assets/purpose-harbor.webp') center/cover no-repeat}
+.purpose-wordmark{position:absolute;top:2%;color:inherit;text-decoration:none}
+.purpose-wordmark{left:50%;transform:translateX(-50%);text-align:center;text-transform:uppercase;font:600 10px/1 Body,sans-serif;letter-spacing:.12em}
+.purpose-wordmark strong{display:block;font:400 24px/1 Body,sans-serif;letter-spacing:-.065em}
+html .purpose-harbor .valley-intro{color:#fff8ec}
+@media(max-width:700px){.purpose-wordmark strong{font-size:18px}}
+html[data-theme=light] .ocean-portfolio main > .personal-statement.purpose-harbor{background-image:url('/assets/purpose-harbor-day.webp');color:#17313f}
+html[data-theme=light] .purpose-harbor .valley-intro{color:inherit}
+.coast-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
