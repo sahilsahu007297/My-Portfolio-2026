@@ -205,7 +205,7 @@ export default function App() {
     )
       return;
     event.preventDefault();
-    curtainOrigin.current = event.currentTarget.closest(".warehouse").querySelector(".hanging-print").getBoundingClientRect();
+    curtainOrigin.current = event.currentTarget.getBoundingClientRect();
     const galleryReturn = {
       y: scrollY,
       id: event.currentTarget.id,
@@ -229,6 +229,17 @@ export default function App() {
   }
   return (
     <div className="ocean-portfolio">
+      <svg aria-hidden="true" width="0" height="0" style={{position:"absolute"}}>
+        <defs>
+          <filter id="night-red-correction" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            {/* Select crimson highlights while excluding amber lamps and neutral surfaces. */}
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 -12 0 0 0" result="crimson"/>
+            <feColorMatrix in="SourceGraphic" type="matrix" values=".17 .41 .09 0 .008  .30 .63 .12 0 .014  .38 .73 .19 0 .025  0 0 0 1 0"/>
+            <feComposite in2="crimson" operator="in"/>
+            <feComposite in2="SourceGraphic" operator="over"/>
+          </filter>
+        </defs>
+      </svg>
       <a className="skip-link" href={project ? "#detail-content" : "#about"}>
         Skip to content
       </a>
@@ -241,6 +252,7 @@ export default function App() {
           <ValleyHero reduced={reduced} />
           <FlightJournal reduced={reduced} />
           <Domains />
+          <div className="warehouse-sequence">
           <Gallery
             kind="featured"
             items={featured}
@@ -254,6 +266,7 @@ export default function App() {
             openProject={openProject}
           />
 
+          </div>
           <PortfolioCollections />
           <PersonalStatement />
           <ContactFooter />

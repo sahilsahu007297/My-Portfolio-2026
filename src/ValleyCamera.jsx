@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // The distant ridgeline is the pivot. The valley floor and flanking rock faces
 // approach the viewer at different rates as the camera enters the landscape.
@@ -12,7 +12,7 @@ export default function ValleyCamera({ progress }) {
     const shaders = [
       [gl.VERTEX_SHADER, "attribute vec2 pos; varying vec2 uv; void main(){uv=pos*vec2(.5,-.5)+.5;gl_Position=vec4(pos,0.,1.);}"],
       [gl.FRAGMENT_SHADER, `precision highp float;
-        varying vec2 uv; uniform vec2 crop; uniform float travel; uniform sampler2D photo;
+        varying vec2 uv; uniform vec2 crop; uniform float travel, clock; uniform vec2 look; uniform sampler2D photo;
         void main(){
           vec2 point=(uv-.5)*crop+.5;
           float terrain=smoothstep(.45,.98,point.y);
@@ -21,6 +21,11 @@ export default function ValleyCamera({ progress }) {
           vec2 pivot=vec2(.5,.48);
           vec2 sampleAt=pivot+(point-pivot)/(1.+travel*(.065+.145*depth));
           sampleAt.y-=travel*.008*depth;
+          float ridge=.43-.24*pow(abs(point.x-.5)*2.,2.);
+          float cloudBand=1.-smoothstep(ridge-.10,ridge-.015,point.y);
+          float phase=clock*0.22439948; // One full drift every 28 seconds.
+          sampleAt=.5+(sampleAt-.5)*.979+look*(.0013+depth*.0072);
+          sampleAt+=cloudBand*vec2(.0055*sin(phase+point.y*5.),.0012*cos(phase+point.x*4.));
           gl_FragColor=texture2D(photo,1.-abs(mod(sampleAt,2.)-1.));
         }`]
     ].map(([kind, source]) => {
@@ -40,15 +45,29 @@ export default function ValleyCamera({ progress }) {
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     const crop=gl.getUniformLocation(program,"crop"), travel=gl.getUniformLocation(program,"travel");
     let frame=0, ready=false, ratio=2, photo;
-    function render(){
+    const look=gl.getUniformLocation(program,"look"), clock=gl.getUniformLocation(program,"clock");
+    const scene=canvas.parentElement;
+    let x=0,y=0,targetX=0,targetY=0,visible=true;
+    function aim(event){
+      if(event.pointerType==="touch")return;
+      const bounds=scene.getBoundingClientRect();
+      targetX=2*(event.clientX-bounds.left)/bounds.width-1;
+      targetY=2*(event.clientY-bounds.top)/bounds.height-1;
+    }
+    function center(){targetX=0;targetY=0}
+    scene.addEventListener("pointermove",aim);scene.addEventListener("pointerleave",center);
+    function render(now){
       frame=0;
       const t=progress.current;
-      canvas.style.opacity=ready && t>0 ? "1":"0";
-      if(!ready || !t || canvas.getBoundingClientRect().bottom<=0) return;
-      const w=Math.round(canvas.clientWidth*devicePixelRatio), h=Math.round(canvas.clientHeight*devicePixelRatio);
+      canvas.style.opacity=ready ? "1":"0";
+      if(!ready || !visible || document.hidden) return;
+      x+=(targetX-x)*.085;y+=(targetY-y)*.085;
+      gl.uniform2f(look,x,y);gl.uniform1f(clock,now*.001);
+      const density=Math.min(2,devicePixelRatio);
+      const w=Math.round(canvas.clientWidth*density), h=Math.round(canvas.clientHeight*density);
       if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
       gl.viewport(0,0,w,h); gl.uniform2f(crop,Math.min(1,w/h/ratio),Math.min(1,ratio*h/w));
-      gl.uniform1f(travel,t*t*(3-2*t)); gl.drawArrays(gl.TRIANGLES,0,3);
+      gl.uniform1f(travel,t*t*(3-2*t)); gl.drawArrays(gl.TRIANGLES,0,3);queue();
     }
     const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
     function load(){
@@ -57,10 +76,12 @@ export default function ValleyCamera({ progress }) {
       photo.onload=()=>{ratio=photo.width/photo.height;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,photo);ready=true;queue()};
       photo.src=document.documentElement.dataset.theme==="light"?"/assets/eclipse-valley-day.webp":"/assets/eclipse-valley.webp";
     }
+    const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;queue()});
+    visibility.observe(canvas);document.addEventListener("visibilitychange",queue);
     load(); const observer=new MutationObserver(load);
     observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
     canvas.addEventListener("camera-update",queue);addEventListener("resize",queue);
-    return ()=>{observer.disconnect();photo.onload=null;cancelAnimationFrame(frame);canvas.removeEventListener("camera-update",queue);removeEventListener("resize",queue);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s))};
+    return ()=>{visibility.disconnect();document.removeEventListener("visibilitychange",queue);scene.removeEventListener("pointermove",aim);scene.removeEventListener("pointerleave",center);observer.disconnect();photo.onload=null;cancelAnimationFrame(frame);canvas.removeEventListener("camera-update",queue);removeEventListener("resize",queue);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s))};
   }, [progress]);
   return <canvas ref={ref} className="valley-camera" aria-hidden="true"/>;
 }

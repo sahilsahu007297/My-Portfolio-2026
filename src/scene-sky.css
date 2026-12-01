@@ -1,0 +1,18 @@
+.scene-sky{position:absolute;inset:0 0 auto;height:41%;overflow:hidden;pointer-events:none;mask-image:linear-gradient(#000 75%,transparent)}
+.sky-star{position:absolute;aspect-ratio:1;border-radius:50%;background:#dfedff}
+.sky-flight{position:absolute;width:var(--size);height:1px}
+.sky-streak{position:absolute;width:var(--trail);height:1px;margin-left:calc(-1 * var(--trail));transform-origin:right;background:linear-gradient(90deg,transparent,#aac8eb55 38%,#d5e9ffb8 82%,#f4faff);animation:meteor-descent var(--period) linear var(--delay) infinite}
+.sky-streak:after{content:"";position:absolute;right:0;top:50%;width:var(--core);height:var(--core);transform:translateY(-50%);border-radius:50%;background:#f4faff;box-shadow:0 0 var(--core) 1px #c2dbff99}
+@keyframes meteor-descent{
+  0%{opacity:0;transform:rotate(var(--angle)) translateX(0)}
+  8%,52%{opacity:var(--brightness)}
+  65%,100%{opacity:0;transform:rotate(var(--angle)) translateX(var(--distance))}
+}
+.sky-bird{display:none;width:calc(var(--size)*1.8);overflow:visible;fill:#24343c;opacity:.79;animation:sky-glide calc(29s + var(--index)*4s) linear infinite;animation-delay:calc(-5s * var(--index))}
+.sky-bird path{transform-origin:center;animation:sky-bank calc(2.3s + var(--index)*.2s) ease-in-out infinite}
+@keyframes sky-glide{0%{opacity:0;transform:translate(-8vw,6px)}12%,85%{opacity:.8}100%{opacity:0;transform:translate(18vw,-8px)}}
+@keyframes sky-bank{0%,36%,100%{transform:scaleY(.95)}17%{transform:scaleY(.42)}}
+
+[data-theme=light] .sky-streak,[data-theme=light] .sky-star{display:none}
+[data-theme=light] .sky-bird{display:block}
+@media(prefers-reduced-motion:reduce){.sky-streak{display:none}.sky-bird,.sky-bird path{animation:none}}

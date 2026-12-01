@@ -1,4 +1,4 @@
-﻿.warehouse{--show:0;--cloth:.002;--door:0%;--camera:1;height:600svh;position:relative;color:#fff2d8;background:#17100e;z-index:2}
+.warehouse{--show:0;--cloth:.002;--door:0%;--camera:1;height:600svh;position:relative;color:#fff2d8;background:#17100e;z-index:2}
 .warehouse-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .warehouse-camera{position:absolute;inset:0;transform:scale(var(--camera));background:url('/assets/warehouse-open.webp') center/100% 100%}
 .shutter-aperture{position:absolute;inset:16.7% 7.1% 13.1%;overflow:hidden}
@@ -87,3 +87,44 @@ html .curtain-dialog .editorial-page p,html .curtain-dialog .artifacts figcaptio
 html[data-theme=light] .warehouse-camera{background-image:url('/assets/warehouse-open-day.webp')}
 html[data-theme=light] .shutter-sheet{background-image:url('/assets/warehouse-door-day.webp')}
 html[data-theme=light] .warehouse-exhibit{background:linear-gradient(90deg,#101b2096,transparent 60%),linear-gradient(0deg,#101619a8,transparent 14%)}
+.warehouse.plate-gallery:not(.still){height:520svh}
+.plate-gallery .warehouse-stage{background:linear-gradient(#1416194d,#111417b8),url('/assets/warehouse-open.webp') center/cover}
+html[data-theme=light] .plate-gallery .warehouse-stage{background-image:linear-gradient(#20262a66,#18191788),url('/assets/warehouse-open-day.webp')}
+.plate-title{display:flex;align-items:center;justify-content:space-between;gap:2vw;padding-inline:3.5%;position:absolute;inset:auto 0 max(3svh,env(safe-area-inset-bottom));background:transparent;color:#f5f3ed;text-align:center;z-index:2;margin:0;font:400 clamp(32px,5.6vw,98px)/1 Georgia,serif;letter-spacing:-.055em;transform:translateY(calc((1 - var(--title-alpha,0))*16px));opacity:var(--title-alpha,0);pointer-events:none;text-shadow:0 2px 16px #0008}
+.plate-rail{position:absolute;inset:0;display:flex;gap:3vw;padding:0 4vw;align-items:center;overflow:auto hidden;scrollbar-color:#8a8980 #242524;transform:translateY(var(--plate-y,-105svh))}
+.plate-mount{position:relative;flex:0 0 28.65vw;filter:drop-shadow(8px 13px 8px #0008)}
+.steel-rod{position:absolute;left:50%;bottom:99%;height:65svh;width:clamp(7px,.72vw,15px);background:linear-gradient(90deg,#292c2e,#858988 24%,#e3ded1 40%,#797b79 58%,#363b3a);border-inline:1px solid #242627}
+.steel-rod:after{content:"";position:absolute;bottom:-4px;left:-70%;width:240%;height:22px;border-radius:3px;background:linear-gradient(90deg,#383d3c,#afb0a5,#454846);border-block:3px ridge #747570;z-index:1}
+.plate-mount a.metal-plate{position:relative;display:block;inset:auto;width:auto;height:auto;overflow:hidden;padding:clamp(12px,1.35vw,24px);color:#f3f1e9;text-decoration:none;border:2px outset #91938c;border-radius:5px;background:repeating-linear-gradient(1deg,#fff1 0px,transparent 1px 4px),linear-gradient(130deg,#686c69,#373b3a 58%,#575956);box-shadow:inset 0 0 0 2px #282d2b}
+.metal-plate:before{content:"";position:absolute;inset:4px;background:radial-gradient(circle,#262826 1px,#a3a59a 2px,#303330 3px,transparent 4px) left top/8px 8px no-repeat;pointer-events:none}
+.plate-window{position:relative;aspect-ratio:1.48;overflow:hidden;border:2px inset #646760}
+.plate-label{position:relative;padding:16px 25px 2px 0}.plate-label small{display:block;font:10px Body,sans-serif;text-transform:uppercase;letter-spacing:.14em}.plate-label strong{font:400 clamp(22px,2.6vw,48px) Georgia,serif}.plate-label span{position:absolute;right:0;bottom:4px}
+@media(max-width:700px){.plate-mount{flex-basis:78vw}.plate-rail{padding-inline:10vw;gap:6vw}}
+.steel-rod{z-index:1;left:50%;bottom:calc(100% - 6px);width:clamp(20px,2.3vw,40px);transform:translateX(-50%);border:0;background:url('/assets/steel-mount.svg') center/100% 100% no-repeat;pointer-events:none}
+.steel-rod:after{content:none}
+.warehouse-sequence{position:relative;isolation:isolate;z-index:2}
+.warehouse-room{position:absolute;inset:0;transform:scale(var(--camera));transform-origin:50% 47%;background:#171819 url('/assets/warehouse-open.webp') center/100% 100% no-repeat}
+html[data-theme=light] .warehouse-room{background-image:url('/assets/warehouse-open-day.webp')}
+.warehouse-sequence .plate-gallery,.warehouse-sequence .plate-gallery .warehouse-stage,html[data-theme=light] .warehouse-sequence .plate-gallery .warehouse-stage{background:transparent}
+
+.plate-title h2{font:inherit;margin:0}.plate-title p{font:400 clamp(13px,1.1vw,18px)/1.35 Body,sans-serif;letter-spacing:.02em;margin:.55em auto 0;max-width:85%}
+.plate-gallery .warehouse-bay{position:absolute;inset:16.7% 7.1% 23%;overflow:hidden;box-shadow:inset 0 9px 14px -8px #111b}
+.plate-rail{padding-inline:2%;gap:3%;scrollbar-width:none}.plate-rail::-webkit-scrollbar{display:none}
+.plate-mount{flex-basis:30%}
+.ceiling-sparks{position:absolute;inset:0;display:flex;justify-content:space-around;pointer-events:none;opacity:var(--sparks,0);overflow:hidden}
+.ceiling-sparks>div{position:relative}.ceiling-sparks i{position:absolute;width:2px;height:6px;border-radius:90%;background:linear-gradient(#d65916,#fff6c4);box-shadow:0 0 4px #ff9c4b;animation:metal-spark var(--duration) ease-in var(--delay) infinite}
+@keyframes metal-spark{0%{opacity:0;transform:translateY(-4px)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.55)}}
+.word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;white-space:pre}.word-mask>span{display:inline-block;transform:translateY(calc((1 - clamp(0,var(--words,1)*var(--count) - var(--step),1))*105%))}
+@media(max-width:700px){.plate-mount{flex-basis:84%}.plate-rail{padding-inline:8%}.plate-title{font-size:clamp(28px,7.6vw,50px)}}
+
+@media(max-width:700px){.plate-title{flex-direction:column;gap:0}}
+
+.plate-gallery .warehouse-stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#100e0be0);pointer-events:none}
+.plate-title p{margin:0;max-width:38ch;text-align:left}
+.plate-label{border-top:1px solid #c5c8bf55;margin-top:8px}
+@media(max-width:700px){.plate-title p{text-align:center;margin-top:.4em}.plate-mount{flex-basis:76%}.plate-rail{padding-inline:12%}}
+@media(max-height:550px){.plate-window{max-height:29svh}.plate-label{padding-top:5px}.plate-title{font-size:clamp(23px,6svh,36px)}}
+.plate-gallery .warehouse-bay{inset:24% 14% 22%;box-shadow:none;clip-path:polygon(0 15%,6% 0,94% 0,100% 15%,100% 100%,0 100%);isolation:isolate}
+.warehouse-room::after{content:"";position:absolute;inset:0;pointer-events:none;background:inherit;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,9% 25%,9% 84%,91% 84%,91% 25%,87% 18%,75% 16%,25% 16%,13% 18%,9% 25%)}
+.plate-gallery .warehouse-bay::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:clamp(5px,.85svh,10px);background:linear-gradient(#63737e,#26333e 28%,#17232d 68%,#67737b 75%,#18242e);box-shadow:0 4px 6px #02091499;pointer-events:none}
+.plate-gallery .warehouse-bay{clip-path:inset(0)}

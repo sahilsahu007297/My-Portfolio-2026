@@ -1,3 +1,5 @@
+import RevealWords from "./RevealWords";
+import SceneSky from "./SceneSky";
 import { useLayoutEffect, useRef, useState } from "react";
 import ValleyCamera from "./ValleyCamera";
 import resume from "./Sahil-Sahu-Resume-2026.pdf";
@@ -41,6 +43,7 @@ export function ValleyHero({ reduced }) {
     return () => removeEventListener("portfolio-ready",reveal);
   }, []);
   useStageProgress(root, p => {
+    root.current.style.setProperty("--words",reduced?1:clamp((p-.35)/.14));
     const slide = clamp(p / .36);
     const dock = reduced ? Number(slide === 1) : slide*slide*(3-2*slide);
     root.current.style.setProperty("--dock", dock);
@@ -54,7 +57,7 @@ export function ValleyHero({ reduced }) {
   return <section className="valley-scroll" id="top" ref={root} data-phase={phase} data-ready={ready}>
     <div className="valley-still">
       <div className="valley-image" />{!reduced && <ValleyCamera progress={cameraProgress} />}
-      <div className="valley-cover" inert={phase !== 0}>
+      <div className="valley-exposure" aria-hidden="true"/><div className="valley-night-air" aria-hidden="true"/><SceneSky/><div className="valley-cover" inert={phase !== 0}>
         <div className="valley-nav"><a href="#top">Sahil Sahu</a><a className="valley-pill" href={resume} download>Resume</a></div>
         <span className="valley-role valley-pill"><i />Product designer</span>
         
@@ -62,7 +65,7 @@ export function ValleyHero({ reduced }) {
       </div>
       <div className="title-dock"><h1><small>Out of the</small>Ordinary</h1></div>
       <div className="valley-intro" inert={phase !== 1}>
-        <div><h2>Between the tap and the doubt.</h2>
+        <div><h2><RevealWords text="Between the tap and the doubt."/></h2>
         <p><span>I’m Sahil, a product designer. I notice the second tap, the step someone retraces,</span> <span>the pause after pressing Save. I design the small responses that let people carry on with confidence.</span></p></div>
       </div>
     </div><span id="about" tabIndex={-1} />
@@ -85,7 +88,7 @@ const route = Array.from({length:241}, (_,i) => (i ? "L" : "M") + i*5 + " " + ro
 
 function Paper({ note, index }) {
   return <article className="flight-paper"><small>FIELD NOTES　/　{String(index + 1).padStart(2,"0")}</small>
-    <h3>{note[1]}</h3><p>{note[2]}</p>
+    <h3><RevealWords text={note[1]}/></h3><p>{note[2]}</p>
     <div className="paper-sketch"><span>{note[3]}</span><b aria-hidden="true">⤵</b><span>{note[4]}</span></div>
   </article>;
 }
@@ -96,7 +99,10 @@ export function FlightJournal({ reduced }) {
   const [index, setIndex] = useState(-1);
   useStageProgress(root, p => {
     if (reduced) return;
+    root.current.style.setProperty("--words",clamp(.17+p/.052));
     const position = clamp((p - .08) / .87) * 7;
+    const noteIndex=Math.round(position);
+    root.current.style.setProperty("--note-words",clamp(.24+(position-noteIndex+.5)*3));
     const x = p < .08 ? 54 + 86 * p / .08 : stopX(position);
     const stage = root.current.firstElementChild;
     const world = plane.current.parentElement;
@@ -112,13 +118,13 @@ export function FlightJournal({ reduced }) {
     setIndex(p < .075 ? -1 : Math.round(position));
   }, reduced);
   return <section className={'flight-journal' + (reduced ? ' flight-static' : '')} ref={root} id="workflow" aria-label="How I design">
-    <div className="flight-stage"><div className="flight-world">
+    <div className="flight-stage"><div className="flight-world"><SceneSky birdsOnly/>
       <svg className="flight-route" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d={route} /></svg>
       {notes.map(([label],i)=><div key={label} className="flight-marker" data-current={index===i} style={{left:stopX(i)/12+"%",top:routeY(stopX(i))+"%"}}><i/>{label}</div>)}
       <img className="flight-plane" ref={plane} src="/assets/journal-biplane.webp" alt="" />
     </div>
     <div className="flight-mast"><small>Out of the<br/><strong>Ordinary</strong></small><a href="#featured">Explore the work ↗</a></div>
-    {(index<0 || reduced) && <div className="flight-heading"><h2>How ideas take flight</h2>{!reduced && <p>Scroll to follow the flight ↓</p>}</div>}
+    {(index<0 || reduced) && <div className="flight-heading"><h2><RevealWords text="How ideas take flight"/></h2>{!reduced && <p>Scroll to follow the flight ↓</p>}</div>}
     {!reduced && index>=0 && <div className={'flight-note '+(index%2?'right':'')} key={index}><Paper note={notes[index]} index={index}/></div>}
     </div>
     {reduced && <div className="journey-accessible flight-notes">{notes.map((note,i)=><Paper key={note[0]} note={note} index={i}/>)}</div>}

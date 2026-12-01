@@ -4,7 +4,7 @@ import { BeyondMark } from "./Beyond";
 const loadGallery = async () => ({ Component: (await import("./components/GraphicsGallery")).default });
 import ImageTrail from "./components/ImageTrail";
 import NavigationScroll from "./components/NavigationScroll";
-import RippleCursor from "./components/RippleCursor";
+import DistortionPointer from "./components/DistortionPointer";
 import ThemeSwitch from "./components/ThemeSwitch";
 
 
@@ -18,7 +18,7 @@ function PortfolioLayout() {
       <ThemeSwitch />
       {pathname !== "/" && <BeyondMark />}
       <NavigationScroll />
-      {graphicGallery ? <ImageTrail /> : <RippleCursor />}
+      {graphicGallery ? <ImageTrail /> : <DistortionPointer />}
     </>
   );
 }

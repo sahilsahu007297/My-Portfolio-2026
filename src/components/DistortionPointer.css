@@ -1,0 +1,5 @@
+.distortion-pointer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.distortion-stamp{position:absolute;opacity:0;border-radius:50%;backdrop-filter:url(#rb-live-brush);-webkit-backdrop-filter:url(#rb-live-brush)}
+@media(hover:hover) and (pointer:fine){html:has(.distortion-pointer) :where(body,main,section,article,div,header,footer,nav,p,span,h1,h2,h3,img,canvas){cursor:url('/assets/portfolio-pointer.svg') 3 2,auto}
+html:has(.distortion-pointer) :is(a,button,summary){cursor:url('/assets/portfolio-pointer.svg') 3 2,pointer}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.distortion-pointer{display:none}}

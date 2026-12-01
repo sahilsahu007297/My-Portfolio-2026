@@ -19,9 +19,9 @@ try {
   await expect(page).toHaveTitle(/Product & Graphic Designer/);
   await page.mouse.move(400, 360);
   await page.mouse.move(465, 410, { steps: 5 });
-  await expect(page.locator(".ripple-cursor-mark")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".ripple-cursor-refraction")).toHaveCSS("display", "block");
-  const sections = await page.locator(".ocean-portfolio main > section[id]").evaluateAll((nodes) => nodes.map((node) => node.id));
+  await expect(page.locator("#rb-live-brush feImage")).toHaveAttribute("href", /^data:image/);
+  await expect(page.locator(".distortion-pointer")).toBeVisible();
+  const sections = await page.locator(".ocean-portfolio main section[id]").evaluateAll((nodes) => nodes.map((node) => node.id));
   assert.deepEqual(sections.filter((id) => ["featured", "passion", "case-studies", "graphic-design"].includes(id)),
     ["featured", "passion", "case-studies", "graphic-design"]);
 
@@ -72,7 +72,7 @@ try {
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, path);
   }
   await mobile.goto(base);
-  await expect(mobile.locator(".ripple-cursor-layer")).toBeHidden();
+  await expect(mobile.locator(".distortion-pointer")).toBeHidden();
   await expect(mobile.locator(".journey-accessible article")).toHaveCount(8);
   const projectLink = mobile.locator("#featured .project-link").first();
   await projectLink.click();

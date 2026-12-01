@@ -1,5 +1,6 @@
 ﻿import {useLayoutEffect,useRef,useState} from "react";
 import "./warehouse.css";
+import RevealWords from "./RevealWords";
 
 const clamp = x => Math.max(0,Math.min(1,x));
 const ease = x => {const t=clamp(x);return t*t*(3-2*t)};
@@ -12,71 +13,54 @@ function Print({item,index,independent}){
   </div>
 }
 export default function Gallery({kind,items,reduced,openProject}){
-  const root=useRef(null);
-  const prints=useRef([]);
-  const [active,setActive]=useState(()=>Math.max(0,items.findIndex(p=>p.id===history.state?.galleryReturn?.id)));
-  const [visible,setVisible]=useState(reduced);
+  const root=useRef(null), rail=useRef(null);
   const independent=kind==="passion";
+  const [available,setAvailable]=useState(reduced);
   useLayoutEffect(()=>{
-    if(reduced){setVisible(true);return}
-    let frame=0;
-    const stage=root.current;
-    let progress, lastTime;
+    const stage=root.current, track=rail.current;
+    let frame=0,last=-1;
     function draw(){
       frame=0;
-      const rect=stage.getBoundingClientRect(), height=stage.firstElementChild.offsetHeight;
-      const target=clamp(-rect.top/(rect.height-height));
-      const now=performance.now();
-      if(progress===undefined || rect.bottom<=0 || rect.top>=innerHeight) progress=target;
-      const dt=Math.min(64,now-(lastTime??now));
-      progress+=(target-progress)*(1-Math.exp(-dt/175));
-      lastTime=now;
-      if(Math.abs(progress-target)>.00008) schedule(); else progress=target;
-      const t=progress;
-      if(independent) stage.style.visibility = rect.top > 0 ? "hidden" : "visible";
-      const door=Math.min(ease((t-.025)/.16),independent?1:ease((.975-t)/.15));
-      const camera=Math.min(ease((t-.07)/.16),independent?1:ease((.97-t)/.17));
-      stage.style.setProperty("--door",(door*-101)+"%");
-      stage.style.setProperty("--camera",1+camera*(independent?.22:.49));
-      stage.style.setProperty("--cloth",Math.max(.002,ease((t-.125)/.095)));
-      stage.style.setProperty("--show",Math.min(ease((t-.12)/.1),independent?1:ease((.95-t)/.095)));
-      setVisible(door>.65);
-      const position=clamp((t-.23)/.55)*(items.length-1);
-      prints.current.forEach((layer,i)=>{
-        const reveal=i===0?1:ease((position-i+.78)/.61);
-        layer.style.setProperty("--ink-edge",(reveal*116-8)+"%");
-      });
-      setActive(Math.min(items.length-1,Math.floor(position+.48)));
+      const height=stage.firstElementChild.clientHeight;
+      const t=clamp(-stage.getBoundingClientRect().top/Math.max(1,stage.offsetHeight-height));
+
+      const phase=(start,end)=>reduced?1:ease((t-start)/(end-start));
+      const heading=phase(.19,.28);
+      const drop=phase(.27,.43)*(reduced?1:1-phase(.92,1));
+      stage.style.setProperty("--camera",1+.16*phase(.03,.22));
+      stage.style.setProperty("--door",(-101*phase(0,.12))+"%");
+      stage.style.setProperty("--words",heading);
+      stage.style.setProperty("--title-alpha",heading);
+      stage.style.setProperty("--sparks",reduced?0:Math.sin(Math.PI*drop)*.6);
+      stage.style.setProperty("--plate-y",(-100*(1-drop))+"%");
+      setAvailable(drop>.92);
+      const position=phase(.44,.86)*(track.scrollWidth-track.clientWidth);
+      if(!reduced && position!==last) track.scrollLeft=position;
+      last=position;
     }
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(draw)};
     draw();addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);
-    return ()=>{cancelAnimationFrame(frame);removeEventListener("scroll",schedule);removeEventListener("resize",schedule)}
-  },[items,independent,reduced]);
-  function select(i){
-    if(reduced){setActive(i);return}
-    const stage=root.current,travel=stage.offsetHeight-stage.firstElementChild.offsetHeight;
-    scrollTo({top:scrollY+stage.getBoundingClientRect().top+travel*(.23+.55*i/(items.length-1)),behavior:"smooth"});
-  }
-  const item=items[active];
-  return <section ref={root} id={kind} className={'warehouse '+(independent?'independent ':'')+(reduced?'still':'')} aria-label={independent?'Independent projects':'Featured works'}>
-    <div className="warehouse-stage"><div className="warehouse-camera"><div className="shutter-aperture"><div className="shutter-sheet"/></div></div>
-      <div className="warehouse-exhibit" inert={!visible}>
-        <h2>{independent?'Independent projects':<>Featured <br/>works</>}</h2>
-        <div className="hanging-frame">{!independent && <svg className="curtain-cords" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {[2.5,20.5,36,50.3,65,79.5,97.6].map((x,i)=>{
-            const y=i===0||i===6?3.4:4.9;
-            const pull=(i-3)*2.1;
-            return <path key={x} d={`M ${x+pull} -62 Q ${x+pull*.25+1.4} -19 ${x} ${y} q -.45 .5 -.7 -.15`}/>;
-          })}
-        </svg>}<a className="hanging-print" id={item.id+"-cloth"} href={"?project="+item.slug} aria-label={"Open "+item.title+" project description"} onClick={event=>openProject(event,item)}>
-          {items.map((p,i)=><div key={p.slug} className="print-layer" ref={el=>{prints.current[i]=el}} style={reduced?{clipPath:i<=active?'inset(0 0 0 0)':'inset(0 100% 0 0)'}:undefined} aria-hidden={i!==active}><Print item={p} index={i} independent={independent}/></div>)}
-          {!independent && <div className="cloth-hem" aria-hidden="true"/>}
-        </a></div>
-        <div className="warehouse-caption" key={item.slug}><h3>{item.title}</h3><p>{independent?item.intro:item.category}</p>
-          <a className="project-link" id={item.id} href={'?project='+item.slug} onClick={e=>openProject(e,item)}>{independent?'View experiment':'View project'} ↗</a></div>
-        <div className="warehouse-index" aria-label="Choose a project">{items.map((p,i)=><button type="button" aria-current={i===active?'true':undefined} key={p.slug} onClick={()=>select(i)}>{p.number}　{p.title}</button>)}</div>
+    return ()=>{cancelAnimationFrame(frame);removeEventListener("scroll",schedule);removeEventListener("resize",schedule)};
+  },[reduced,independent]);
+  return <section ref={root} className={"warehouse plate-gallery "+(reduced?"still":"")} id={kind}>
+    <div className="warehouse-stage">
+      <div className="warehouse-room">
+      <div className="shutter-aperture" aria-hidden="true"><div className="shutter-sheet"/></div>
+      <div className="warehouse-bay">
+      <div className="plate-rail" ref={rail} inert={!available} aria-label="Scroll through projects">
+        {items.map((item,i)=><article className="plate-mount" key={item.slug}>
+          <div className="steel-rod" aria-hidden="true"/>
+          <a className="project-link metal-plate" id={item.id} href={"?project="+item.slug} onClick={e=>openProject(e,item)}>
+            <div className="plate-window"><Print item={item} index={i} independent={independent}/></div>
+            <div className="plate-label"><small>{item.number} / {item.category}</small><strong>{item.title}</strong><span aria-hidden="true">&#8599;</span></div>
+          </a></article>)}
       </div>
-    </div>
-  </section>
+      <div className="ceiling-sparks" aria-hidden="true">{[0,1,2].map(group=><div key={group}>{Array.from({length:16},(_,i)=><i key={i} style={{"--dx":((i*37%91)-45)+"px","--dy":(32+i*23%83)+"px","--delay":(-i*.083-group*.17)+"s","--duration":(.54+i*.033)+"s"}}/>)}</div>)}</div>
+      </div>
+      </div>
+      <div className="plate-title"><h2><RevealWords text={independent?"Independent projects":"Featured works"} /></h2>
+        <p><RevealWords offset={2} text={independent?"Self-directed experiments in type, motion and form.":"Product interfaces designed for real teams and communities."}/></p>
+      </div>
+    </div></section>;
 }
 

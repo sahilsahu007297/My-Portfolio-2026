@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 800" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="steel"><stop stop-color="#232825"/><stop offset=".17" stop-color="#727774"/><stop offset=".37" stop-color="#e1e1d8"/><stop offset=".48" stop-color="#a8aca6"/><stop offset=".76" stop-color="#515753"/><stop offset="1" stop-color="#313735"/></linearGradient>
+  <linearGradient id="shoe" x2=".18" y2="1"><stop stop-color="#abaea6"/><stop offset=".48" stop-color="#636963"/><stop offset="1" stop-color="#353a36"/></linearGradient>
+ </defs>
+ <path fill="url(#steel)" stroke="#363b37" d="M13 -1h14v763H13z"/>
+ <rect x="9" y="745" width="22" height="32" rx="2" fill="url(#steel)" stroke="#303531"/>
+ <path d="M10 747h20m-20 25h20" stroke="#bec1b6" opacity=".65"/>
+ <path d="M8 775h24l6 9v14H2v-14z" fill="url(#shoe)" stroke="#262c27"/>
+ <g fill="#92988c" stroke="#343a34"><circle cx="8" cy="791" r="3"/><circle cx="32" cy="791" r="3"/></g>
+ <path d="m6 792 4-2m20 2 4-2" stroke="#343a34"/>
+</svg>

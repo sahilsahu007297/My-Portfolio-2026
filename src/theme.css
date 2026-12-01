@@ -141,3 +141,54 @@ html[data-theme=dark]{
   .theme-hint {animation:theme-hint-in .34s cubic-bezier(.2,.9,.34,1.18) both}
   @keyframes theme-hint-in {from {opacity:0;transform:translateY(-5px) scale(.9)}}
 }
+html[data-theme=dark]{--paper:#081521;--panel:#112638;--ink:#eff6fb;--accent:#a6d5ff;--launch-ink:#e3f2ff}
+html[data-theme=dark] :is(.valley-cover,.title-dock,.purpose-harbor .valley-intro,.plate-title){color:#eef7ff}
+html[data-theme=dark] .valley-role i{background:#e6f7ff;box-shadow:0 0 8px #b4e2ff}
+html[data-theme=dark] .flight-marker[data-current=true] i{background:#9bd7ff}
+html[data-theme=dark] .flight-route{stroke:#b9ddf5bc}
+html[data-theme=dark] .ceiling-sparks i{background:linear-gradient(#6295bb,#ebfaff);box-shadow:0 0 4px #9dd9ff}
+html[data-theme=dark] .theme-hint,html[data-theme=dark] .theme-hint::before{background:#13283b;border-color:#91bad47a;color:#e1f2ff}
+html[data-theme=dark] .theme-hint button{color:#b7e1ff}
+html[data-theme=dark] .graphic-portfolio{--graphic-red:#a5d8ff}
+html[data-theme=dark] :is(.graphic-contact,.graphic-collection>header){border-color:#86b8d547}
+
+html[data-theme=dark] .ocean-portfolio main>footer.prairie-footer{
+  background:#081521;color:#e7f3fc
+}
+html[data-theme=dark] .prairie-print{
+  filter:saturate(.48) brightness(.82);
+  mask-image:linear-gradient(to bottom,transparent,#0008 18%,#000 50%)
+}
+html[data-theme=dark] .ocean-portfolio main>.purpose-harbor::after{
+  content:"";position:absolute;inset:auto 0 0;height:15%;pointer-events:none;
+  background:linear-gradient(transparent,#081521)
+}
+
+
+/* Grade photographic layers independently of type, project artwork and birds. */
+html[data-theme=dark] :is(.valley-image,.valley-camera,.port-panorama){filter:url(#night-red-correction)}
+html[data-theme=dark] .valley-night-air,
+html[data-theme=dark] .port-scene::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;background:linear-gradient(#0b203c 0%,#143255 32%,#1d4265ef 42%,transparent 55%)}
+html[data-theme=dark] .port-scene{isolation:isolate}
+html[data-theme=dark] .port-scene::after{background:linear-gradient(#102940 0%,#1a3856ee 26%,transparent 43%),radial-gradient(ellipse 26% 14% at 29% 65%,#193954c4,transparent)}
+html[data-theme=dark] .port-sky{z-index:1}
+html[data-theme=dark] .warehouse-room::before,
+html[data-theme=dark] .flight-world::before,
+html[data-theme=dark] .ocean-portfolio main>.purpose-harbor::before{content:"";position:absolute;inset:0;pointer-events:none;background:inherit;filter:url(#night-red-correction)}
+html[data-theme=dark] .warehouse-room::after{filter:url(#night-red-correction)}
+html[data-theme=dark] .flight-world::before{background:linear-gradient(transparent 29%,#173954cc 42%,#173954cc 62%,transparent 72%),url('/assets/harbor-flight.webp') center/cover;background-blend-mode:color}
+html[data-theme=dark] .ocean-portfolio main>.purpose-harbor::before{background:linear-gradient(#102941,#173554ed 28%,transparent 53%),url('/assets/purpose-harbor.webp') center/cover;background-blend-mode:color}
+html[data-theme=dark] .valley-night-air::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:max(100%,200svh);aspect-ratio:2;transform:translate(-50%,-50%) scale(calc(1 + var(--zoom,0)*.065));
+  background:
+    radial-gradient(ellipse 15% 6% at 13% 54%,rgb(104 150 184 / 15%),transparent),
+    radial-gradient(ellipse 13% 7% at 86% 53%,rgb(112 155 185 / 13%),transparent),
+    radial-gradient(ellipse 7% 23% at 51% 78%,rgb(67 112 158 / 27%),transparent),
+    radial-gradient(ellipse 48% 24% at 50% 78%,rgb(79 111 146 / 22%),transparent);
+}
+
+html[data-theme=dark] .valley-exposure{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(transparent 48%,rgb(6 17 29 / 4%) 66%,rgb(6 17 29 / 11%) 92%);
+}
