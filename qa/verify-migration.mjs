@@ -68,7 +68,7 @@ try {
   await page.mouse.wheel(0, 2500);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(beforeWheel + 65);
   await page.waitForTimeout(480);
-  assert.ok(await page.evaluate(() => scrollY) <= beforeWheel + 145, "large wheel tick stays in Featured Works");
+  assert.ok(await page.evaluate(() => scrollY) <= beforeWheel + 159, "large wheel tick stays in Featured Works");
   const burstStart=await page.evaluate(()=>scrollY);
   await page.evaluate(async()=>{
     const target=document.querySelector(".orbit-platform");
@@ -79,7 +79,7 @@ try {
   });
   await page.waitForTimeout(600);
   const burstEnd=await page.evaluate(()=>scrollY);
-  assert.ok(burstEnd-burstStart>150 && burstEnd-burstStart<=469,"momentum burst has one shared travel limit");
+  assert.ok(burstEnd-burstStart>150 && burstEnd-burstStart<=514,"momentum burst has one shared travel limit");
   await page.mouse.wheel(0,-2500);
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(burstEnd-50);
 

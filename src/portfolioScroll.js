@@ -61,7 +61,7 @@ export function pacePortfolioScroll(root, reduced) {
     event.preventDefault();
     // A sustained roll keeps moving after the initial flick, at a reading pace.
     const sustained = Math.max(0, now - wheelStart - 500) / 1000;
-    advance(direction * Math.min(Math.abs(delta) * .48, innerHeight * .16), innerHeight * (.52 + sustained * .18));
+    advance(direction * Math.min(Math.abs(delta) * .53, innerHeight * .176), innerHeight * (.57 + sustained * .18));
   }
   function startTouch(event) {
     stop();
@@ -85,7 +85,7 @@ export function pacePortfolioScroll(root, reduced) {
     const delta = touch.last - point.clientY;
     touch.last = point.clientY;
     if (delta && Math.sign(delta) !== direction) { stop(); travelled = 0; direction = Math.sign(delta); }
-    advance(delta * .82, innerHeight * .78);
+    advance(delta * .90, innerHeight * .85);
   }
   const endTouch = () => { touch = null; };
   home.addEventListener("wheel",wheel,{passive:false});
