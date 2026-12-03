@@ -1,0 +1,143 @@
+.orbit-reel {
+  --screen-width: min(45vw, 940px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: max(92svh, 53vw);
+  padding: clamp(32px, 4vw, 76px) 0 clamp(28px, 3vw, 54px);
+  color: #fff0d9;
+  background: #15100c;
+}
+.orbit-reel > .orbit-room,
+.orbit-reel > .orbit-room img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+.orbit-reel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #120c0750, transparent 36%, #130e0773 67%, #160e0a8c);
+}
+.featured-scene.orbit-reel > h2 {
+  font: 400 clamp(42px, 4.8vw, 92px)/.98 Georgia, "Times New Roman", serif;
+  letter-spacing: -.052em;
+  margin: 0 4.3% clamp(4px, 1vw, 20px);
+}
+.orbit-reel > h2::after {
+  content: "";
+  display: block;
+  width: 1.08em;
+  margin-top: .38em;
+  border-top: 1px solid #dec8a8;
+}
+.orbit-reel .orbit-platform {
+  position: relative;
+  width: 100%;
+  height: calc(var(--screen-width) / 2.14 + clamp(50px, 7.8vw, 160px) + 16px);
+}
+.orbit-track{position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.orbit-track:active{cursor:grabbing}
+.warp-surface{position:absolute;inset:0;width:100%;height:100%;display:block}
+.warp-screen{display:block;position:relative;width:min(40.63%, calc((var(--screen-width) / 2.14 + clamp(50px,7.8vw,160px) + 16px) * 1.71));aspect-ratio:1440/673;touch-action:pan-y}
+.warp-screen img{display:block;width:100%;height:100%;object-fit:contain}
+.orbit-track[data-rendered=true] .warp-screen img{opacity:0}
+.warp-screen:focus-visible{outline-offset:3px}
+@media(max-width:650px){.warp-screen{width:63.2%}}
+.orbit-reel .orbit-caption {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  padding: 0 5%;
+}
+.orbit-reel .orbit-caption h3 {
+  font: 400 clamp(36px, 3.45vw, 70px)/1.03 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.orbit-reel .orbit-caption p {
+  min-height: 1.4em;
+  max-width: 60ch;
+  margin: .65em 0 .95em;
+  color: #fff4e2;
+  font: 400 clamp(16px, 1.15vw, 21px)/1.4 Body, Arial, sans-serif;
+}
+.orbit-reel .orbit-detail {
+  position: static;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  padding: .48em 1.35em;
+  border: 1px solid #e3cdae;
+  border-radius: 0;
+  color: inherit;
+  background: #15100ca6;
+  font: 400 clamp(16px, 1.16vw, 22px)/1.15 Georgia, serif;
+}
+.orbit-detail:hover, .orbit-paging button:hover { background: #443225; }
+.orbit-paging {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 32px);
+  margin-top: clamp(18px, 1.5vw, 28px);
+}
+.orbit-paging span {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 38px);
+  white-space: nowrap;
+  font: 400 clamp(16px, 1.1vw, 21px)/1 Georgia, serif;
+  letter-spacing: .09em;
+  font-variant-numeric: tabular-nums;
+}
+.orbit-paging span::before, .orbit-paging span::after {
+  content: "";
+  width: clamp(26px, 5vw, 96px);
+  border-top: 1px solid #c7b08b;
+}
+.orbit-paging button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0 0 .1em;
+  border: 1px solid #dfcaaa;
+  border-radius: 50%;
+  color: inherit;
+  background: #15100ca6;
+  font: 400 23px/1 Georgia, serif;
+  cursor: pointer;
+}
+.orbit-reel :focus-visible { outline: 2px solid #ffe0a5; outline-offset: 4px; }
+@media (max-width: 700px) {
+  .orbit-reel {
+    --screen-width: 82vw;
+    min-height: 76svh;
+    padding-block: clamp(42px, 9vh, 100px);
+    gap: 0;
+  }
+  .featured-scene.orbit-reel > h2 { margin: 0 6% 26px; }
+  .orbit-reel .orbit-platform { height: calc(var(--screen-width) / 2.14 + 44px); }
+  .orbit-reel .orbit-caption { padding: 5px 8% 0; }
+  .orbit-reel .orbit-caption p { min-height: 2.8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-reel .orbit-platform { height: calc(var(--screen-width) / 2.14 + 36px); }
+}

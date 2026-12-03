@@ -13,8 +13,8 @@ export default function PortfolioCollections() {
     <>
       <section className="portfolio-collection study-collection" id="case-studies" aria-labelledby="case-studies-title">
         <div className="collection-heading">
-          <h2 id="case-studies-title">Case Studies</h2>
-          <p>A closer look at the research, tradeoffs and design decisions behind the work.</p>
+          <h2 id="case-studies-title">THE FULL STORY</h2>
+          <p>The problem, the dead ends, the decision, the result, with no tidy ending.</p>
         </div>
         <ul className="study-index">
           {studies.map((study) => (
@@ -26,7 +26,7 @@ export default function PortfolioCollections() {
                   <p>{study.overview}</p>
                 </div>
                 <span className="study-action">
-                  <span>{study.minutes} min read</span>
+                  <span>{study.readingLabel ?? `${study.minutes} min read`}</span>
                   <strong>Read case study</strong>
                 </span>
               </Link>
@@ -35,10 +35,11 @@ export default function PortfolioCollections() {
         </ul>
       </section>
 
+      <div className="scene-gap" aria-hidden="true"/>
       <section className="portfolio-collection artwork-collection" id="graphic-design" aria-labelledby="graphic-design-title">
         <div className="collection-heading">
-          <h2 id="graphic-design-title">Graphic Design</h2>
-          <p>Brand identities, posters and campaigns explored through type, colour and composition.</p>
+          <h2 id="graphic-design-title">THE VISUAL HANGAR</h2>
+          <p>Brands, posters and invitations. Where I practise type, colour and mood.</p>
         </div>
         <ul className="artwork-preview">
           {selectedWork.map((work) => (
@@ -52,7 +53,7 @@ export default function PortfolioCollections() {
             </li>
           ))}
         </ul>
-        <Link to="/graphic-design" className="collection-link">Explore all {graphicWorks.length} works</Link>
+        <Link to="/graphic-design" className="collection-link">Walk the whole hangar ({graphicWorks.length})</Link>
       </section>
     </>
   );

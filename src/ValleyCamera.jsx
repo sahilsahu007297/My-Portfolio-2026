@@ -71,17 +71,18 @@ export default function ValleyCamera({ progress }) {
     }
     const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
     function load(){
-      if(photo)photo.onload=null;
+      if(photo) photo.onload=null;
       ready=false;canvas.style.opacity="0";photo=new Image();
-      photo.onload=()=>{ratio=photo.width/photo.height;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,photo);ready=true;queue()};
-      photo.src=document.documentElement.dataset.theme==="light"?"/assets/eclipse-valley-day.webp":"/assets/eclipse-valley.webp";
+      photo.onload=()=>{if(Math.max(photo.width,photo.height)>gl.getParameter(gl.MAX_TEXTURE_SIZE))return;ratio=photo.width/photo.height;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,photo);ready=true;queue()};
+      photo.src=document.documentElement.dataset.theme === "light" ? "/assets/riverbend-day.png" : "/assets/riverbend-port.jpg";
     }
     const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;queue()});
     visibility.observe(canvas);document.addEventListener("visibilitychange",queue);
-    load(); const observer=new MutationObserver(load);
-    observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    const themeChanges = new MutationObserver(load);
+    themeChanges.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    load();
     canvas.addEventListener("camera-update",queue);addEventListener("resize",queue);
-    return ()=>{visibility.disconnect();document.removeEventListener("visibilitychange",queue);scene.removeEventListener("pointermove",aim);scene.removeEventListener("pointerleave",center);observer.disconnect();photo.onload=null;cancelAnimationFrame(frame);canvas.removeEventListener("camera-update",queue);removeEventListener("resize",queue);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s))};
+    return ()=>{themeChanges.disconnect();visibility.disconnect();document.removeEventListener("visibilitychange",queue);scene.removeEventListener("pointermove",aim);scene.removeEventListener("pointerleave",center);photo.onload=null;cancelAnimationFrame(frame);canvas.removeEventListener("camera-update",queue);removeEventListener("resize",queue);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s))};
   }, [progress]);
   return <canvas ref={ref} className="valley-camera" aria-hidden="true"/>;
 }

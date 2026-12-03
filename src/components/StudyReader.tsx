@@ -40,7 +40,7 @@ export default function StudyReader() {
         <p className="reader-kicker">Field note / {String(studies.indexOf(study) + 1).padStart(2, "0")} · {study.category}</p>
         <h1>{study.title}</h1>
         <p className="reader-deck">{study.overview}</p>
-        <div className="reader-byline"><span>Words & work by Sahil Sahu</span><span>{study.minutes} minute read</span>{study.app && <a href={study.app} target="_blank" rel="noopener noreferrer">Explore the prototype ↗</a>}</div>
+        <div className="reader-byline"><span>Words & work by Sahil Sahu</span><span>{study.readingLabel ?? `${study.minutes} minute read`}</span>{study.app && <a href={study.app} target="_blank" rel="noopener noreferrer">Explore the prototype ↗</a>}</div>
       </header>
       <div className="reader-layout">
         <aside className="reader-contents">

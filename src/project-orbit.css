@@ -1,0 +1,37 @@
+.work-reel {position:relative;isolation:isolate;overflow:hidden;background:#030a14 url("/assets/midnight-sky.webp") center top/cover;color:#fff8ed;font-family:Body,Arial,sans-serif;padding:clamp(22px,4vh,54px) 0 clamp(92px,15vh,170px)}
+.work-topline {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:3vw}
+.work-reel .work-topline h2,.work-topline span {font:500 clamp(15px,1.45vw,25px)/1.2 Body,Arial,sans-serif;letter-spacing:-.045em;margin:0;color:#dbe4e9}
+.work-reel::before {content:"";position:absolute;inset:auto 0 0;height:30%;z-index:-1;pointer-events:none;background:url("/assets/inlet-ridgeline.webp") center 54%/100% 260% no-repeat;filter:grayscale(.8) sepia(.3) hue-rotate(155deg) saturate(1.5) brightness(.38)}
+.work-reel .work-topline h2 {font:400 clamp(21px,2.35vw,39px)/1 "Bodoni MT",Didot,Georgia,serif;letter-spacing:-.045em;text-transform:uppercase;color:#fff8ed}
+.work-paging {display:flex;gap:10px;align-items:center}
+.work-paging button {width:42px;height:42px;color:#cedbe4;background:transparent;border:0;font-size:22px}
+.work-stage {position:relative;height:clamp(250px,min(34vw,69svh),720px)}
+.work-ribbon {position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.work-ribbon:active {cursor:grabbing}
+.work-reel :focus-visible {outline:2px solid #2679c9;outline-offset:3px}
+.scene-sequence {background:#061324;isolation:isolate}
+.scene-gap {height:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  html .ocean-portfolio main.scene-sequence > section:nth-child(n) {position:sticky;top:var(--scene-pin,0);z-index:1}
+  html .ocean-portfolio main.scene-sequence > footer.prairie-footer {z-index:2}
+  .scene-gap {height:68vh}
+}
+html .ocean-portfolio main.scene-sequence > section[data-retired]:nth-child(n) {position:relative;top:auto}
+
+.scene-echoes {display:block;width:100%;height:100%;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;visibility:hidden}
+.scene-echoes[data-active] {visibility:visible}
+@media(prefers-reduced-motion:reduce){.scene-echoes{display:none}}
+
+.work-topline p {max-width:44ch;margin:7px 0 12px;color:#c7d4df;font:400 clamp(13px,1.15vw,18px)/1.4 Body,sans-serif}
+.work-paging {flex-shrink:0}
+@media(max-width:600px){.work-topline{align-items:flex-start;gap:8px}.work-paging button{width:32px}.work-topline p{font-size:13px}}
+.work-reel{padding:clamp(20px,2.2vw,50px) 0 clamp(45px,5.3vw,110px)}
+.work-topline{padding-inline:4.2%}.work-topline p{margin-bottom:0;color:#fff8ed}
+.work-stage{height:clamp(270px,34vw,780px)}
+.work-reel::before{height:27%;background-position:center 56%;opacity:.8}
+.work-caption {width:min(90%,62rem);margin:clamp(20px,3vw,52px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:baseline;gap:clamp(20px,4vw,72px)}
+.work-reel .work-caption h3 {margin:0;font:italic 400 clamp(36px,4.6vw,86px)/1.05 "Bodoni MT",Didot,Georgia,serif;letter-spacing:-.055em;text-align:right}
+.work-caption h3 .project-link {display:inline;position:static;width:auto;height:auto;color:#fff3db;text-decoration:none;background:none}
+.work-caption h3 .project-link:hover {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.work-caption p {margin:0;max-width:44ch;color:#edf1f4;font:400 clamp(16px,1.2vw,22px)/1.5 Body,Arial,sans-serif;text-wrap:pretty}
+@media(max-width:699px){.work-stage{height:clamp(245px,68vw,450px)}.work-paging{gap:0}.work-topline{padding-inline:5%}.work-caption{grid-template-columns:1fr;gap:10px}.work-reel .work-caption h3{text-align:left}}

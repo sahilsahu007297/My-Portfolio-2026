@@ -1,65 +1,77 @@
 const cardCopy = {
   "canact": {
+    "galleryDescription": "A question about the neighborhood park becomes a poll in your pocket. CANACT gives the people who use a place a say in what happens there.",
     "alt": "Two graphite phones show a neighborhood park poll.",
     "headline": "Who gets a say?",
     "answer": "Local polls give neighbors a voice."
   },
   "dtps": {
+    "galleryDescription": "A diet plan starts with a conversation. DTPS keeps the appointment, the client's history and the next meal plan together so a dietitian can pick up the thread.",
     "screen": "/assets/projects/dtps-screen.png",
     "alt": "A tablet displays the DTPS client dashboard beside herbs and folded linen.",
     "headline": "What's on the menu?",
     "answer": "Client records meet diet plans in one workspace."
   },
   "talio": {
+    "galleryDescription": "A week after the meeting, someone asks why the plan changed. In Talio, the decision lives beside the project and the people who made it.",
     "screen": "/assets/projects/talio-screen.png",
     "alt": "A black laptop displays Talio beneath the headline Less admin. More human.",
     "headline": "Where did we decide that?",
     "answer": "Keep team decisions alongside the work."
   },
   "mwfuturetech": {
+    "galleryDescription": "A chrome face catches the light at the entrance to MW Futuretech, a digital studio visit exploring intelligence and the systems that adapt around us.",
     "screen": "/assets/projects/mwfuturetech-screen.png",
     "alt": "A studio monitor displays the MW Futuretech homepage with its chrome robotic portrait.",
     "headline": "What does intelligence look like?",
     "answer": "Explore a studio working with adaptive systems."
   },
   "teamio": {
+    "galleryDescription": "A quick check-in catches what a calendar can miss. Read together, those small replies give a team a picture of how its week actually feels.",
     "screen": "/assets/projects/teamio-screen.png",
     "alt": "A laptop displays the Team Pulse check-in dashboard.",
     "headline": "How's the team, really?",
     "answer": "Daily check-ins bring team energy into view."
   },
   "algae-tree": {
+    "galleryDescription": "Inside a clear vessel, a column of algae quietly gets to work. This digital exhibit brings the living part of a clean-air system into view.",
     "screen": "/assets/projects/algae-tree-screen.png",
     "alt": "A transparent algae reactor stands beside a digital exhibit screen.",
     "headline": "Can algae clean the air?",
     "answer": "Step inside a living clean-air system."
   },
   "tidal": {
+    "galleryDescription": "One blue line could be a horizon. Stack a hundred, nudge each one forward, and a wave begins to rise.",
     "alt": "Layers of blue glass form a cresting wave.",
     "headline": "Can a line feel like water?",
     "answer": "Layered curves find the rhythm of a tide."
   },
   "frequency": {
+    "galleryDescription": "A note hangs in the air for a moment. On this player it leaves a trace, an amber ridge you can follow with your eyes.",
     "alt": "An amber waveform glows on a machined audio player.",
     "headline": "What shape is that sound?",
     "answer": "A waveform gives listening a visual pulse."
   },
   "afterlight": {
+    "galleryDescription": "Peach gives way to violet, then the last blue slips out of the sky. Afterlight holds those in-between colors still, one gradient at a time.",
     "alt": "Translucent gradient samples capture the colors of evening.",
     "headline": "Can you keep a sunset?",
     "answer": "Evening light becomes a palette of gradients."
   },
   "type-play": {
+    "galleryDescription": "A letter leans into its neighbor. Another gets a whole line to itself. Scale and spacing set the tone before you read a word.",
     "alt": "Dimensional letterforms accompany a printed type specimen.",
     "headline": "Can type do the talking?",
     "answer": "Scale and spacing give letters a voice."
   },
   "small-hours": {
+    "galleryDescription": "A soft pulse counts down the minutes at the edge of your attention, leaving the middle of the desk for the work itself.",
     "alt": "A ceramic focus timer displays a quiet countdown.",
     "headline": "Can a timer feel quiet?",
     "answer": "A gentle rhythm makes room for focus."
   },
   "terrain": {
+    "galleryDescription": "Follow one contour and you have a line. Follow its neighbors and a hillside rises from the paper, somewhere that exists only in the drawing.",
     "alt": "Stacked contour sheets form a topographic relief.",
     "headline": "Where does a map begin?",
     "answer": "Repeated contours build imagined landscapes."

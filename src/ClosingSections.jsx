@@ -12,15 +12,15 @@ export function PersonalStatement() {
   return <section ref={section} className="personal-statement purpose-harbor" data-phase={seen ? "1" : "0"} aria-label="The purpose of this website">
     <SceneSky/><div className="purpose-wordmark" aria-hidden="true">Out of the<strong>Ordinary</strong></div>
     <div className="valley-intro"><div>
-      <h2>The point of this website,</h2>
-      <p><span>to showcase myself and my</span> <span>love for planes.</span></p>
+      <h2>I design like I fly: check everything twice, then trust the plan.</h2>
+      <p><span>(Planes are my other obsession, so you’re in my hangar.)</span></p>
     </div></div>
   </section>;
 }
 
 const footerLinks = [
-  ["Work", [["Featured works","#featured"],["Independent projects","#passion"],["Case studies","#case-studies"],["Graphic design","/graphic-design"]]],
-  ["About", [["Introduction","#about"],["How I design","#workflow"],["Industries","#domains"]]],
+  ["Work", [["Flight log","#featured"],["Test flights","#passion"],["The full story","#case-studies"],["The visual hangar","/graphic-design"]]],
+  ["About", [["Introduction","#about"],["How I design","#workflow"],["Where I fly","#domains"]]],
   ["Resources", [["Resume",resume],["Email me","mailto:sahusahil500@gmail.com"],["Back to top","#top"]]]
 ];
 

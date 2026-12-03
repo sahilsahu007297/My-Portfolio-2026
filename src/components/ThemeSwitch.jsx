@@ -16,7 +16,7 @@ function pop() {
     tone.start(now); tone.stop(now+.11);
   }).catch(()=>audio.close());
 }
-export default function ThemeSwitch() {
+export default function ThemeSwitch({showHint = true}) {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
   const [hint, setHint] = useState(false);
   useEffect(() => {
@@ -29,12 +29,13 @@ export default function ThemeSwitch() {
         hide = setTimeout(() => setHint(false), 8500);
       }, 1250);
     }
+    if (!showHint) return;
     if (document.getElementById("arrival")) window.addEventListener("portfolio-ready", cue, {once:true});
     else cue();
     return () => {
       clearTimeout(show); clearTimeout(hide); window.removeEventListener("portfolio-ready", cue);
     };
-  }, []);
+  }, [showHint]);
   function toggle() {
     pop();
     setHint(false);

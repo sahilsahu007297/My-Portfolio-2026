@@ -1,0 +1,26 @@
+@font-face{font-family:ArrivalScript;src:url("/assets/loader-script.ttf") format("truetype");font-display:swap}
+.orb-arrival{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;--metal:#a56841;--seal-width:clamp(238px,25vw,410px);--seal-height:clamp(84px,7.8vw,130px)}
+.orb-arrival-port,.orb-arrival-seal{grid-area:1/1;border-radius:9999px}
+.orb-arrival-port{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:2px;box-shadow:0 0 0 1px #f5bf86,0 0 9px 2px #9e593c,0 0 0 180vmax #17130f}
+.orb-arrival-seal{position:relative;display:grid;place-items:center;width:var(--seal-width);height:var(--seal-height);background:radial-gradient(ellipse at 50% -100%,#6b4933,transparent 75%),linear-gradient(155deg,#282019,#17130f 55%,#211914);border:1px solid var(--metal);box-shadow:inset 0 0 0 4px #191510,inset 0 0 0 5px #614633,0 9px 32px #09060299}
+.orb-arrival-seal::before,.orb-arrival-seal::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#e1a173;box-shadow:0 0 6px #c8794b}
+.orb-arrival-seal::before{left:7%}.orb-arrival-seal::after{right:7%}
+.orb-arrival-seal span{color:#f9e2bc;font:400 clamp(47px,5vw,82px)/1 ArrivalScript,cursive;animation:orb-sign-on .75s ease-out both}
+.orb-arrival[data-phase=opening] .orb-arrival-port{animation:orb-port-open 1.65s both}
+.orb-arrival[data-phase=opening] .orb-arrival-seal{animation:orb-seal-release .58s ease-in forwards}
+@keyframes orb-sign-on{from{opacity:0;filter:blur(2px)}}
+@keyframes orb-seal-release{42%{opacity:1}to{opacity:0;transform:scaleY(.06)}}
+@keyframes orb-port-open{
+  0%,22%{width:3px;height:2px;animation-timing-function:cubic-bezier(.2,.68,.3,1)}
+  48%{width:var(--seal-width);height:16px;animation-timing-function:cubic-bezier(.53,.03,.23,1)}
+  100%{width:155vmax;height:155vmax}
+}
+.orb-station-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orb-rim-signal{fill:none;stroke:#ffcb90;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.44 101;opacity:0;filter:drop-shadow(0 0 2px #ffac62);animation:orb-service-pass 17s linear -5s infinite}
+.orb-runway-lights g{fill:#ffd8a3;filter:drop-shadow(0 0 2px #ff993d);animation:orb-lane-pulse 5.4s ease-in-out infinite}
+@keyframes orb-service-pass{0%{stroke-dashoffset:0;opacity:0}9%,60%{opacity:.78}70%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes orb-lane-pulse{0%,38%,100%{opacity:.1}15%{opacity:.86}}
+.orb-ground-crew{animation:orb-ramp-run 40s linear -11s infinite}
+.orb-crew-lamp{animation:orb-lane-pulse 3.7s ease-in-out infinite}
+@keyframes orb-ramp-run{0%{opacity:0;transform:translate(78px,4px)}12%{opacity:.8}82%{opacity:.8}100%{opacity:0;transform:translate(-100px,-3px)}}
+@media(prefers-reduced-motion:reduce){.orb-arrival,.orb-station-lights{display:none}}

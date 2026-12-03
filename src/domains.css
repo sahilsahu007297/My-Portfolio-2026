@@ -1,21 +1,21 @@
-﻿.domains{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/1;background:#081826;color:#f1f6fa;font-family:Body,Arial,sans-serif}
+﻿.domains{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/1;background:#061422;color:#fff8ed;font-family:Body,Arial,sans-serif}
 .port-scene,.port-sky,.port-panorama{position:absolute;inset:0;width:100%;height:100%}
-.port-scene{--port-position:50% 0%;z-index:-2;background:#152e44}
-.port-panorama{object-fit:cover;object-position:var(--port-position)}
-
-.port-sky{pointer-events:none;mask:url('/assets/fjord-sky-mask.svg') var(--port-position)/cover no-repeat}
-.domains::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071726 0%,#071726aa 12%,transparent 34%)}
-.port-directory{position:absolute;left:5.2%;top:13%;z-index:1}
+.port-scene{z-index:-2}.port-panorama{object-fit:cover;object-position:center}.port-sky{pointer-events:none;mask:url('/assets/fjord-sky-mask.svg') center/cover no-repeat}
+.domains::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#02132385,transparent 55%),linear-gradient(0deg,#02132366,transparent 38%)}
+.port-directory{position:absolute;left:4.6%;top:12%;z-index:2}
 .port-directory summary{cursor:pointer;list-style:none}.port-directory summary::-webkit-details-marker{display:none}
-.port-directory h2,.port-areas{margin:0;font:500 clamp(29px,3.38vw,76px)/1.06 Arial,sans-serif;letter-spacing:-.045em;color:inherit}
-.port-directory summary:hover,.port-directory a:hover{text-decoration:underline;text-underline-offset:.12em}
-.port-directory ul{list-style:none;margin:12px 0;padding:8px 16px;background:#0a2034f5;border:1px solid #aacde44d;border-radius:6px}
-.port-directory a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:6px 0;color:white;text-decoration:none;font-size:16px}
-.port-directory small{font-size:12px;color:#bcd4e5}
-.port-areas{position:absolute;inset:auto 5.2% 4.2%;list-style:none;padding:0;display:flex;justify-content:space-between;align-items:flex-start;font-size:clamp(24px,3.15vw,68px)}
-.port-areas li{flex:1;min-height:1.24em}.port-areas li+li{border-left:1px solid currentColor;padding-left:4.5%}
-.port-areas small{display:block;font-size:.56em;letter-spacing:-.02em}
+.port-directory h2{margin:0;color:inherit;font:600 clamp(45px,8.7vw,180px)/.87 Body,Arial,sans-serif;letter-spacing:-.075em}
+.port-directory h2 em{display:block;margin-left:1.35em;font:italic 400 1.64em/.85 "Bodoni MT",Didot,Georgia,serif;letter-spacing:-.085em}
+.port-projects{position:absolute;left:0;top:100%;width:min(330px,86vw);background:#071828f5;border:1px solid #abc4d052;border-radius:6px;padding:12px 16px;color:#fff8ed;max-height:42svh;overflow:auto}
+.port-projects p{font:13px/1.4 Body,sans-serif;margin:0 0 8px}
+.port-projects ul{list-style:none;margin:0;padding:0}
+.port-projects a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:5px 0;color:inherit;font-size:15px}.port-projects small{font-size:12px;color:#bcd4e5}
+.port-areas{position:absolute;bottom:6%;left:6.4%;width:clamp(210px,22%,410px);list-style:none;padding:0;margin:0}
+.port-areas li{position:relative;padding:.72vw .6vw;border-bottom:1px solid #e7e9ec70}.port-areas li:last-child{border:0}
+.port-areas button{position:relative;display:flex;align-items:center;gap:1.5vw;width:100%;border:0;padding:3px 0;background:transparent;color:inherit;text-align:left;font:400 clamp(20px,2.5vw,46px)/1.14 Body,sans-serif;letter-spacing:-.035em}
+.port-areas button[aria-expanded=true]::before{content:"";position:absolute;left:-1em;width:.32em;height:.32em;background:#ffaf39;border-radius:50%}
+.port-areas button[aria-expanded=true]::after{content:"";flex:1;height:2px;background:#dda152}
+.port-areas p{font:400 clamp(13px,1.38vw,22px)/1.4 Body,sans-serif;margin:2px 0 .65vw;color:#fff8ed}
 html[data-theme=light] .port-panorama{content:url('/assets/fjord-port-day.webp')}
-html[data-theme=light] .port-directory summary{color:#112b40;text-shadow:0 1px 8px #fffa}
-@media(max-width:700px){.domains{aspect-ratio:auto;height:72svh;min-height:420px}.port-scene{--port-position:73% center}.port-directory{top:8%}.port-areas{font-size:clamp(16px,4.3vw,28px);inset-inline:4%;bottom:5%}.port-areas li+li{padding-left:3%}.port-areas small{font-size:.68em}}
-
+html[data-theme=light] .domains::after{background:linear-gradient(90deg,#041b30b8,transparent 65%)}
+@media(max-width:700px){.domains{aspect-ratio:auto;height:78svh;min-height:480px}.port-panorama{object-position:67% center}.port-directory{top:9%;left:7%}.port-directory h2{font-size:clamp(50px,12vw,80px)}.port-areas{left:8%;width:min(65%,290px);bottom:7%}.port-areas li{padding:9px 0}.port-areas button{min-height:35px}.port-areas p{font-size:14px}}

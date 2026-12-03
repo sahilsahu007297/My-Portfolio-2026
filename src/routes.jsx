@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation } from "react-router";
-import App from "./App";
+import App from "./OrbitalPortfolio";
 import { BeyondMark } from "./Beyond";
 const loadGallery = async () => ({ Component: (await import("./components/GraphicsGallery")).default });
 import ImageTrail from "./components/ImageTrail";
@@ -15,7 +15,7 @@ function PortfolioLayout() {
   return (
     <>
       <Outlet />
-      <ThemeSwitch />
+      {pathname !== "/" && <ThemeSwitch />}
       {pathname !== "/" && <BeyondMark />}
       <NavigationScroll />
       {graphicGallery ? <ImageTrail /> : <DistortionPointer />}
