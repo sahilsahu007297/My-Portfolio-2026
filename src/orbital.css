@@ -116,15 +116,9 @@ html[data-theme=light] .orb-scenery{filter:brightness(1.16) saturate(.9)}
 .orb-handoff[data-kind=window] .orb-flyby{display:block}
 .orb-handoff:is([data-kind=edge],[data-kind=baseline],[data-kind=trail]) .orb-prop{background:#dbc4a1}
 .orb-handoff[data-kind=window] .orb-prop{display:none}
-.orb-sequence[data-hero-motion] > :is(#top,#about,#workflow,#domains){height:var(--slot-height);margin-bottom:calc(0px - var(--view))}
-.orb-sequence[data-hero-motion] :is(#top,#about,#workflow,#domains) .orb-pin{position:sticky;top:var(--pin-top)}
-.orb-sequence[data-hero-motion] :is(#about,#workflow,#domains,#featured) .orb-slide{transform:translateY(var(--arrival-y,0px))}
 .orb-sequence[data-hero-motion] :is(.orb-hero,.orb-intro,.orb-workflow,.orb-industries){min-height:var(--view)}
 .orb-sequence[data-hero-motion] .orb-hero{height:var(--view)}
-.orb-sequence[data-motion]>.orb-slot:not(:last-child){height:var(--slot-height);margin-bottom:calc(0px - var(--view))}
 .orb-sequence[data-motion] .orb-slot{pointer-events:none}
-.orb-sequence[data-motion] .orb-pin{position:sticky;top:var(--pin-top,0px);pointer-events:auto}
-.orb-sequence[data-motion] .orb-slide{transform:translateY(var(--arrival-y,0px))}
 @media(max-width:1050px) and (min-width:701px){
   .orb-intro-copy{width:38%;left:5%}.orb-intro-copy h2{font-size:6.6vw}
   .orb-note{right:0;width:30%;height:79%;top:16%}.orb-note p{font-size:clamp(.94rem,1.4vw,1.1rem)}
@@ -134,7 +128,6 @@ html[data-theme=light] .orb-scenery{filter:brightness(1.16) saturate(.9)}
 @media(max-width:700px){
   .orbital-scene{height:auto;min-height:0}
   .orb-hero{height:clamp(475px,123vw,690px)}
-  .orb-hero .orb-board{inset:13% -25% 0;mask-image:linear-gradient(transparent,#000 12%)}
   .orb-header{inset:18px 5% auto}.orb-header .orb-action{padding:.5em 1em}
   .orb-hero-type{top:37%}.orb-hero-type h1{font-size:13.2vw}.orb-hero-type h1>span{font-size:.31em;letter-spacing:.37em;padding-left:.37em}.orb-hero-type .orb-kicker{margin-bottom:26px}.orb-hero-type .orb-action{margin-top:22px}
   .orb-hero-ship{left:27%;width:16%}

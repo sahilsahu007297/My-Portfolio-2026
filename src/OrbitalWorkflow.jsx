@@ -4,8 +4,6 @@ import Scenery from "./OrbitalScenery";
 
 const flightPath = "M 5 78 C 10 62 19 61 24 60 S 39 57 45 48 S 59 36 65 36 S 84 34 95 7";
 // Parametric distances keep every marker on the drawn Bézier, including at narrow widths.
-const frameCopy = "With the team, I narrow the opportunity to one audience and one behaviour we want to change.";
-
 export function FlightMap({reduced}) {
   const root=useRef(null), path=useRef(null), markers=useRef([]);
   const [index,setIndex]=useState(0);
@@ -42,7 +40,7 @@ export function FlightMap({reduced}) {
     if(focus) markers.current[next].focus({preventScroll:true});
   }
   return <div ref={root} className="orbital-scene orb-workflow">
-    <div className="orb-board"><Scenery name="workflow" alt="Overhead view of the orbital station and its flight chart."/></div>
+    <div className="orb-board"><Scenery name="workflow" alt="Overhead view of the orbital station and its flight chart."/><div className="orb-berth-view"><Scenery name="intro"/></div><i className="orb-radar" aria-hidden="true"/></div>
     <header><p className="orb-kicker">Process</p><h2 id="workflow-title">How ideas <br/>take flight</h2></header>
     <div className="orb-map" role="group" aria-label="Workflow stages" onKeyDown={e=>{
       if(["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){
@@ -61,7 +59,7 @@ export function FlightMap({reduced}) {
     </div>
     <article className="orb-note">
       <div id="field-note-copy" aria-live="polite"><small>{String(index+1).padStart(2,"0")} / 08 · {stage}</small>
-        <h3>{stage==="Frame"?"Choose the bet":title}</h3><p>{stage==="Frame"?frameCopy:body}</p>
+        <h3>{title}</h3><p>{body}</p>
       </div>
       <div className="orb-note-controls"><button aria-label="Previous field note" onClick={()=>select(index-1)}>←</button>
         <button aria-label="Next field note" onClick={()=>select(index+1)}>→</button></div>

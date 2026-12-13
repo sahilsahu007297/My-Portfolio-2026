@@ -8,7 +8,7 @@ type Block = { type: "paragraph"; style: string; text: string } | { type: "table
 
 export default function StudyReader() {
   const { studyId } = useParams()
-  const goBack = useBackNavigation("/#case-studies")
+  const goBack = useBackNavigation("/#featured")
   const study = studies.find(item => item.id === studyId || item.legacyId === studyId)
   const [content, setContent] = useState<{ id: string; blocks: Block[] } | null>(null)
   const [error, setError] = useState(false)
@@ -65,6 +65,6 @@ export default function StudyReader() {
         </article>
       </div>
       {next && <Link className="reader-next" to={`/case-studies/${next.id}`}><span>Next study →</span><h2>{next.title}</h2></Link>}
-    </> : <header className="reader-cover"><h1>That chapter isn’t here.</h1><p><Link to="/#case-studies">Return to the case studies</Link></p></header>}
+    </> : <header className="reader-cover"><h1>That chapter isn’t here.</h1><p><Link to="/#featured">Return to projects</Link></p></header>}
   </main>
 }

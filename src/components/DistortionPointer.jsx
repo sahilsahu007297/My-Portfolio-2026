@@ -33,7 +33,7 @@ export default function DistortionPointer(){
       lastX=lastY=-100;
     }
     function move(e){
-      if(!media.matches || e.pointerType!=="mouse" || document.querySelector("dialog[open],[data-native-cursor]"))return;
+      if(e.target.closest?.(".further-hero,.about-scene") || !media.matches || e.pointerType!=="mouse" || document.querySelector("dialog[open],[data-native-cursor]"))return;
       if(Math.hypot(e.clientX-lastX,e.clientY-lastY)<15)return;
       if(!map.current.hasAttribute("href"))map.current.setAttribute("href",makeBrush());
       const size=44*Math.min(1,Math.max(.5,innerWidth/1280));

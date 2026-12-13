@@ -1,0 +1,28 @@
+.about-scene {--read:1;position:relative;isolation:isolate;display:grid;place-items:start center;text-align:center;height:100svh;min-height:355px;overflow:hidden;color:#fff0db;background:var(--opening-ground);font-family:Arial,Helvetica,sans-serif;}
+.about-inner {width:min(90%,76rem);margin-inline:auto;padding:clamp(60px,14svh,145px) 0 0;display:grid;justify-items:center;row-gap:clamp(28px,5svh,56px);}
+.about-label {font-size:clamp(15px,1.35vw,22px);}
+.orbital-home .about-scene h2 {font:400 clamp(43px,min(7.05vw,12vh),112px)/1.09 Arial,Helvetica,sans-serif;letter-spacing:-.055em;margin:0;}
+.about-line {display:block;white-space:nowrap;}
+.about-letter,.about-word,.about-brackets i {--v:clamp(0,(var(--read) - var(--cue))*9,1);display:inline-block;opacity:var(--v);transform:translateY(calc((1 - var(--v))*.24em));}
+.about-brackets {display:inline-flex;width:1.15em;justify-content:space-between;vertical-align:middle;}
+.about-brackets i {--cue:.36;font:400 .33em/1 monospace;letter-spacing:0;color:#f29c36;transform:translateY(calc((1 - var(--v))*.6em)) rotate(calc((1 - var(--v))*-100deg));}
+.about-brackets i+i {--cue:.40;rotate:calc((1 - var(--v))*180deg);}
+.about-tap {--cue:.17;position:relative;display:inline-block;border:0;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;}
+.about-tap::after,.tap-ring {content:"";position:absolute;pointer-events:none;right:.15em;top:54%;width:.105em;height:.105em;border-radius:50%;background:#eda832;opacity:clamp(0,(var(--read) - .22)*9,1);}
+.tap-ring {outline:1px solid #edaa42;background:transparent;scale:1.7;}
+.about-tap:active {scale:.97;}
+.orbital-home .about-description {max-width:48ch;margin:0 auto;font-size:clamp(17px,min(1.92vw,3.5vh),30px);line-height:1.58;letter-spacing:0;word-spacing:.035em;text-wrap:balance;}
+@media(max-width:600px){.orbital-home .about-scene h2{font-size:9.4vw;margin:0;}.about-description{width:100%;}}
+@media(prefers-reduced-motion:no-preference){
+  .about-scene[data-tap-arrived] .tap-ring {animation:about-first-tap .75s ease-out;}
+  @keyframes about-first-tap {0%{transform:scale(.55);opacity:.95;}85%{transform:scale(3);opacity:0;}100%{opacity:.6;}}
+}
+
+/* The opening scene occupies one natural scroll viewport before the pinned chapters. */
+.orb-sequence[data-hero-motion] > #top.orb-slot {height:var(--view);margin-bottom:0;}
+.orb-sequence[data-hero-motion] > #top > .orb-pin {position:relative;}
+
+
+.orbital-home {--opening-ground:#030b05;}
+.orbital-home .further-hero::after {background:none;}
+.orbital-home :is(#top,#about) :is(.orb-slide,.orb-pin),.orbital-home .further-hero {background-color:var(--opening-ground);}

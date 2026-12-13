@@ -3,9 +3,13 @@ import { router } from "../routes"
 
 const positions = new Map<string, { x: number; y: number }>()
 
+function positionKey(location: {key: string; pathname: string; search: string; hash: string}) {
+  return location.key + "|" + location.pathname + location.search + location.hash
+}
+
 export default function NavigationScroll() {
   const location = useSyncExternalStore(router.subscribe, () => router.state.location)
-  const currentKey = useRef(location.key)
+  const currentKey = useRef(positionKey(location))
   const restoring = useRef(false)
   const pendingNavigation = useRef(false)
 
@@ -24,9 +28,9 @@ export default function NavigationScroll() {
       if (url.origin === window.location.origin && url.pathname !== window.location.pathname) capture()
     }
     const unsubscribe = router.subscribe(state => {
-      if (state.location.key !== currentKey.current) {
+      if (positionKey(state.location) !== currentKey.current) {
         save()
-        currentKey.current = state.location.key
+        currentKey.current = positionKey(state.location)
         pendingNavigation.current = false
       }
     })
@@ -39,7 +43,7 @@ export default function NavigationScroll() {
 
   useLayoutEffect(() => {
     const graphicHome = /^\/(graphic-design|graphics)\/?$/i.test(location.pathname) && !location.hash
-    const saved = !graphicHome && router.state.historyAction === "POP" ? positions.get(location.key) : undefined
+    const saved = !graphicHome && router.state.historyAction === "POP" ? positions.get(positionKey(location)) : undefined
     restoring.current = true
     let frame = 0, finished = false, settleTimer = 0
     const finish = () => {
