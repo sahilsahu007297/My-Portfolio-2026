@@ -1,5 +1,5 @@
 import "./graphic-exhibit.css"
-import { useUpcomingMedia, whenNearby } from "./useUpcomingMedia"
+import { whenNearby } from "./useUpcomingMedia"
 import "./portfolio-refinements.css"
 import featuredStudies from "./data/featuredStudies.json";
 import CelestialChart from './CelestialChart';
@@ -193,11 +193,7 @@ const works=[
   ...legacyWorks.filter(({item})=>!["dtps","teamio"].includes(item.slug))
 ];
 
-const dearMedia=["/dearuniverse-logo.svg","/dear-mobile.webp"]
-
 function WorkStories(){
-  const dearSection=useRef(null)
-  useUpcomingMedia(dearSection,dearMedia)
   const tone=useProgress((el,p)=>el.style.setProperty("--tone",Math.min(1,p*1.4)))
   const build=useProgress((el,p)=>{
     const cue=(key,start,end)=>{
@@ -211,7 +207,7 @@ function WorkStories(){
   })
   return <section id="featured" aria-label="Portfolio projects">
     <div ref={tone} className="story-universe" id="work-statement"><Statement/></div>
-    <article id="dearuniverse" ref={dearSection}>
+    <article id="dearuniverse">
       <div className="du-sequence" ref={build}>
       <div className="du-scene">
         <p className="du-status">In active development</p>
@@ -237,7 +233,7 @@ function WorkStories(){
           </g>
         </svg>
         <div className="du-circle" aria-hidden="true"><CelestialChart/></div>
-        <figure><img src="/dear-mobile.webp" loading="lazy" decoding="async" width="780" height="1688" alt="DearUniverse mobile homepage in Hindi"/></figure>
+        <figure><img src="/dear-mobile.webp" fetchPriority="low" decoding="async" width="780" height="1688" alt="DearUniverse mobile homepage in Hindi" onLoad={event=>{event.currentTarget.parentElement.dataset.ready=""}}/></figure>
       </div>
       </div>
       <div className="du-editorial">
@@ -368,7 +364,7 @@ function Graphics(){
   },[]);
   return <section id="graphic-design"><div className="exhibit">
     <div className="exhibit-copy">
-      <h2 data-title="My graphic side.">My graphic side.</h2>
+      <h2>My graphic side.</h2>
       <Link to="/graphic-design">Explore the gallery <span aria-hidden="true">↗</span></Link>
     </div>
     <div className="exhibit-stage">

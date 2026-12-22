@@ -16,7 +16,7 @@ await page.addInitScript(() => {
 
 try {
   await page.goto(base);
-  await expect(page).toHaveTitle(/Product & Graphic Designer/);
+  await expect(page).toHaveTitle(/Product Design, UX Research & Strategy/);
   await expect(page.locator(".folio > canvas")).toBeVisible();
   await expect(page.locator(".folio > canvas")).toHaveCount(0,{timeout:6500});
   await page.goto(base + "/#top");
@@ -60,6 +60,11 @@ try {
   await expect(page.locator("#case-studies")).toHaveCount(0);
   await page.locator(".vista-copy a").click();
   await expect(page.locator("#work-statement h3")).toBeInViewport();
+  const phone = page.locator(".du-scene figure[data-ready] img");
+  await expect.poll(() => phone.evaluate(image => {
+    const box = image.getBoundingClientRect();
+    return Math.abs(box.width / box.height - 780 / 1688);
+  })).toBeLessThan(.002);
   await expect(page.locator("#dearuniverse .universe-stats")).toContainText("1 lakh+");
   await expect(page.locator("#dearuniverse a")).toHaveAttribute("href","https://dearuniverse.co/");
   await expect(page.locator("#featured-teamio")).toHaveCount(1);
