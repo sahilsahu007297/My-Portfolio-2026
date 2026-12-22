@@ -1,0 +1,299 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "A profit-first marketing operations dashboard"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Profitline is an interactive marketing operations workspace for an Indian direct-to-consumer and corporate-gifting business. It connects campaign performance with order costs, customer retention, and sales pipeline activity so teams can see what they earned, understand why it changed, and decide where to put the next rupee. Its signature workflows are **Why?**, which breaks down changes in financial metrics, and **Next Best Rupee**, which models how a budget might perform across channels as returns diminish. A reproducible demo spans 24 months, six channels, and approximately 600 deals, letting someone explore the product without connecting an account."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Project type** — Interactive product prototype with demo analytics, import workflows, and configurable integrations"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Audience** — Founders, growth marketers, marketing operations teams, and sales and finance collaborators"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Stack** — Figma Make, Next.js App Router, React, TypeScript, Tailwind CSS, Recharts, Payload, Zod, and Vitest"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Profitline’s overview with demo data. The Why? controls open the explanations behind period-over-period changes.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "A campaign can report strong return on ad spend while leaving little contribution once discounts, refunds, fulfillment, payment fees, and product costs are accounted for. Growth teams also need to explain those results across several workstreams. Media buyers review campaign reports, finance reconciles orders and receipts, and sales tracks leads and deal stages. Each view answers part of the question, and the handoff between them makes it harder to decide what to change."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Profitline was designed around three decisions a team could make in a weekly review."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **How is the business doing?** See revenue, spend, contribution, and net profit together, with comparable periods and a month-end outlook."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **What moved the numbers?** Inspect a metric’s definition, compare periods, and drill into the operating drivers and underlying records."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **What should we do next?** Evaluate budget changes, find costly funnel drop-offs, follow up on stalled deals, and capture the reasoning in a briefing."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The product brief also called for an experience that could be explored independently of external accounts. India-specific conventions such as INR, lakh and crore formatting, and GST views make the demo fit the business scenario."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Solution"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Profitline combines a financial overview, focused diagnostic views, and planning tools in one workspace. The overview surfaces profit and changes worth investigating. A shared date and comparison context carries analysis into dedicated views, while KPI drawers, charts, and record tables let the reader move from a headline to its evidence. Budget tools and the weekly briefing turn that evidence into a decision and a record of what informed it."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The navigation follows the work. **Analyze** covers performance, brand activity, channels, budget, and finance. **Grow** covers the funnel, sales pipeline, attribution, retention, and experiments. **Intelligence** houses the Copilot and weekly briefing. **Workspace** handles imports, integrations, and settings. A command palette provides a shortcut to destinations, and contextual drawers keep metric explanations alongside the view that prompted them."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "1. Define the financial model"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The analysis starts with a shared definition of money earned and money spent. Gross revenue is reduced by discounts and refunds to calculate net revenue. Product costs, fees, shipping, and ad spend are deducted to reach contribution. Other marketing costs and operating expenses then reduce contribution to net profit. The calculation layer keeps monetary demo values in integer paise and guards ratios with missing or zero denominators so the interface can display an undefined value explicitly."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "This model makes break-even ROAS specific to the economics of the business. A pre-ad margin of 40%, for example, implies a break-even ROAS of 2.5× before other marketing costs and operating expenses. The order economics calculator lets someone vary assumptions across a modeled set of 100 first orders and see what those assumptions imply for contribution."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "2. Build a repeatable dataset and shared calculations"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "A deterministic dataset gives the prototype enough history to exercise seasonality, comparisons, forecasts, and pipeline behavior. Daily records are filtered and rolled up before the TypeScript engine computes metrics. The same calculation layer powers charts, KPI drill-downs, and Copilot tools, which keeps a metric’s meaning consistent across those surfaces."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Imported campaign performance has its own reporting area. It preserves the distinction between revenue reported by an ad platform and order contribution reconciled against costs. The brand workflow uses a validated event format, where campaign, customer, and order identifiers link activity across the purchase and retention journey."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "3. Make changes explainable"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The **Why?** workflow compares two periods and explains the change through a profit trace. Depending on the metric, drivers can include traffic volume, conversion, order value, margin, spend, and costs. The trace uses logarithmic mean Divisia index decomposition for positive multiplicative inputs and sequential substitution when a factor is zero or negative. The contributions reconcile to the modeled period change, giving the reader a check on the explanation."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The trends view adds a second way to investigate. It shows comparable periods, seasonal patterns, projections, and unusual movements. Anomaly detection uses a robust deviation from historical behavior with weekday adjustment. Annotations can capture business context around a date and suppress nearby alerts. Forecasts use Holt–Winters models and show uncertainty intervals and historical forecast error where the data supports them."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "4. Translate analysis into a budget decision"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Next Best Rupee** fits response curves to channel spend and revenue, estimates how much incremental contribution another rupee could produce, and allocates a budget in increments within channel limits. The budget view also compares actual spend with expected pacing and lets the user model shifting a percentage of spend from one channel to another."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The output is a planning scenario based on historical response and margin assumptions. It gives a marketer a defensible proposal to review alongside campaign context, data quality, and operating constraints."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "5. Ground the Copilot in evidence"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The Copilot calls tools for metrics, comparisons, forecasts, anomalies, funnel results, pipeline performance, and budget allocation. The calculation engine produces the numbers. The language model narrates the returned results, and evidence cards let users inspect the source outputs. Configurable provider fallback supports Gemini, Groq, OpenRouter, and Ollama. The engine-only mode can still route supported questions to deterministic tools and summarize their outputs without model credentials."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "6. Build in checks for analytical workflows"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The repository includes known-answer and property tests for the calculation engine, with coverage for profit, metrics, forecasting and statistics, attribution, customer analysis, funnel, pipeline, and brand reporting. It also includes view smoke tests and demo workflow tests. Deterministic demo data makes calculations and cross-view behavior reproducible when investigating a discrepancy."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Feature walkthrough"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Area",
+          "What the user can do"
+        ],
+        [
+          "**Dashboard**",
+          "Review profit KPIs, see month-end outlook, compare revenue with spend and profit, inspect channel contribution, and investigate anomalies or allocation suggestions."
+        ],
+        [
+          "**Performance**",
+          "Compare periods, inspect year-over-year changes and seasonality, review run-rate forecasts and a calendar heatmap, and annotate significant dates."
+        ],
+        [
+          "**Channels and campaigns**",
+          "Drill into campaign and creative performance, compare efficiency metrics, inspect imported results, and flag campaigns that cleared a spend threshold without converting. A dedicated DearUniverse Meta campaign view has a separate configuration-dependent API path."
+        ],
+        [
+          "**Spend and budget**",
+          "Monitor pacing against plan, inspect annual budgets and total marketing costs, model channel-to-channel spend shifts, and see suggested allocations from Next Best Rupee."
+        ],
+        [
+          "**Profit and finance**",
+          "Follow a mini P&L waterfall, inspect profit breakdowns, calculate break-even ROAS, model order economics, and review cash flow and corporate receivables ageing with GST display options."
+        ],
+        [
+          "**Brand performance**",
+          "Import a JSON event feed or sync a configured endpoint, reconcile campaign contribution, and follow customers from visit through kept and repeat orders. Inspect lifecycle messaging outcomes, loyalty signals, customer timelines, and win-back audiences. Audience activation requires an editor and a configured messaging endpoint."
+        ],
+        [
+          "**Funnel**",
+          "Inspect conversion and drop-off by stage, rank leaks by estimated downstream value, compare selected slices, and drill into source or lead records. Weekly cohorts show how far leads progress within a defined window."
+        ],
+        [
+          "**Pipeline**",
+          "Manage demo deals on a Kanban board and track weighted pipeline, win rate, sales cycle, coverage, stalled deals, and rep performance. A separate Payload-backed workspace lets eligible signed-in members coordinate shared follow-ups."
+        ],
+        [
+          "**Attribution**",
+          "Compare first-touch, last-touch, linear, position-based, and time-decay credit for the same journey sample. Explore individual journeys, assisted conversions, and UTM quality issues."
+        ],
+        [
+          "**Customers**",
+          "Compare new and returning orders, inspect retention cohorts, segment customers by recency, frequency, and monetary value, and review lifetime value, acquisition cost, and payback by channel."
+        ],
+        [
+          "**Experiments**",
+          "Review A/B test results with a two-proportion significance calculation and compare landing pages and content by sessions, conversion rate, and revenue."
+        ],
+        [
+          "**Copilot and briefing**",
+          "Ask questions with calculation evidence, then review a weekly briefing structured around what changed, why it changed, and what to do. The briefing exposes its source facts and supports a print-to-PDF workflow."
+        ],
+        [
+          "**Imports and settings**",
+          "Map and validate CSV columns, inspect import history, configure local goals and thresholds, and export supported tables as CSV. A linked local finance workspace supports order-to-receipt reconciliation."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Example workflow"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "A growth lead begins the weekly review with a question about falling contribution. They compare the current period with the previous one and open **Why?** on the relevant KPI. The trace separates changes in acquisition, conversion, order value, and costs. The lead then goes to **Channels** to check which campaigns drove spend and opens **Profit** to see the amount of revenue retained after direct costs. If the evidence points to diminishing returns in a channel, they model a spend shift in **Spend & Budget** and compare it with **Next Best Rupee**. The **Weekly briefing** gives the team a place to review the proposed action alongside the facts that motivated it."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Architecture and data boundaries"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Layer",
+          "Responsibility"
+        ],
+        [
+          "**Presentation**",
+          "Next.js routes and React views compose shared filters, charts, KPI cards, tables, drawers, and navigation. Tailwind CSS handles styling and Recharts renders visualizations."
+        ],
+        [
+          "**Analytics**",
+          "Pure TypeScript functions implement finance, budget, forecasting, attribution, funnel, pipeline, and retention calculations. A read model turns filtered daily activity into the metrics the views consume."
+        ],
+        [
+          "**Ingestion**",
+          "CSV parsing, column mapping, and Zod validation normalize imported ad statistics. The brand event importer uses a shared schema and reconciliation logic for event feeds."
+        ],
+        [
+          "**Accounts and shared records**",
+          "Payload stores app accounts and shared marketing deals. CMS editors assign workspace membership. Google sign-in is available with server-side configuration."
+        ],
+        [
+          "**Intelligence**",
+          "Server-side Copilot routes call analytics tools and stream explanatory output. Provider credentials stay on the server."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The core dashboards use synthetic demo data. Demo board edits, plans, annotations, and CSV batches are device-local. Brand event imports last for the session, while live feeds and messaging activation depend on configured services and editor access. Payload-backed deals provide a separate shared workflow. The integration catalog and settings include planned capabilities such as broad connector sync, scheduled email reports, and share links, which are outside the demonstrated end-to-end scope."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Outcome"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The delivered prototype makes a complete marketing review tangible. A user can start with a financial result, follow the drivers into operational detail, test a next action, and review the evidence behind it. Its clearest portfolio contribution is the link between a finance-aware measurement model and the decisions marketers make every week. The demo demonstrates product and engineering capability with reproducible inputs. Business lift, adoption, and production integration performance have yet to be measured."
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-export function mountLine(root){
+export function mountLine(root, flyover){
 
 const NS='http://www.w3.org/2000/svg',$=id=>root.querySelector('#'+id),svg=$('svg');
-const S=1600,DECK=610,D=1.5,M=1,STEP=D+M,TOTAL=6*D+5*M;
+const S=1600,DECK=610,D=1.5,M=1,STEP=D+M,RELEASE=4,TOTAL=5*STEP+RELEASE;
 const clamp=t=>t<0?0:t>1?1:t,lerp=(a,b,t)=>a+(b-a)*t,k=(u,a,b)=>clamp((u-a)/(b-a));
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,E=(u,a,b)=>ease(k(u,a,b));
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const handoff=flyover&&!still;
 
 /* ---------- drawing kit ---------- */
 function el(tag,a,parent){const e=document.createElementNS(NS,tag);for(const n in a)e.setAttribute(n,a[n]);parent&&parent.appendChild(e);return e}
@@ -21,10 +22,10 @@ const P=(x,y,z=0)=>[x+z*.5,DECK-y-z*.42];
 const f=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
 const line=pts=>'M'+pts.map(f).join('L');
 const poly=pts=>line(pts)+'Z';
-function box3(g,x0,x1,y0,y1,z0,z1){
- path(g,poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)]));
- path(g,poly([P(x1,y0,z0),P(x1,y0,z1),P(x1,y1,z1),P(x1,y1,z0)]));
- path(g,poly([P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0)]));
+function box3(g,x0,x1,y0,y1,z0,z1,faces=['s','s','s']){
+ path(g,poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)]),faces[0]);
+ path(g,poly([P(x1,y0,z0),P(x1,y0,z1),P(x1,y1,z1),P(x1,y1,z0)]),faces[1]);
+ path(g,poly([P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0)]),faces[2]);
 }
 function capsule(a,b,wa,wb){
  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;
@@ -52,11 +53,22 @@ function wheel(g,cx,cy,r){
 }
 
 /* ---------- world ---------- */
-const defs=el('defs',{},svg),grad=el('linearGradient',{id:'metal',x1:0,y1:0,x2:0,y2:1},defs);
-for(const [o,c] of [[0,'#ffffff'],[.6,'#f4f2ef'],[1,'#d8d4cf']])el('stop',{offset:o,'stop-color':c},grad);
-const clip=el('clipPath',{id:'skinclip'},defs),clipR=el('rect',{x:-420,y:200,width:0,height:500},clip);
+const defs=el('defs',{},svg);
+function gradient(id,stops,horizontal=false){
+ const grad=el('linearGradient',{id,x1:0,y1:0,x2:horizontal?1:0,y2:horizontal?0:1},defs);
+ for(const [offset,color] of stops)el('stop',{offset,'stop-color':color},grad);
+}
+gradient('rocket-shell',[[0,'#547673'],[.26,'#aac1af'],[.48,'#f1e4c7'],[.72,'#b2bbaa'],[1,'#385757']],true);
+gradient('rocket-band',[[0,'#502d20'],[.35,'#c66439'],[.61,'#f7a76e'],[1,'#75402d']],true);
+gradient('jet-shell',[[0,'#d2dec5'],[.28,'#95afa2'],[.7,'#43716e'],[1,'#254748']]);
+gradient('jet-glass',[[0,'#b6ddd0'],[.31,'#4a8d8d'],[.72,'#123b46'],[1,'#071f2c']]);
+gradient('engine-flame',[[0,'#fff8cb'],[.32,'#ffb368'],[1,'#c85029']]);
+const smokeFill=el('radialGradient',{id:'jet-wake'},defs);
+for(const [offset,color,opacity] of [[0,'#edf0f4',.92],[.45,'#c7d1db',.55],[1,'#aab6c1',0]]){
+ el('stop',{offset,'stop-color':color,'stop-opacity':opacity},smokeFill);
+}
 const world=G(svg);
-const backL=G(world),convL=G(world),stBack=[],prodL=G(world),frontL=G(world),stFront=[],callL=G(world);
+const backL=G(world),convL=G(world),runway=G(world,{class:'factory-runway'}),stBack=[],prodL=G(world),frontL=G(world),stFront=[];
 for(let i=0;i<6;i++){stBack[i]=G(backL,{transform:`translate(${i*S},0)`});}
 for(let i=0;i<6;i++){stFront[i]=G(frontL,{transform:`translate(${i*S},0)`});}
 
@@ -87,13 +99,14 @@ for(let i=0;i<6;i++){
 /* conveyor: one belt for all six stations */
 const X0=-2200,X1=5*S+2200;
 const belt=G(convL);
-path(belt,`M${X0},706L${X0+92},614H${X1+92}L${X1},706Z`);
+path(belt,`M${X0},706L${X0+92},614H${X1+92}L${X1},706Z`,'s deck-top');
 const slats=path(belt,'','s n faint');
-path(belt,`M${X0},706H${X1}V762H${X0}Z`);
-path(belt,`M${X0},712H${X1}M${X0},756H${X1}`,'s n');
+path(belt,`M${X0},706H${X1}V762H${X0}Z`,'s deck-face');
+path(belt,`M${X0},712H${X1}M${X0},756H${X1}`,'s n deck-edge');
 const rollers=[];
-for(let x=X0+40;x<X1;x+=130){const w=wheel(convL,x,734,18);rollers.push([x,w])}
-const ticks=path(convL,'','s n');
+const rollerRail=G(convL,{class:'deck-roller'});
+for(let x=X0+40;x<X1;x+=130){const w=wheel(rollerRail,x,734,18);rollers.push([x,w])}
+const ticks=path(convL,'','s n deck-edge');
 for(let x=X0+170;x<X1;x+=520){path(convL,`M${x-10},762V872M${x+10},762V872M${x-10},800L${x+10},830M${x+10},800L${x-10},830`,'s n')}
 const drives=[];
 for(let i=0;i<6;i++){
@@ -104,11 +117,29 @@ for(let i=0;i<6;i++){
  drives.push({a,b,c,d});
 }
 
+// The runway starts at conveyor depth. Its near edge unfolds toward the viewer.
+const runwayApron=path(runway,'','runway-apron');
+const runwaySurface=path(runway,'','s deck-face');
+const runwayMarks=G(runway);
+const runwayX=5*S;
+path(runwayMarks,`M${X0},573H${X1}M${X0},679H${X1}`,'s n deck-edge');
+const centerLine=path(runwayMarks,`M${X0},625H${X1}`,'s n');
+centerLine.setAttribute('stroke-dasharray','49 39');
+for(const y of [584,594,604,644,654,664]){
+ rect(runwayMarks,runwayX-427,y,68,5,'runway-stripe',1);
+}
+for(let x=runwayX-1600;x<=runwayX+1800;x+=104){
+ for(const y of [565,689]){
+  circ(runwayMarks,x,y,8,'runway-halo');
+  circ(runwayMarks,x,y,2.8,'runway-light');
+ }
+}
+
 /* ---------- the product on its pallet ---------- */
 const prod=G(prodL);
 const slab=G(prod);
 for(const x of [-340,-40,260])box3(slab,x,x+80,-50,-34,-118,118);
-box3(slab,-390,390,-34,0,-130,130);
+box3(slab,-390,390,-34,0,-130,130,['s pallet-top','s pallet-side','s pallet-front']);
 for(let x=-355;x<=355;x+=64.5){const q=P(x,-17,-130);circ(slab,q[0],q[1],8)}
 for(const z of [-100,-50,0,50,100])for(let x=-360;x<=360;x+=48){const q=P(x,0,z);oval(slab,q[0],q[1],4,2.6)}
 
@@ -118,113 +149,93 @@ function planform(fn){const lead=[],trail=[];for(let i=0;i<N;i++){const t=i/(N-1
 const WINGS=[
  planform(t=>[36-130*t,-66-80*t-(1-t)*4,34+226*t]),
  planform(t=>[26-4*t,-72+4*t,34+196*t]),
- planform(t=>{const c=98*Math.sqrt(1-.93*t*t),xl=22-30*t-(98-c)*.3;return [xl,xl-c,34+266*t]})
+ planform(t=>[43-114*t,-47-109*t,34+244*t])
 ];
-const mixW=m=>{const i=Math.min(1,Math.floor(m)),t=ease(clamp(m-i));return WINGS[i].map((p,j)=>[lerp(p[0],WINGS[i+1][j][0],t),lerp(p[1],WINGS[i+1][j][1],t)])};
-function mkWing(g){const under=path(g,'','s metal'),top=path(g,'','s metal'),ribs=path(g,'','s n');return {under,top,ribs}}
-function setWing(w,pl,side,dy,dz){
- const at=(p,h)=>P(p[0],h+dy,side*(p[1]+dz));
- w.under.setAttribute('d',poly(pl.map(p=>at(p,118))));
- w.top.setAttribute('d',poly(pl.map(p=>at(p,126))));
- let d='';for(const i of [3,6,9])d+=line([at(pl[i],126),at(pl[2*N-1-i],126)]);w.ribs.setAttribute('d',d);
-}
-/* cradle: forked support that holds a wing until the arms take it */
-function cradle(g,z){const c=G(g);box3(c,-52,-6,0,9,z-14,z+14);box3(c,-37,-21,9,60,z-6,z+6);const jaw=G(c);box3(jaw,-52,-6,60,69,z-7,z+7);return jaw}
-const farCr=G(prod),farCradle=cradle(farCr,112);
-const farW=G(prod),wingF=mkWing(farW);
-/* rocket fin behind the body */
-const finBack=G(prod);
-/* fuselage */
-const PROF=[[-330,7],[-250,22],[-175,33],[-100,47],[-30,58],[35,54],[80,38],[108,11]];
-const RIBS=PROF.slice(1,7);
-const posts=G(prod);
-for(const x of [-190,30]){box3(posts,x-30,x+30,0,10,-26,26);box3(posts,x-11,x+11,10,38,-11,11)}
-box3(posts,-276,104,38,52,-13,13);
-for(let x=-255;x<=85;x+=34){const q=P(x,45,-13);circ(posts,q[0],q[1],3)}
-/* a longeron is a bar: an ink stroke with a paper stroke inside it */
-function bar(g,pts,heavy){const d=line(pts);path(g,d,'bo'+(heavy?' hv':''));path(g,d,'bi'+(heavy?' hv':''))}
-const along=(t,m=.94)=>{const pts=[];for(let i=0;i<PROF.length-1;i++)for(let j=0;j<6;j++){const p0=PROF[Math.max(0,i-1)],p1=PROF[i],p2=PROF[i+1],p3=PROF[Math.min(PROF.length-1,i+2)],q=j/6,
- cr=(a,b,c,d)=>.5*(2*b+(c-a)*q+(2*a-5*b+4*c-d)*q*q+(3*b-a-3*c+d)*q*q*q),x=lerp(p1[0],p2[0],q),r=cr(p0[1],p1[1],p2[1],p3[1])*m;pts.push(P(x-4,130+r*Math.cos(t),r*Math.sin(t)))}
- pts.push(P(PROF[7][0]-4,130+PROF[7][1]*m*Math.cos(t),PROF[7][1]*m*Math.sin(t)));return pts};
-const spineBack=G(prod);
-bar(spineBack,along(1.571));bar(spineBack,along(3.1416));
-const ringPts=(x,r,n=48)=>Array.from({length:n+1},(_,i)=>{const t=6.2832*i/n;return P(x,130+r*Math.cos(t),r*Math.sin(t))});
-const ribsG=G(prod),ribEls=RIBS.map(([x,r])=>{
- const g=G(ribsG),hole=r>30?.68:.56,face=dx=>line(ringPts(x+dx,r))+'Z'+line(ringPts(x+dx,r*hole))+'Z';
- for(const dx of [-11,0])path(g,face(dx)).setAttribute('fill-rule','evenodd');
- for(const t of [.4,3.54]){const a=P(x-11,130+r*Math.cos(t),r*Math.sin(t)),b=P(x,130+r*Math.cos(t),r*Math.sin(t));path(g,line([a,b]),'s n')}
- const n=r>40?8:r>28?6:4;for(let i=0;i<n;i++){const t=6.2832*(i+.5)/n,m=r*(1+hole)/2,q=P(x,130+m*Math.cos(t),m*Math.sin(t));circ(g,q[0],q[1],r>40?3:2.2)}
- const tr_=path(g,line(ringPts(x,r)),'s n o');tr_.setAttribute('pathLength',100);tr_.style.strokeWidth=3;return tr_});
-/* the workaround: a strip of tape someone added to a frame */
-const patch=G(prod);{const [x,r]=RIBS[3];path(patch,poly([P(x-22,130+r+3,-6),P(x+16,130+r+10,-6),P(x+20,130+r-7,-6),P(x-18,130+r-14,-6)]),'s o');path(patch,line([P(x-15,130+r-8,-6),P(x+12,130+r+6,-6)]),'s n o')}
-/* one saddle holds each frame on the rail; they let go at release */
-const saddles=G(prod);
-for(const [x,r] of RIBS){const low=130-r*1.085,[cx,cy]=P(x-5,low);box3(saddles,x-8,x-2,52,low-7,-4,4);
- path(saddles,`M${cx-15},${cy-6}L${cx-8},${cy-1}H${cx+8}L${cx+15},${cy-6}V${cy+8}H${cx-15}Z`)}
-const spine=G(prod);
-bar(spine,along(-1.571),true);bar(spine,along(.12),true);
-/* cockpit bows and nose block */
-{const top=(x,h,z)=>P(x,h,z);
- bar(spine,[top(-24,184,-16),top(-4,204,-10),top(26,212,-8),top(56,201,-10),top(80,166,-14)]);
- bar(spine,[top(26,212,-8),top(32,190,-44)]);
- const a=P(80,130+40,8),b=P(80,130-40,-8),t=P(132,130,0);
- path(spine,`M${f(a)}Q${f(P(124,162,0))} ${f(t)}Q${f(P(124,98,0))} ${f(b)}Q${f(P(96,130,-20))} ${f(a)}Z`);
- path(spine,`M${f(a)}Q${f(P(66,130,20))} ${f(b)}`,'s n');circ(spine,...P(110,130,-10),4)}
-const skin=G(prod,{'clip-path':'url(#skinclip)'});
-{
- const up=PROF.map(([x,r])=>P(x+r*.19,130+r*.92,r*.39)),lo=PROF.map(([x,r])=>P(x-r*.19,130-r*.92,-r*.39)).reverse();
- const pts=up.concat([P(118,130,0)],lo);
- let d='M'+f(pts[0]);for(let i=0;i<pts.length;i++){const a=pts[(i-1+pts.length)%pts.length],b=pts[i],c=pts[(i+1)%pts.length],e=pts[(i+2)%pts.length];d+=`C${f([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${f([c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6])} ${f(c)}`}
- path(skin,d+'Z','s metal');
- const cy=P(0,130,0)[1];
- path(skin,`M-10,${cy-54}C8,${cy-82} 62,${cy-74} 82,${cy-37}C50,${cy-30} 14,${cy-35} -10,${cy-54}Z`);
- path(skin,`M28,${cy-70}L38,${cy-33}`,'s n');
- path(skin,line([P(-318,130,-6),P(-200,126,-20),P(-60,120,-44),P(40,120,-42),P(100,128,-12)]),'s n o');
-}
-const tail=G(prod);
-function plane(g,side){
- const half=h=>poly([P(-290,h,0),P(-306,h,side*46),P(-316,h,side*82),P(-328,h,side*90),P(-341,h,side*84),P(-352,h,0)]);
- path(g,half(238),'s metal');path(g,half(245),'s metal');path(g,line([P(-330,245,side*4),P(-331,245,side*80)]),'s n');
-}
-plane(tail,1);
-path(tail,poly([P(-332,134),P(-343,236),P(-338,243),P(-306,243),P(-296,236),P(-244,144)]),'s metal');
-const finCuts=G(tail);
-path(finCuts,poly([P(-320,150),P(-323,184),P(-292,184),P(-268,150)]));
-path(finCuts,poly([P(-325,194),P(-328,228),P(-314,228),P(-294,194)]));
-path(tail,line([P(-326,140),P(-334,234)]),'s n');
-plane(tail,-1);
+// Scan and frame the same fuselage that takes off at the release station.
+const scanPoints=[[-209,-83],[-151,-74],[-83,-73],[-15,-77],[56,-79],[126,-68]];
+const palletSupports=G(prod);
+for(const x of [-195,30])box3(palletSupports,x-23,x+23,0,11,-24,24);
 /* rocket */
 const RX=270;
 function cyl(g,y0,y1,r0,r1=r0,x=RX){
  const b=DECK-y0,t=DECK-y1,q=r0*.28,p=r1*.28;
- path(g,`M${x-r1},${t}L${x-r0},${b}A${r0},${q} 0 0 0 ${x+r0},${b}L${x+r1},${t}A${r1},${p} 0 0 0 ${x-r1},${t}Z`,'s metal');
- oval(g,x,t,r1,p,'s metal');
+ path(g,`M${x-r1},${t}L${x-r0},${b}A${r0},${q} 0 0 0 ${x+r0},${b}L${x+r1},${t}A${r1},${p} 0 0 0 ${x-r1},${t}Z`,'s rocket-shell');
+ oval(g,x,t,r1,p,'s rocket-shell');
 }
 const stand=G(prod);
 for(const [x,z] of [[-58,34],[58,34]])box3(stand,RX+x-7,RX+x+7,0,44,z-7,z+7);
 const engine=G(prod);cyl(engine,8,30,28,20);
+oval(engine,RX,DECK-7,24,6,'s jet-dark');
 const stage1=G(prod);cyl(stage1,30,112,34);
-const stack=G(prod);cyl(stack,112,200,34);cyl(stack,200,286,34);oval(stack,RX,DECK-240,9,9);
-const fins=[-1,1].map(s=>{const g=G(prod);path(g,poly([[RX+s*34,DECK-118],[RX+s*68,DECK-48],[RX+s*68,DECK-18],[RX+s*34,DECK-36]]),'s metal');return g});
-const finF=G(prod);path(finF,poly([[RX-4,DECK-106],[RX+4,DECK-106],[RX+6,DECK-24],[RX-6,DECK-24]]),'s metal');
+const stack=G(prod);cyl(stack,112,200,34);cyl(stack,200,286,34);
+for(const [g,y] of [[stage1,47],[stack,153],[stack,272]]){
+ const b=DECK-y;
+ path(g,`M${RX-34},${b}q34,13 68,0v11q-34,13 -68,0z`,'s rocket-band');
+}
+oval(stack,RX,DECK-236,14,17,'s rocket-band');
+oval(stack,RX,DECK-236,9,11,'s jet-glass');
+path(stack,`M${RX-4},${DECK-242}l5,-3M${RX-12},${DECK-180}h24m-24,5h16`,'s n deck-edge');
+const fins=[-1,1].map(s=>{
+ const g=G(prod);
+ path(g,poly([[RX+s*29,DECK-115],[RX+s*72,DECK-50],[RX+s*68,DECK-20],[RX+s*24,DECK-39]]),'s rocket-band');
+ path(g,line([[RX+s*34,DECK-97],[RX+s*65,DECK-49],[RX+s*64,DECK-28]]),'s n');
+ return g;
+});
+const finF=G(prod);path(finF,poly([[RX-4,DECK-101],[RX+5,DECK-110],[RX+12,DECK-28],[RX-4,DECK-22]]),'s rocket-band');
 const standF=G(prod);
 for(const x of [-52,52]){box3(standF,RX+x-15,RX+x+15,0,8,-52,-28);box3(standF,RX+x-7,RX+x+7,8,44,-47,-33)}
 const nose=G(prod);
-{const b=DECK-286;path(nose,`M${RX-34},${b}C${RX-34},${b-44} ${RX-14},${b-84} ${RX},${b-96}C${RX+14},${b-84} ${RX+34},${b-44} ${RX+34},${b}A34,9.5 0 0 1 ${RX-34},${b}Z`,'s metal');path(nose,`M${RX-29},${b-34}Q${RX},${b-24} ${RX+29},${b-34}`,'s n')}
-const nearCr=G(prod),nearCradle=cradle(nearCr,-112);
-const nearW=G(prod),wingN=mkWing(nearW);
-/* parts that leave the pallet at release travel in these groups */
-const gliderParts=[farW,skin,tail,nearW,ribsG,spine,spineBack],rocketParts=[engine,stage1,stack,...fins,finF,nose,finBack];
-const flameG=G(prod),smoke=Array.from({length:16},()=>circ(flameG,0,0,8,'s faint')),flame=path(flameG,'','s o'),flame2=path(flameG,'','s f o');
+{
+ const b=DECK-286;
+ path(nose,`M${RX-34},${b}C${RX-34},${b-44} ${RX-14},${b-84} ${RX},${b-96}C${RX+14},${b-84} ${RX+34},${b-44} ${RX+34},${b}A34,9.5 0 0 1 ${RX-34},${b}Z`,'s rocket-shell');
+ path(nose,`M${RX-21},${b-56}Q${RX},${b-50} ${RX+21},${b-56}Q${RX+12},${b-80} ${RX},${b-96}Q${RX-12},${b-80} ${RX-21},${b-56}Z`,'s rocket-band');
+}
+const rocketParts=[engine,stage1,stack,...fins,finF,nose];
+const flameG=G(prod),smoke=Array.from({length:16},()=>circ(flameG,0,0,8,'launch-smoke')),flame=path(flameG,'','launch-flame'),flame2=path(flameG,'','launch-core');
 prod.insertBefore(flameG,engine);
+
+// The high wing, T-tail and four nacelles carry through to the overhead pass.
+const jetSmoke=G(prod,{class:'jet-smoke'});
+const wake=Array.from({length:45},()=>oval(jetSmoke,0,0,0,0,'jet-smoke-puff'));
+const jet=G(prod,{class:'factory-jet'});
+const tail=G(jet),fuselage=G(jet),cockpit=G(jet),wing=G(jet),trim=G(jet);
+path(tail,'M-137-85-202-168-177-173-98-95Z','s jet-shell');
+path(tail,'M-175-158-242-179-217-184-161-171-111-156-136-151Z','s rocket-shell');
+const gearSet=G(jet);
+jet.insertBefore(gearSet,fuselage);
+for(const [x,y,r] of [[-82,-49,14],[120,-48,10]]){
+ path(gearSet,`M${x+12},${y}l-12,${-y-r}m0,-8 13,-15`,'s n');
+ oval(gearSet,x,-r,r*.86,r,'s jet-dark');
+ oval(gearSet,x,-r,r*.34,r*.4,'s rocket-shell');
+}
+function nacelle(parent,x,y,scale){
+ const engine=G(parent,{transform:`translate(${x},${y}) scale(${scale})`});
+ path(engine,'M-37,2Q-45,-7-33,-16L19,-19Q34,-17 32,-3L27,10L-28,12Z','s jet-shell');
+ oval(engine,25,-4,8,13,'s jet-dark');
+ oval(engine,25,-4,2.5,5,'s rocket-shell');
+}
+path(wing,'M-34-100-136-165-116-169 39-105Z','s jet-shell');
+for(const [x,y] of [[-104,-132],[-59,-114]])nacelle(wing,x,y,.7);
+path(fuselage,'M-230-87Q-193-98-156-99L111-109Q164-111 185-93Q221-73 188-56L127-50-117-51Q-169-58-205-72Z','s jet-shell');
+path(fuselage,'M-205-72Q-172-68-117-64L140-65Q170-64 200-73Q199-60 183-55L127-50-117-51Q-169-58-205-72Z','s jet-dark');
+path(cockpit,'M148-102Q171-100 185-89L178-85 151-89Z','s jet-glass');
+path(cockpit,'M161-99L164-87M173-96L176-86','s n');
+path(trim,'M43-96-40-82-155-16-112-20 25-67Z','s jet-shell');
+path(trim,'M-155-16l-7-18 12-3 10 14-8 5Z','s rocket-shell');
+path(trim,'M-139-20L-47-65 17-86M-185-80l46,8M119-102v38','s n');
+for(const [x,y,scale] of [[-35,-56,1],[-94,-29,.91]])nacelle(trim,x,y,scale);
 
 /* ---------- station tools ---------- */
 /* 01 Observe: scanning arm and a log board */
 const t1=stFront[0],scanG=G(t1);rect(scanG,-112,150,64,18);
 const scan=arm(scanG,135,135);const laser=path(scanG,'','s n o'),spot=circ(scanG,0,0,4,'s f o');
-rect(scan.hand,-20,-8,40,38,'s',4);circ(scan.hand,0,10,10,'s o');circ(scan.hand,0,10,4);path(scan.hand,'M-7,30L-4,40H4L7,30Z');
-const logG=G(stBack[0]);rect(logG,-488,610-250,0,0);
-const board1=G(stBack[0]);rect(board1,402,330,92,128);const logMarks=RIBS.map((_,i)=>{path(board1,`M428,${348+i*19}H478`,'s n faint');return circ(board1,416,348+i*19,5)});
+rect(scan.hand,-20,-8,40,38,'s factory-tool',4);circ(scan.hand,0,10,10,'s o');circ(scan.hand,0,10,4,'s f');path(scan.hand,'M-7,30L-4,40H4L7,30Z');
+const board1=G(stBack[0],{transform:'translate(-164,0)'});rect(board1,402,330,92,128);const logMarks=scanPoints.map((_,i)=>{path(board1,`M428,${348+i*19}H478`,'s n faint');return circ(board1,416,348+i*19,5)});
+// Keep the entrance offset independent of each tool's SVG transform.
+for(const [part,start] of [[backL,.22],[convL,.39],[prodL,.54],[frontL,.58],[board1,.62],[scanG,.68]]){
+ part.classList.add("assembly-part");
+ part.style.setProperty("--start",start);
+}
 /* 02 Frame: two hoists and two screw clamps */
 function hoist(g,x){const c=path(g,'','s n'),tro=G(g);rect(tro,x-34,150,68,18);circ(tro,x-20,172,6);circ(tro,x+20,172,6);const hook=G(g);rect(hook,-58,0,116,10);return {c,hook,set(y,x2,live){c.setAttribute('d',`M${x-20},172L${x2-48},${y}M${x+20},172L${x2+48},${y}`);show(hook,live);rect0(hook,x2,y)}}}
 function rect0(g,x,y){tr(g,x,y)}
@@ -272,7 +283,7 @@ const armN=arm(G(t4b),190,190,'o'),armF=arm(G(t4b),170,170,'o'),armNose=arm(G(t4
 for(const a of [armN,armF]){rect(a.hand,-18,-9,36,12,'s o',3);path(a.hand,'M-14,-9V-20H-6V-9M6,-9V-20H14V-9','s o')}
 rect(armNose.hand,-8,-24,14,48,'s',3);path(armNose.hand,'M-8,-18H-22M-8,18H-22','s n');
 /* 05 Validate: hood, fan and airflow */
-const hoodB=G(stBack[4]),hoodF=G(stFront[4]),airB=G(stBack[4]),airF=G(stFront[4]);
+const hoodF=G(stFront[4]),airB=G(stBack[4]),airF=G(stFront[4]);
 for(const x of [-462,462]){rect(hoodF,x-13,268,26,320,'s',0);circ(hoodF,x,300,4);circ(hoodF,x,556,4)}
 path(hoodF,'M-475,268L-372,190H372L475,268V292L362,218H-362L-475,292Z');
 for(let x=-300;x<=300;x+=75)path(hoodF,`M${x},218h46l-24,18h-46Z`);
@@ -285,23 +296,26 @@ const flowY=(x,y)=>y-(y<470?62:20)*Math.exp(-(((x+30)/190)**2));
 const pad=G(stFront[5]);rect(pad,RX-56,778,112,94,'s',4);for(let y=794;y<862;y+=14)path(pad,`M${RX-38},${y}H${RX+38}`,'s n');
 const lamps=[RX-30,RX+30].map(x=>circ(pad,x,771,7));
 
-/* ---------- station copy and track ---------- */
+/* ---------- station copy ---------- */
 const INFO=[
- ['Observe','I follow the work until I find the workaround.','A scanner walks the frame one rib at a time and stops at the strip of tape someone added.'],
- ['Frame','I decide which constraint the design has to solve.','The keel drops in, the rocket body stacks, and two screw clamps close on one rib.'],
- ['Explore','I compare what each route asks of people and the team.','Three wing shapes take turns. The gauges show what each one costs.'],
- ['Prototype','I build the part that carries the most uncertainty.','Orange arms fit the wing roots, the skin closes and the nose seats.'],
- ['Validate','I watch where the real behavior departs from the plan.','A wind tunnel lowers over the line. The dashed path is the plan and the orange one is what happens.'],
- ['Release','I follow what changes after the product goes live.','The clamps open, the glider takes off and the rocket launches.']];
+ ['Observe','I follow the work until\nI find the workaround.'],
+ ['Frame','I turn what I learn\ninto a problem we can solve.'],
+ ['Explore','I sketch several routes\nand compare the trade-offs.'],
+ ['Prototype','I build the interaction\nwe know least about.'],
+ ['Validate','I watch people try it\nand see where they get stuck.'],
+ ['Release','I check what ships\nand what still needs work.']];
 
-const copies=INFO.map(([name,line],i)=>{
+const copies=INFO.map(([name,line],index)=>{
  const copy=document.createElement('div');
  copy.className='station-copy';
- copy.innerHTML=`<p>How I work <span>/ &nbsp; 0${i+1} of 06</span></p><h2 style="--letters:${name.length}">${name}</h2><div>${line}</div>`;
+ copy.dataset.side=index%2?"left":"right";
+ const heading=document.createElement('h2'),paragraph=document.createElement('p');
+ heading.textContent=name;
+ paragraph.textContent=line;
+ copy.append(heading,paragraph);
  $('copies').appendChild(copy);
  return copy;
 });
-const items=INFO.map(([n],i)=>{const li=document.createElement('li');li.innerHTML=`<button aria-label="Station ${i+1}, ${n}"><i></i><span>${n}</span></button>`;li.firstChild.onclick=()=>goTo(i);$('track').appendChild(li);return li});
 
 /* ---------- layout ---------- */
 
@@ -309,23 +323,20 @@ let scale,vbW,vbH,vx,vy,unit;
 const anchor=.5;
 function layout(){
  const W=svg.clientWidth,H=svg.clientHeight;
- scale=Math.min(W/(W<H?1080:1580),H/900);
+ if(!W||!H||root.offsetHeight<=H)return;
+ scale=Math.min(W/(W<H?750:1300),H/1180);
  vbW=W/scale;vbH=H/scale;
- vy=734-vbH*.695;
- for(const [n,w] of [['bi',4.6],['bih',7]]){
-   svg.style.setProperty('--'+n,w+'px');
-   svg.style.setProperty('--'+n.replace('i','o'),(w+2.7/scale)+'px');
- }
+ vy=872-vbH;
  unit=(root.offsetHeight-H)/TOTAL;
 }
 /* ---------- state from scroll ---------- */
-const uu=[0,0,0,0,0,0];let departY=360,gliderAt=[0,480],rocketUp=0;
+const uu=[0,0,0,0,0,0];
 function position(t){
  const i=Math.min(5,Math.floor(t/STEP)),r=t-i*STEP;
  return i<5&&r>D?i+ease(clamp((r-D)/M)):i;
 }
 function render(t,time){
- for(let i=0;i<6;i++)uu[i]=clamp((t-i*STEP)/(i===5?D:D*.93));
+ for(let i=0;i<6;i++)uu[i]=clamp((t-i*STEP)/(i===5?RELEASE:D*.93));
  const pos=position(t),px=pos*S,[u1,u2,u3,u4,u5,u6]=uu,idle=still?0:time/1000;
  /* camera follows the pallet, so the factory slides past it */
  vx=px-vbW*anchor;svg.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
@@ -344,42 +355,37 @@ function render(t,time){
  /* 01 observe */
  {
   const sw=k(u1,.1,.82)*6,i=Math.min(5,Math.floor(sw)),ph=sw-i,done=u1>.82,on=u1>.08&&!done;
-  const [x,r]=RIBS[i],a=lerp(-1.25,1.25,ph),hit=P(x+2,130+r*Math.cos(a),r*Math.sin(a));
-  const prev=RIBS[Math.max(0,i-1)],travel=E(ph,0,.3);
-  const hx=lerp(i?prev[0]:x,x,travel)+8,hy=P(0,130+lerp(i?prev[1]:r,r,travel))[1]-78;
+  const [x,y]=scanPoints[i],next=scanPoints[Math.min(scanPoints.length-1,i+1)];
+  const hit=[-103+lerp(x,next[0],ph),DECK+lerp(y,next[1],ph)];
   const go=E(u1,0,.1),back=E(u1,.82,1),park=[-30,262];
-  const head=[lerp(lerp(park[0],hx,go),park[0],back),lerp(lerp(park[1],hy,go),park[1],back)];
+  const head=[lerp(lerp(park[0],hit[0],go),park[0],back),lerp(lerp(park[1],hit[1]-100,go),park[1],back)];
   const headPos=scan.set([-80,168],head,1);
   laser.setAttribute('d',on?`M${headPos[0]},${headPos[1]+40}L${f(hit)}`:'');show(spot,on);set(spot,{cx:hit[0],cy:hit[1],r:4+Math.sin(idle*9)*1.2});
-  ribEls.forEach((e,j)=>{const v=clamp(sw-j);e.style.strokeDasharray=`${v*100} 100`;e.style.opacity=v<=0?0:u2>0?1-k(u2,0,.25):1});
   logMarks.forEach((m,j)=>m.setAttribute('class','s '+(sw>=j+1?(j===3?'f o':'k'):'')));
  }
- const found=k(u1,.56,.62)*(1-k(u2,.55,.65));patch.style.opacity=found;
  /* 02 frame */
  const keel=E(u2,.08,.5),stk=E(u2,.16,.62),lift=E(u2,.68,.92);
- for(const g of [spineBack,spine]){show(g,u2>0||pos>.999);tr(g,u2>0?0:S-px,-100*(1-keel))}
+ tr(tail,0,-80*E(u2,0,.1)*(1-keel));
  stack.style.display=u2>0||pos>.999?'':'none';tr(stack,u2>0?0:S-px,-150*(1-stk));
  h1.set(lerp(DECK-212-100*(1-keel),188,lift),-110,u2<.68);
  h2.set(lerp(DECK-300-150*(1-stk),188,lift),RX,u2<.68);
  const grip=E(u2,.4,.72)*(1-E(u2,.88,1));clampBack(grip);clampFront(grip);
  /* 03 explore */
- const m=E(u3,.24,.34)+E(u3,.5,.6),solid=E(u3,.72,.86);
+ const m=E(u3,.24,.34)+E(u3,.5,.6);
  const sel=m;minis.forEach((mn,i)=>{const a=(i-sel)*2.094+1.5708,x=-366+Math.cos(a)*80,y=276+Math.sin(a)*22,act=Math.abs(i-sel)<.5;mn.g.setAttribute('transform',`translate(${x},${y}) scale(${act?1.05:.78})`);mn.g.style.opacity=act?1:.65;if(act)car.appendChild(mn.g);for(const e of [mn.card,mn.p,mn.b])e.setAttribute('class','s '+(act?'o':''))});
  const H1=[[.78,.34],[.46,.56],[.36,.82]],i0=Math.min(1,Math.floor(m)),mt=m-i0;
  bars.forEach((b,j)=>{const v=lerp(H1[i0][j],H1[i0+1][j],mt)*E(u3,.04,.18),h=Math.max(2,v*114);set(b,{y:450-h,height:h})});
  /* 04 prototype */
  const fit=E(u4,.22,.58),reach=E(u4,0,.2),away=E(u4,.64,.86),drop=E(u4,.34,.68);
  const offY=-55*(1-fit),offZ=55*(1-fit);
- const visW=u3>.04,pl=u4>0||u3>=1?WINGS[2]:mixW(m);
- for(const [w,g,side] of [[wingF,farW,1],[wingN,nearW,-1]]){
-  show(g,visW);if(visW)setWing(w,pl,side,offY,offZ);
-  const trial=u4<=0&&solid<1;for(const e of [w.under,w.top,w.ribs]){e.classList.toggle('o',trial);e.classList.toggle('dash',trial);e.style.fill=trial?'none':''}
-  w.under.style.opacity=trial?0:1;
- }
- const cup=visW||(pos>1.999&&u3>=0&&pos>=2);for(const g of [farCr,nearCr])show(g,cup||pos>1.5);
- tr(farCradle,0,u4>0?E(u4,.6,.75)*14:0);tr(nearCradle,0,u4>0?E(u4,.6,.75)*14:0);
- clipR.setAttribute('width',420*0+560*E(u4,.56,.86));show(skin,u4>.56);
- for(const g of [ribsG,spine,spineBack,patch,saddles])g.style.visibility=g!==saddles&&u4>.86?'hidden':'';show(finCuts,u4<.7);
+ const built=E(u4,.25,.78);
+ fuselage.style.fillOpacity=.15+.85*built;
+ tail.style.fillOpacity=.15+.85*built;
+ cockpit.style.opacity=E(u4,.45,.7);
+ wing.style.opacity=E(u3,.45,.72);
+ wing.style.fillOpacity=.08+.92*built;
+ tr(wing,0,offY);
+ trim.style.opacity=E(u4,.66,.93);
  {
   const gn=P(-30,112+offY,-(150+offZ)),gf=P(-30,112+offY,150+offZ);
   const go=(rest,g)=>[lerp(lerp(rest[0],g[0],reach),rest[0],away),lerp(lerp(rest[1],g[1],reach),rest[1],away)];
@@ -401,74 +407,99 @@ function render(t,time){
   const curve=(y,extra)=>{let d='';for(let x=-398;x<=448;x+=14.1){d+=(d?'L':'M')+f([x,flowY(x,y)+(extra?extra(x):0)])}return d};
   flows.forEach((fl,i)=>{fl.p.setAttribute('d',curve(fl.y));fl.p.style.strokeDashoffset=-(idle*120+u5*600+i*30)});
   const amt=E(u5,.36,.62),dev=x=>x<92?0:amt*(clamp((x-92)/220)*56+Math.sin((x-92)/24-idle*7)*13*clamp((x-92)/120));
-  plan.setAttribute('d',curve(372));real.setAttribute('d',curve(372,dev));departY=flowY(92,372);
+  plan.setAttribute('d',curve(372));real.setAttribute('d',curve(372,dev));const departY=flowY(92,372);
   set(depart,{cx:92,cy:departY,r:12+Math.sin(idle*5)*2.5});show(depart,u5>.5);
  }
  /* 06 release */
- const open=E(u6,.02,.22),go=k(u6,.24,.95),gl=ease(go),rk=clamp((u6-.3)/.66);
+ const open=E(u6,0,.14),liftoff=k(u6,.12,.49),deploy=E(u6,.35,.58);
+ const takeoffEnd=.94, rollStart=.56, climbStart=.76;
+ const rocketUp=Math.max(680,DECK-vy+130)*liftoff**1.65;
  beams.forEach(([L,R],i)=>{const o=i===5?open:0;tr(L,-290*o);tr(R,290*o);L.style.opacity=R.style.opacity=1});
- const gdx=-30*gl,gdy=-270*gl+(u6>.95&&!still?Math.sin(idle*1.6)*5:0),bank=-9*Math.sin(gl*Math.PI*.62);
- show(tail,u2>0||pos>.999);
- for(const g of gliderParts){if(g===spine||g===spineBack)continue;if(g===tail&&u6<=0){tr(g,u2>0?0:S-px,-100*(1-keel));continue}tr(g,gdx,gdy,` rotate(${bank.toFixed(2)} -110 480)`)}
- gliderAt=[-110+gdx,480+gdy];
- rocketUp=172*rk*rk;
- for(const g of rocketParts){if(g===stack){if(u6>0)tr(g,0,-rocketUp);continue}if(g===nose){if(u6>0)tr(g,0,-rocketUp);continue}if(g===fins[0]||g===fins[1]){if(u6>0)tr(g,0,-rocketUp);continue}tr(g,0,-rocketUp)}
- tr(saddles,0,open*7);
- prod.classList.toggle('lit',u6>.18);
+ const jetX=t=>-103+(vbW*.5+405)*k(t,rollStart,takeoffEnd)**2;
+ const jetLift=t=>Math.max(vbH*.5,250)*k(t,climbStart,takeoffEnd)**1.35;
+ const jetY=DECK+15*deploy-jetLift(u6);
+ const pitch=-17*E(u6,.73,.86)+5*E(u6,.86,.94);
+ show(jet,u6<takeoffEnd);
+ tr(jet,jetX(u6),jetY,` rotate(${pitch.toFixed(2)} -82 0)`);
+ const retract=E(u6,.8,.88);
+ tr(gearSet,0,-19*retract);
+ gearSet.style.opacity=E(u4,.55,.85)*(1-retract);
+ show(jetSmoke,u6>rollStart);
+ if(u6>rollStart)wake.forEach((puff,i)=>{
+  const born=lerp(rollStart,.92,i/(wake.length-1));
+  const age=k(u6,born,born+.23),lane=i%4;
+  const radius=10+age*(36+lane*6);
+  const drift=Math.sin(i*2.4+idle*1.6)*age*20;
+  const x=jetX(born)-100-lane*31-age*145;
+  const y=DECK+15-jetLift(born)-20-lane*13+age*26+drift;
+  set(puff,{cx:x,cy:y,rx:radius*(1+age*.8),ry:radius*.68});
+  puff.style.opacity=k(u6,born,born+.035)*(1-age)**1.35;
+ });
+ const blackout=handoff?E(u6,takeoffEnd,.985):0;
+ world.style.opacity=1-blackout;
+ world.style.translate="0 "+(blackout*65)+"%";
+ root.style.setProperty('--factory-dark',E(u6,.66,.89));
+ root.style.setProperty('--factory-copy',1-blackout);
+ for(const g of rocketParts)if(u6>0||g===engine||g===stage1||g===finF)tr(g,0,-rocketUp);
+ for(const g of [backL,convL,stand,standF,pad,slab,palletSupports])g.style.opacity=1-deploy;
+ runway.style.opacity=deploy;
+ runwayMarks.style.opacity=E(u6,.46,.58);
+ const runwayTop=lerp(614,551,deploy);
+ runwaySurface.setAttribute('d',`M${X0},706L${X0+92},${runwayTop}H${X1+92}L${X1},706Z`);
+ runwayApron.setAttribute('d',`M${X0},706H${X1}V${lerp(706,872,deploy)}H${X0}Z`);
  {
-  const fire=k(u6,.24,.34);show(flameG,fire>0);
-  const base=DECK-8-rocketUp,len=(46+46*rk+Math.sin(idle*31)*7)*fire,room=Math.max(8,Math.min(len,DECK-base+8));
+  const fire=k(u6,.06,.16)*(1-k(u6,.47,.63));show(flameG,fire>0);
+  const base=DECK-8-rocketUp,len=(46+72*liftoff+Math.sin(idle*31)*7)*fire,room=Math.max(8,Math.min(len,DECK-base+8));
   flame.setAttribute('d',`M${RX-18},${base}Q${RX-24},${base+room*.45} ${RX},${base+room}Q${RX+24},${base+room*.45} ${RX+18},${base}Z`);
   flame2.setAttribute('d',`M${RX-7},${base}Q${RX-9},${base+room*.25} ${RX},${base+room*.55}Q${RX+9},${base+room*.25} ${RX+7},${base}Z`);
-  smoke.forEach((c,i)=>{const life=((i/16)+idle*.35+u6*1.5)%1,side=i%2?1:-1,y=Math.min(DECK-6,base+30+life*(rocketUp+60)),spread=life*life*(y>DECK-40?170:54);set(c,{cx:RX+side*(6+spread*(.4+(i%5)/6)),cy:y,r:(6+life*26)*fire});c.style.opacity=(1-life)*fire});
+  smoke.forEach((c,i)=>{const life=((i/16)+idle*.35+u6*1.5)%1,side=i%2?1:-1,y=Math.min(DECK-6,base+30+life*(rocketUp+60)),spread=life*life*(y>DECK-40?170:54);set(c,{cx:RX+side*(6+spread*(.4+(i%5)/6)),cy:y,r:(6+life*26)*fire});c.style.opacity=(1-life)*fire*.7});
   lamps.forEach((c,i)=>c.setAttribute('class','s '+(u6>.05&&(still||Math.floor(idle*3+i)%2)?'f o':'')));
  }
  /* copy slides with the line */
- copies.forEach((s,i)=>{const dist=pos-i,o=clamp(1-Math.abs(dist)*2.4);s.style.opacity=o;s.style.visibility=o?'visible':'hidden';s.style.transform=`translateX(${(still?0:-dist*110).toFixed(1)}px)`});
- const at=Math.round(pos);items.forEach((li,i)=>{li.className=i===at?'on':i<at?'done':'';li.firstChild.setAttribute('aria-current',i===at?'step':'false')});
+ copies.forEach((s,i)=>{const dist=pos-i,o=1-E(Math.abs(dist),.32,.5);s.style.setProperty('--copy-opacity',o);s.style.visibility=o?'visible':'hidden'});
 
- root.style.setProperty('--turn',turn+'deg');
 }
 /* ---------- scrolling ---------- */
-let cur=0,last=performance.now(),auto=false,tween=null;
+let cur=0,last=performance.now(),inView=false;
+let raf=0;
 const maxY=()=>TOTAL*unit;
 const localY=()=>Math.max(0,Math.min(maxY(),-root.getBoundingClientRect().top));
-const jump=y=>window.scrollTo({top:scrollY+root.getBoundingClientRect().top+y,behavior:'instant'});
-function setAuto(v){auto=v;$('run').dataset.playing=v;$('run').textContent=v?'Pause':'Run line'}
-function stop(){tween=null;setAuto(false)}
-let autoY=0;
-function goTo(i){
- stop();const y1=Math.min(maxY(),(i===5?TOTAL:i*STEP+D*.79)*unit),y0=localY();
- if(still){jump(y1);return}
- tween={y0,y1,t:0,dur:Math.min(3200,Math.max(900,Math.abs(y1-y0)/unit*520))};
-}
-$('run').onclick=()=>{if(auto){stop();return}tween=null;if(localY()>maxY()-4){jump(0);cur=0}autoY=localY();setAuto(true)};
-
 const controller=new AbortController();
-for(const name of ['wheel','touchstart','keydown'])addEventListener(name,stop,{signal:controller.signal,passive:true});
-let raf;
+function scheduleFrame(){
+ if(!raf&&unit)raf=requestAnimationFrame(frame);
+}
 function frame(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
- if(auto){autoY=Math.min(maxY(),autoY+dt*unit*.62);jump(autoY);if(autoY>=maxY())setAuto(false)}
- if(tween){tween.t+=dt*1000;const q=clamp(tween.t/tween.dur);jump(lerp(tween.y0,tween.y1,q<.5?2*q*q:1-(-2*q+2)**2/2));if(q>=1)tween=null}
+ raf=0;
+ const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  const target=Math.min(TOTAL,localY()/unit);
  cur=still?target:cur+(target-cur)*(1-Math.exp(-dt*9));
  if(Math.abs(target-cur)<.0005)cur=target;
  render(cur,now);
 
- raf=requestAnimationFrame(frame);
+ if(inView)scheduleFrame();
 }
 const resize=new ResizeObserver(layout);
 resize.observe(svg);
+// A hash jump can enter the workflow before its intersection callback runs.
+function wakeOnScroll(){
+ if(raf)return;
+ const {top,bottom}=root.getBoundingClientRect();
+ if(top>=innerHeight||bottom<=0)return;
+ inView=true;
+ layout();
+ if(unit){cur=localY()/unit;scheduleFrame()}
+}
+addEventListener('scroll',wakeOnScroll,{signal:controller.signal,passive:true});
 const observer=new IntersectionObserver(([entry])=>{
- cancelAnimationFrame(raf);
- if(entry.isIntersecting){layout();cur=localY()/unit;raf=requestAnimationFrame(frame)}
- else stop();
+ inView=entry.isIntersecting;
+ if(inView)wakeOnScroll();
+ else{
+  cancelAnimationFrame(raf);raf=0;
+ }
 });
 observer.observe(root);
 return ()=>{
  controller.abort();observer.disconnect();resize.disconnect();cancelAnimationFrame(raf);
- svg.replaceChildren();$('copies').replaceChildren();$('track').replaceChildren();
- $('run').onclick=null;
+ svg.replaceChildren();$('copies').replaceChildren();
 };
 }

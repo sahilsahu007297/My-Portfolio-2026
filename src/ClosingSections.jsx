@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import useSeen from "./useSeen";
 import "./purpose.css";
 import "./prairie-footer.css";
-import resume from "./Sahil-Sahu-Resume-2026.pdf";
+import resume from "./Sahil-Sahu-Resume-1.pdf";
 
 export function PersonalStatement() {
   const section=useRef(null);

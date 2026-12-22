@@ -4,6 +4,7 @@
     { "source": "/graphics", "destination": "/index.html" },
     { "source": "/projects", "destination": "/index.html" },
     { "source": "/projects/:projectId", "destination": "/index.html" },
+    { "source": "/sections/:section", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" },
     { "source": "/case-studies/:studyId([a-z0-9-]+)", "destination": "/index.html" }
   ]

@@ -1,0 +1,277 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "A furniture store that helps you plan around the room you already have"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Project type** · Responsive furniture e-commerce concept and room-planning application"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Scope** · Product discovery, interactive 3D, spatial planning, collaborative shopping, checkout, and aftercare"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Live project** · [Explore Aangan Studio](https://aangan-furniture-studio.vercel.app)"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Aangan Studio is a furniture shopping experience built around three questions. How will this piece look? Will it fit and make it through the door? What happens after I decide to buy it? The app connects a 38-product 3D catalog to a guided room check, a multi-piece layout studio, packed delivery screening, and shareable family boards. Shoppers can compare editions, plan purchases in stages, review a bag, and save a reservation when online purchasing is unavailable. The project also includes configurable commerce and merchant tools for the steps that follow."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Storefront preview"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Aangan Studio’s home screen, showing the entry into the collection and browse-by-room categories.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Online furniture shopping asks people to make a physical decision through a screen. Product photos and dimensions help, but shoppers still have to picture the piece in context, translate measurements into usable space, check the delivery route, and coordinate the purchase with others. A dresser may fit against a wall while leaving too little space to open its drawers. A sofa may work in the room while its packed carton raises a separate question about the lift."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The brief was to build a complete shopping experience where those decisions could happen alongside browsing and checkout. The storefront needed to make a collection enjoyable to explore, while giving shoppers practical ways to evaluate a single piece, plan an entire room, and understand what still needs seller confirmation."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The experience is designed for people furnishing a home or a single room, including shoppers working with tight spaces, shared budgets, or difficult delivery access. Household members can contribute to a shortlist through a shared link. A merchant workflow supports the availability, fulfilment, and support decisions that the storefront depends on."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "1. Organize the journey around shopping decisions"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The design breaks the purchase into decisions a shopper can act on. Discovery narrows the collection. Product detail explains dimensions, finishes, and editions. Room planning evaluates placement and everyday use. Delivery planning looks at the trip from the building entrance to the destination. Checkout then turns the selection into a reservation or an eligible purchase."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The planning tools are available at multiple points in the journey. Someone who has just arrived can start from the home page, while someone who already has a shortlist can open the fit check from a product, its 3D preview, or the bag. Saved measurements let the shopper return to the decision without starting over."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "2. Build a consistent 3D product system"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The catalog uses original furniture and lighting concepts with product-specific GLB models. Reusable geometry and material techniques give the collection recognizable features such as upholstered seams, wood grain, woven surfaces, slats, and drawer hardware. Models are built against the catalog dimensions, with bounds expressed in metres and their bases aligned to ground level."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The project evolved from illustrated product cards to interactive 3D throughout the shopping experience. Product pages offer orbit, front, and material close-up views. Scenes load near the viewport and show loading, error, and retry states. Room photos and architectural imagery establish context around the product models."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "3. Make measurements easy to interpret"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The guided fit check asks for the usable room rectangle, delivery access, the selected piece, and walking clearance. It converts centimetres or decimal feet internally, then shows a proportional footprint, clearance feedback, the effect of rotating the piece, and alternatives when available."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The multi-piece studio extends that logic to a layout. Shoppers can drag pieces or enter exact positions, rotate them, and inspect where footprints or movement allowances conflict. Separate movement settings account for everyday actions such as pulling out a chair, opening a drawer, or unfolding a piece. A floor-taping guide helps transfer selected measurements to the physical room."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "4. Connect planning to the purchase and ownership journey"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The room plan carries selected editions and their dimensions into shopping. A live budget and purchase phases help shoppers decide which pieces to buy first. Shared boards capture comments, votes, and final selections before items move into the bag. The checkout, order history, support, and aftercare flows continue that journey after the selection is made."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The solution"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Area",
+          "What shoppers and merchants can do"
+        ],
+        [
+          "**Discover and compare**",
+          "Browse 38 furniture and lighting concepts in grid or list view. Search, filter by category, price, material, width, or stock, sort results, and compare up to three products. Save favorites and see available price-drop and restock updates in the Aangan inbox."
+        ],
+        [
+          "**Inspect a product**",
+          "Rotate and zoom the 3D model, inspect front and close-up views, review dimensions and materials, and select available editions. Cloud Ottoman editions carry their own dimensions and stock records. Lighting controls provide an on-screen preview of brightness."
+        ],
+        [
+          "**Preview at home**",
+          "Use fixed-scale native AR on compatible devices. Camera and local room-photo previews provide draggable, resizable overlays for visual exploration. Those overlays are labelled as unscaled, and preview photos and video stay on the device."
+        ],
+        [
+          "**Check a single piece**",
+          "Enter a usable room size and doorway measurement, choose a piece, set clearance, and test a 90-degree rotation. Review a proportional diagram, see fitting alternatives, and carry a selection into the bag. Deferred doorway measurements remain unresolved."
+        ],
+        [
+          "**Plan an entire room**",
+          "Place multiple pieces, edit positions precisely, review wall and furniture conflicts, and test the room needed to use each piece. Compare fitting substitutes, track the combined budget, assign purchase phases, and add a phase or the room selection to the bag."
+        ],
+        [
+          "**Check the delivery route**",
+          "Screen published carton dimensions against measured doorways, corridors, turning space, lift dimensions, or stair width. Review available carton, handling, and assembly details and request human follow-up through Support."
+        ],
+        [
+          "**Choose together**",
+          "Invite household members to a link-based board, collect votes and comments, and let the board owner finalize selections for the bag."
+        ],
+        [
+          "**Request finish samples**",
+          "Select available finishes and submit a sample request with a delivery address. A merchant-confirmed sample fee can become credit toward an eligible purchase."
+        ],
+        [
+          "**Check out and manage orders**",
+          "Manage delivery addresses and preferences, review the bag, and save a reservation when purchasing is unavailable. A configured, eligible purchase supports payment status checks and retry. Order history includes status, cancellation, and applicable receipt or reservation downloads."
+        ],
+        [
+          "**Get support after purchase**",
+          "Send support requests with optional photo attachments, find published care, warranty, and replacement-part details where available, and submit a review after verified delivery. Eligible reviewers can choose to publish a room photo."
+        ],
+        [
+          "**Operate the merchant side**",
+          "Manage catalog price and stock, review support and sample requests, and update fulfilment milestones from a protected dashboard."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Interaction and visual design"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Warm studio surfaces, terracotta accents, rounded controls, frosted navigation, and an arch-shaped brand mark give the storefront a consistent identity. A cinematic welcome introduces the Sunday Armchair. The home page then puts the collection and room check within reach, with a room photograph and a short explanation of the measurement steps."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "On phones, shoppers can choose a two-column product grid or a more spacious list. The current storefront uses a light appearance across device theme settings. Bag additions use animation and, on supported devices, haptic feedback. Reduced-motion preferences apply to decorative animation, and cart announcements provide status feedback for assistive technology."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Technical implementation"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Storefront** · HTML, CSS, and browser JavaScript modules with hash-based routes. A bundled React component powers the bag surface."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**3D assets** · Python scripts generate original textured GLBs. A locally bundled `<model-viewer>` component supports product inspection and routes compatible devices to WebXR or iOS Quick Look. Blender rendering scripts support offline model review."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Room and delivery logic** · The guide checks room dimensions, rotation, and clearance. The workshop evaluates rectangular footprints and movement allowances. Packed delivery screening evaluates measured restrictions individually with a handling allowance."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Identity and persistence** · Local browser state supports device-level preferences and saved measurements. Node.js and Vercel API handlers support commerce and shared boards. Verified Google sign-in uses a server-issued session, while email and mobile forms provide local preview profiles. The local server uses file-backed storage for development, and Vercel commerce supports a configured Redis REST store."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Commerce** · The server checks prices and stock. Online checkout depends on merchant-approved policies, delivery coverage for the postal PIN, and configured Razorpay credentials. The integration includes server-side payment confirmation and reconciliation. Reservation mode records a selection without charging the customer, holding stock, or booking delivery."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Validation and project outcome"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The resulting application takes a shopper from exploring an original 3D collection to planning a room, agreeing on a shortlist, and reviewing the next step at checkout. The implementation covers 38 catalog entries, a single-piece fit guide, a multi-piece studio, packed delivery screening, and customer and merchant workflows."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "All 118 automated tests passed in the current repository. Coverage includes model bounds and ground alignment, unit conversion, rotation, room and doorway limits, catalog filtering, shopping state, camera permission handling, payment and order behavior, shared boards, and merchant access. Project QA notes document Chrome checks across widths from 320 to 1440 pixels, including edition selection, room layouts, and phased shopping."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The catalog represents concept products. Spatial checks use the dimensions supplied by the shopper or merchant, and complex turns, obstacles, and delivery routes require human confirmation. Camera and native AR behavior need physical-device verification. Payment coverage uses a mocked gateway, and live payments, courier integrations, and notification delivery were outside the verified scope. The outcome is documented through implemented features and QA coverage. User research and commercial performance data were not available in the repository."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project references"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Project overview and local setup](README.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Design evolution and interaction details](DESIGN-REFINEMENT.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Room-planning and 3D model documentation](ROOM-PLANNING.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Commerce, room studio, and merchant configuration](COMMERCE.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Device QA checklist](tests/DEVICE-QA.md)"
+    }
+  ]
+}

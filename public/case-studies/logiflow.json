@@ -1,0 +1,290 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "LogiFlow is a responsive logistics control tower designed for Indian freight and warehouse teams. It brings shipment monitoring, dispatch, cargo loading, and warehouse operations into one workspace. Its signature feature, **Promise Guard**, lets an operator compare recovery options by time saved, additional cost, and estimated emissions before deciding how to respond to a delay. A spatial load planner, a warehouse management system with a reconciled stock ledger, and a logistics assistant extend that workflow from overview to execution. The project uses representative scenarios and simulated operational data. Its warehouse engine passed 14 automated checks covering stock integrity, permissions, offline scan retries, and exception handling."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Dashboard preview"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Ocean freight overview showing the Aurora Sea demo shipment, its route, and fleet performance indicators.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "",
+          ""
+        ],
+        [
+          "Project",
+          "LogiFlow, a full-stack logistics operations prototype"
+        ],
+        [
+          "Domain",
+          "Indian freight, dispatch, warehousing, and third-party logistics (3PL)"
+        ],
+        [
+          "Audience",
+          "Agency owners, vendor partners, dispatch coordinators, warehouse operators, and quality teams"
+        ],
+        [
+          "Scope",
+          "Control tower, shipment lifecycle, delay recovery, cargo planning, warehouse execution, and AI-assisted lookup"
+        ],
+        [
+          "Stack",
+          "React, TypeScript, Vite, Tailwind CSS, Recharts, Node.js, Neon Postgres, Vercel, and Ollama"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The problem"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "A delayed shipment raises several questions at once. Which delivery promise is at risk? What cargo is affected? How much time could an intervention recover, and what would it cost? A dashboard that only surfaces an alert leaves those decisions to other screens and manual comparisons. The same problem appears in the warehouse. A stock total says little about which batch can ship, where it is stored, or whether a temperature excursion has made it unavailable."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "LogiFlow explores how a shared operations workspace can keep the evidence and the next action together. The design takes India-specific details into account, including domestic freight routes, INR, GST, e-way bill drafts, and a Hindi option for warehouse scanning."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Solution and design process"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **Organize around operational decisions.** The overview brings KPIs, transport modes, asset and cargo details, recent shipments, and the dispatch workspace together. The navigation rail keeps daily tasks within reach and groups specialist modules in an expandable menu."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **Carry context from overview to action.** Switching between road, air, and ocean changes the featured asset and cargo context. The road and air views open a spatial planner, while the ocean view pairs cargo conditions with Promise Guard. A shipment's air waybill or tracking identifier (AWB) anchors the dispatch timeline."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **Make the trade-offs explicit.** Recovery comparisons expose projected delay, cost, and emissions in the same view. The dispatcher can record an approval, while the warehouse operator sees checks for constraints such as a restricted bin, insufficient stock, or an incompatible temperature zone."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **Model state changes and failure cases.** The warehouse screens use a common engine for stock, tasks, and permissions. The implementation accounts for partial receipts, rejected goods, competing allocations, duplicate scans, and temperature holds. Simulated scenarios make these transitions repeatable during demonstrations and testing."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. **Design for desk and floor work.** The interface uses a compact rail, photographic asset views, and interactive cargo diagrams. Pearl Daylight and Aurora Night share the same layout, and the theme preference persists. Narrow screens get a scrollable vehicle diagram and a compact warehouse section selector. The mobile scan view focuses on one pick or putaway task at a time."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Feature walkthrough"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Control tower and shipment management"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The overview summarizes the network, shows recent shipments, and lets operators move between transport modes. Shipment search, status filters, detail views, and CSV exports support investigation and reporting. A shipment creation wizard captures customer, addresses, and cargo details. The surrounding workspace includes CSV shipment import, printable labels, orders, fleet and drivers, customers and vendors, inventory, returns to origin, billing and GST, compliance drafts, analytics, route planning, notifications, support, and organization settings. Many of these supporting modules use illustrative datasets and browser-local records."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Promise Guard and dispatch"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Promise Guard compares a balanced intervention with the fastest modeled option. Selecting one updates projected residual delay and illustrative on-time likelihood. The operator can save a demo decision locally or export a brief with its assumptions and decision history. The separate dispatch workspace records manual tracking updates, exception assignment and resolution, recovery approvals, carrier responses, invoice details, and delivery outcomes on an agency-shared shipment timeline. When the needed events have been entered, it shows invoice variance or compares actual arrival and extra cost with the recovery projection."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "In the ocean scenario, the *Aurora Sea* is traveling from Mumbai to Dubai with an illustrative 18-hour port delay. Priority port handling recovers six modeled hours for ₹18,500 and 124 kg of additional CO₂e. Transferring priority cargo to air recovers ten modeled hours for ₹55,500 and 496 kg of additional CO₂e. The faster option recovers four more hours at an additional ₹37,000 and 372 kg CO₂e relative to port handling. The example shows exactly what the dispatcher is weighing. Its figures come from fixed scenario assumptions."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Spatial load planner"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Road and air cutaways place cargo units inside selectable vehicle bays. Opening a unit reveals its shipment, customer, contents, weight, destination, and temperature requirements. The operator can assign a waiting unit, move it to an empty bay, or return it to the queue. The planner checks reserved bays and bay and vehicle weight limits before assignment. Road and air plans save independently in the browser, and operators can export a bay-by-bay CSV manifest or reset the selected plan. The layout and capacities are demonstration assumptions for planning interactions."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Warehouse management system"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Workflow",
+          "What the module supports"
+        ],
+        [
+          "Inbound",
+          "Receive against expected quantities, record discrepancies, accept or reject goods during quality control, and put stock away in eligible locations."
+        ],
+        [
+          "Inventory and layout",
+          "Inspect stock by warehouse, SKU, lot, and bin. Use the warehouse map, review movements, and handle transfers or damaged stock."
+        ],
+        [
+          "Outbound",
+          "Allocate eligible batches using first-expiry-first-out (FEFO) where applicable, create pick tasks, check packing, and dispatch against a linked shipment record."
+        ],
+        [
+          "Cold chain and quality",
+          "Review simulated readings and sensor status, raise excursion alerts, quarantine affected stock, record release reasons, and block recalled batches."
+        ],
+        [
+          "Returns and counts",
+          "Grade returned stock for restock or quarantine and post approved count variances to the stock ledger."
+        ],
+        [
+          "Mobile scanning",
+          "Confirm picks or putaway using a scanner, typed SKU, or camera image on supported browsers. Queue confirmations on the device while offline and sync with duplicate protection."
+        ],
+        [
+          "Reporting and configuration",
+          "Review stock value, tasks, temperature status, and ledger reconciliation. Configure warehouse rule packs for cold chain, pharma, food, e-commerce, spares, and 3PL."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The warehouse engine uses an append-only stock movement ledger and reconciles its balances against operational stock. The permission model covers admin, manager, supervisor, operator, quality, and client roles. An admin can preview role-specific access, including the read-only, client-scoped view. The warehouse filter lets users focus on one facility or review the network as a whole."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Ask LogiFlow"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The assistant is available across the workspace. Shipment lookups are resolved from workspace records and labeled by source. General explanations about Indian logistics can use a local Qwen3 model through Ollama during development. The hosted configuration includes a built-in guide and supports optional hosted generation. The assistant is advisory. Shipment actions and approvals remain in the application workflows, and regulatory explanations use guide or model knowledge rather than a live regulatory feed."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Agency access and persistence"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "An owner registers an agency and receives a join code and member ID. Vendor partners register against that agency code and sign in with their own credentials. Owners have access to agency membership and administration views. The application uses server-side account sessions and role checks for protected endpoints. Dispatch and warehouse records are stored per agency on the server. Cargo plans, standalone Promise Guard selections, and many supporting module records use agency-scoped browser storage, so their visibility can differ across devices."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Technical implementation"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Frontend.** React and TypeScript power the application shell, forms, maps, cargo diagrams, and warehouse screens. Vite handles the build, Recharts renders analytics, and shared components and theme tokens keep the modules visually consistent."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Backend.** Node.js handlers serve accounts, dispatch events, WMS snapshots and actions, and the assistant. Vite middleware serves these endpoints locally, and the Vercel gateway exposes them in the hosted configuration."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Persistence.** Development can use a local JSON store. The deployed configuration uses Neon Postgres for server-side state, with revision checks to guard against lost updates. Dispatch events record the actor and time, and warehouse scan retries reuse an idempotency key so a retried confirmation is applied once."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**AI and operational logic.** Exact record lookup, stock allocation, and load validation follow application rules. The language model is used for explanations. This keeps warehouse quantities and simulated recovery figures reproducible."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Validation and outcome"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The prototype demonstrates three central workflows: assessing freight delays, planning cargo placement, and executing warehouse movements from receipt to dispatch. `npm run test:wms` passed all 14 checks during this case study review. Those checks cover role and client isolation, competing allocations, temperature-zone validation, dispatch ledger updates, duplicate scan retries, quarantine, returns, cycle counts, recalls, and reconciliation. The repository also includes browser verification scripts for shipment flows, themes, responsive layouts, exports, authentication, load planning, and the local assistant."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The project demonstrates working interactions and business rules using seeded and manually entered records. Carrier feeds, live telemetry, transport booking, GST filing, and payments are outside the prototype's operating scope. Recovery costs, emissions, and probabilities are scenario estimates. User research, field performance, and business impact remain unmeasured."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Pilot and success measures"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "A useful first pilot would ask dispatchers to work through the same delay scenarios with an alert-only view and with Promise Guard. Vary the order of the scenarios and measure decision time, how accurately operators interpret the trade-offs, and whether they complete the task. In a field pilot, link the original delivery promise, selected intervention, approval time, actual arrival, added cost, and emissions to the shipment ID. Compare service-level breaches, intervention cost, and emissions by transport mode and cargo priority."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "For the warehouse workflow, follow a receipt through putaway, allocation, picking, and dispatch. Track receipt-to-available time, stock discrepancies, pick accuracy, and queued scans that require intervention. Include a temperature exception and temporary connectivity loss to observe how operators recover when the normal workflow is interrupted."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project references"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Original Figma design](https://www.figma.com/design/9V4mPHRF8kapUxq73F5qTm/AI-Powered-Logistics-Management-Dashboard)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Project README](README.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Promise Guard research brief](CASE_STUDY.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Deployment notes](DEPLOYMENT.md)"
+    }
+  ]
+}

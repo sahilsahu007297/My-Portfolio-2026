@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080b0f" />
     <script>
+      if (location.pathname === "/" && (!location.hash || location.hash === "#top")) {
+        document.documentElement.dataset.homeEntry = "";
+        const hero = document.createElement("link");
+        hero.rel = "preload";
+        hero.as = "image";
+        hero.fetchPriority = "high";
+        if (matchMedia("(min-aspect-ratio: 19/10)").matches) {
+          hero.href = "/orbital-art/further-panorama.webp";
+        } else if (matchMedia("(max-aspect-ratio: 1/1)").matches) {
+          hero.href = "/orbital-art/further-portrait.webp";
+        } else {
+          hero.href = "/orbital-art/further-hero.webp";
+          hero.imageSrcset = "/orbital-art/further-hero.webp 1672w, /orbital-art/further-still-3840.webp 3840w";
+        }
+        document.head.append(hero);
+      }
       try {
         if (localStorage.getItem("portfolio-theme") === "light") {
           document.documentElement.dataset.theme = "light";
@@ -14,6 +30,7 @@
     </script>
     <style>
       html[data-theme="dark"] { background: #080b0f; color-scheme: dark }
+      html[data-home-entry] #root:empty { min-height: 100svh; background: #f5f1ee }
     </style>
     <meta
       name="description"

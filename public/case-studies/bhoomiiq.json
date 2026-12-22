@@ -1,0 +1,331 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "An interactive workspace for evaluating, buying, and managing property in India."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*The BhoomiIQ home dashboard, captured from the working prototype with illustrative property data.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "BhoomiIQ brings property research, purchase planning, payment records, document evidence, and tax preparation into one responsive dashboard. Its central question is practical: **What do I know about this property, what decision do I need to make, and what evidence supports it?** A buyer can start with a Pune West market snapshot, compare opportunities, model the cost of buying, and then keep demands, payments, deadlines, and project updates against an individual property. A separate Tax & Audit workspace takes structured inputs through estimates, reconciliation, and a review-ready export. The result is a working browser-based prototype with persistent local records, file handling, and clearly labeled sample data."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Product** — Property intelligence and transaction preparation for the Indian real estate context."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Primary audience** — Buyers evaluating a purchase or tracking an under-construction property."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Additional audiences** — Owners and landlords, developers, brokers, contractors, and professionals reviewing transaction or compliance records."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Deliverable** — A responsive, interactive dashboard built in Figma Make with React, TypeScript, Vite, and Tailwind CSS."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Demo setting** — Pune West market examples, Indian currency conventions, and property vocabulary such as ready reckoner rates, FSI, and TDS."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The problem"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Property decisions change shape over time. Early on, a buyer needs to compare prices, estimate borrowing capacity, and assess title or project information. After committing, the questions become more specific. What was demanded, what was paid, which document supports the transaction, and what changed since the last project update? Preparing for tax or professional review adds a separate set of deadlines, assumptions, and evidence requirements."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The design challenge was to give each task enough detail without making the dashboard cumbersome. A market trend, a buyer-entered payment, and a calculated estimate also carry different kinds of evidence. The interface needed to make those differences visible so a user could tell what they were looking at and decide what to verify next."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Design process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The following sequence describes the design approach visible in the implementation."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **Map the decisions across the property lifecycle.** The dashboard moves from discovery and evaluation to due diligence, acquisition planning, ownership tracking, and compliance preparation. Each stage has a specific output, such as a shortlist, a repayment estimate, a payment record, or a review package."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **Use the property as the anchor for ongoing work.** The home dashboard gives a portfolio-level view. Property detail pages and My Properties provide context for individual records. Search, watchlists, and comparisons help users move from exploration to a specific property."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **Put detail one step away from the overview.** Summary cards, alerts, maps, and activity expose information that is worth investigating. Detailed pages use tabs, tables, filters, and focused forms for tasks such as recording a payment or reviewing a discrepancy. Drafts retain their source context so the user can return to them."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **Make estimates traceable to their inputs.** Calculators expose editable assumptions and update results as inputs change. Specialist calculations can preserve their inputs, results, taxpayer, year, and rule-pack version in saved working papers. A later rule change leaves those earlier snapshots intact."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. **Design handoffs around evidence.** Local files, ledger entries, reconciliation exceptions, reviewer notes, and receipts remain attached to the work they support. A user can export a calculation or review package and continue with an authorised professional outside the app."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "6. **Show the scope of each feature in the interface.** The Feature Directory identifies calculations, local workflows, sample views, and features that require a connection. This makes it easier to distinguish something a user can complete in the browser from an illustrative dashboard or an external submission step."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "What the solution includes"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Area",
+          "Experience"
+        ],
+        [
+          "**Home and market intelligence**",
+          "Pune West market snapshot, registered price versus ready reckoner comparison, sale values by micro-market, watched properties, alerts, a map, and an activity feed."
+        ],
+        [
+          "**Discovery and portfolio**",
+          "Property and module search, property detail pages, comparisons, a watchlist, saved searches, and a buyer-entered property register."
+        ],
+        [
+          "**My Properties**",
+          "Separate tabs for payment demands and payments made, portfolio deadlines, dated project reports, comparable prices, and purchase and delay scenarios. Records stay linked to the selected property and can include supporting documents where applicable."
+        ],
+        [
+          "**Title and Property 360**",
+          "Illustrative parcel maps, title chains, land-record and document comparisons, a title red-flag checklist, and a dispute tracker. Property 360 shows how property identifiers and source status could be presented together."
+        ],
+        [
+          "**Payments and evidence**",
+          "Sample milestone schedules, escrow and withdrawal summaries, valuation comparisons, and a filtered ledger. Users can prepare local payment drafts and export an evidence inventory with file hashes."
+        ],
+        [
+          "**Affordability and purchase planning**",
+          "Fixed-rate reducing-balance EMI with zero-interest handling, an amortisation CSV, buy-versus-rent cash flows, affordability estimates based on income and existing obligations, and simple delay-compensation scenarios."
+        ],
+        [
+          "**Stalled projects and buyer groups**",
+          "A sample risk-scored project registry and rescue checklist, with local poll selections, group member and document views, and message and complaint drafts."
+        ],
+        [
+          "**Approvals and professional workspaces**",
+          "An approval pipeline and delay heat map, an interactive FSI calculation, plan uploads, and scrutiny or submission drafts. Developer, broker, and contractor views illustrate leads, listings, and work orders."
+        ],
+        [
+          "**Rental and analytics**",
+          "Rent roll and tenancy examples, saved analytics, and leaderboards. Rental tax modelling has its own workflow in Tax & Audit."
+        ],
+        [
+          "**Documents and follow-up**",
+          "A local Document Vault with search, folders, download, and deletion. Dedicated task pages let users save status and drafts. Professional-review forms create briefs that can be saved for follow-up."
+        ],
+        [
+          "**Settings and administration**",
+          "An editable profile, consent preferences and data export, and a risk-weight editor with validation and sample evaluation."
+        ],
+        [
+          "**Access and navigation**",
+          "Demo sign-in with deep-link return, responsive navigation, light and dark themes, English and Hindi navigation labels, and reduced-motion support."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "A buyer journey through the dashboard"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **Discover.** Scan the market snapshot and alerts, search for a property, and save or compare shortlisted options."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **Evaluate.** Open a property record, inspect the available title and project context, then explore EMI, affordability, and buy-versus-rent scenarios using editable inputs."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **Track.** Add a property to My Properties, log a payment demand and the corresponding payment, attach supporting evidence, and record upcoming deadlines or dated project updates."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **Reassess.** Add comparable-price evidence or revisit the purchase assumptions when the expected possession date or projected costs change."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. **Prepare a handoff.** Save a task draft, retrieve the relevant files, and export the available supporting calculations or records for review."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Tax & Audit"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Tax & Audit extends the product from property tracking into structured transaction and compliance preparation. Its estimators cover acquisition outlay and seller proceeds, configured stamp duty and registration, transaction GST, and withholding. The specialist tools add capital gains and reinvestment scenarios, individual NRI withholding, ordinary-income entity scenarios, developer GST and reverse charge, rental income and deductions, domestic withholding, and joint development agreements. Organisation and audit tools include project revenue scenarios, advance-tax tracking, audit screening, and editable calendar checklists."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The compliance centre gives those calculations a practical path to review:"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. Create an engagement scoped to a taxpayer and year, with preparer and reviewer details."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. Save a versioned calculation or attach an external specialist assessment and record its balance and credits."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. Maintain invoice, credit note, reverse-charge, and withholding entries. Import books and source CSVs for the relevant period."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. Review missing entries, records appearing only in the source file, and amount mismatches. Duplicate references and malformed imports trigger validation."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. Assemble a preparation case with working papers, evidence, deadlines, and review notes. Export the review package for external follow-up."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "6. After filing outside the dashboard, attach the official receipt and record the acknowledgement in the local case history."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Tax scenarios are scoped to configured assumptions and supported periods. The app checks those boundaries and provides an evidence-backed intake path for specialist cases that need an external assessment."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Interface and interaction design"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The visual system pairs property photography and softly layered glass surfaces with charts, tables, and status indicators. The home screen helps users scan market movement and portfolio activity, while module pages give more space to input-heavy tasks and supporting evidence. The navigation adapts to narrow screens through a mobile menu and bottom navigation. Page and card transitions provide continuity between views, and reduced-motion preferences keep the same content available without the reveals."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The interface uses several forms of feedback throughout (live calculation results, validation messages, empty states, recorded statuses, and explicit labels on illustrative data). Print and export options support use outside the application, from a repayment schedule to a compliance review package."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Implementation and verification"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Frontend** — React and TypeScript with Vite and Tailwind CSS. Shared components give forms, cards, tables, and navigation a consistent structure. Hash routing supports direct module links and browser history."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Local persistence** — Browser storage retains settings, saved properties, and working records. IndexedDB stores the actual uploaded file bytes and supports retrieval and download. Demo sign-in uses a tab-scoped session."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Traceability** — The app supports CSV and JSON downloads, browser print or Save PDF, and evidence manifests that calculate file hashes from the uploaded bytes. Saved specialist papers retain the rule configuration used to calculate them."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Verification coverage** — The repository includes engine tests for financial and compliance boundaries and Playwright cases for navigation, responsive layouts, buyer records, local persistence, file retrieval, evidence manifests, and the reconciliation-to-review handoff."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Outcome and scope"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "BhoomiIQ delivers an interactive prototype that connects an early property decision to the records that accumulate after it. Its most complete journeys combine working inputs, calculations, persistent records, attachments, and exports. The buyer workspace shows this at the individual property level, while the compliance centre shows it at the taxpayer and reporting-period level. The outcome is demonstrated through those implemented journeys and the accompanying test coverage. Adoption and time savings have yet to be measured."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Records and uploads stay in the browser. Market, land, bank, and connector views use illustrative information. Production authentication, shared secure storage, live data feeds, payment execution, verified filing, digital signatures, and external messaging require backend services and authorised integrations."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Repository references"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Dashboard hero image](portfolio-assets/bhoomiiq-dashboard.jpg) is the original desktop capture. Copy it into the portfolio site's image assets directory and use it as the case study cover."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Feature inventory](FEATURES.md) covers the individual tools and their operating modes."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Implementation notes](IMPLEMENTATION.md) describe the local architecture, working features, and verification commands."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Compliance workflows](COMPLIANCE_WORKFLOWS.md) document calculation scope, evidence handling, and the preparation-to-review journey."
+    }
+  ]
+}

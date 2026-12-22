@@ -1,0 +1,292 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Your business, woven together.**"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Looma is an interactive operations dashboard prototype for **cold chain logistics, cloud reliability, and reverse logistics**. Each workspace opens with a visual control room where teams can inspect a facility or service area, triage exceptions, follow a resolution checklist, and record an outcome. A common set of tools covers orders and contracts, customers, billing, inventory, staffing, subscriptions, reporting, and financial planning. The prototype comes with sample data and saves edits in the browser. An optional Supabase integration lets configured teams explicitly load and publish shared snapshots."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "About the project"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Cold Chain Logistics control room. The facility overview places open cases in context and highlights a refrigerated dairy lot that reached 8.4°C against a 5°C limit.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Looma explores how an operations dashboard can support both the person handling today's exception and the manager reviewing the week's performance. Those jobs require different information. During an exception, the priority is to see what happened, where it happened, and what needs to happen next. During a review, the priorities are consistent numbers, clear reporting boundaries, and access to the records behind them."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The project connects both jobs through a single product with three industry-specific entry points. The scope spans product design, information architecture, visual identity, frontend development, financial modeling, and prototype verification."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Design a workspace that helps operational teams answer four questions during a shift or reporting period."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **What needs attention?** Surface open cases, pending activity, and stock below its reorder threshold."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **What should happen next?** Give each domain a workflow that reflects the decisions its operators actually make."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **What changed?** Capture status, supporting notes, and outcomes in records that can be reviewed later."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **What are the financial implications?** Connect completed activity to reporting and provide separate tools for exploring planning assumptions."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The intended users include shift leads and quality reviewers in cold chain operations, on-call responders in cloud reliability, returns and warehouse coordinators in reverse logistics, and managers responsible for performance and planning across locations."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "1. Map the work from signal to decision"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The design starts with a concrete operational event, such as a refrigerated lot registering a temperature excursion. The responder needs the location, observed reading, priority, and next step before deciding how to close the case. Looma uses the same underlying sequence across domains: identify the exception, investigate it, record the intervention, and capture the outcome. The labels, evidence, and closure choices change with the work."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "2. Organize navigation around frequency and depth"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The main navigation puts Overview, Orders, Subscriptions, Financials, and Reports within easy reach. More features holds specialized tools such as the domain log, team roster, inventory, calculators, and product planning. A keyboard-accessible search brings views and record IDs into one entry point. Hash links support reloads and browser history, and a log entry can link back to its case."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "3. Give the overview a spatial context"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Each control room uses an illustrated facility or service environment with selectable zones. The zone views give operators a way to narrow their attention before reading through the case queue. The selected case then supplies the details the scene cannot convey on its own, including the signal, priority, checklist, and possible outcomes. Domain-specific scenes sit within a shared visual identity built around the woven **L**, terracotta, warm cream, and a consistent set of controls."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "4. Build reporting from operational records"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Location and date filters establish the reporting scope. Completed orders and contracts drive recognized activity revenue and direct costs within the prototype. Billing records dated receipts and refunds separately so cash-flow views can distinguish when work was completed from when money moved. Workspace overhead is presented separately when a branch filter is active. Inventory, team availability, and table occupancy reflect current operational state."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "5. Keep assumptions explicit"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Calculators, scenarios, and product planning ask for inputs such as fixed costs, acquisition spend, unit price, and expected buyers. This makes each estimate traceable to the assumptions that produced it. For instance, the dashboard can show recorded marketing expenses, while an acquisition estimate requires a separate count of newly acquired customers."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Three operational workspaces"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Workspace",
+          "Example signal",
+          "Guided response",
+          "Recorded outcome"
+        ],
+        [
+          "**Cold Chain Logistics**",
+          "A refrigerated dairy lot peaks at 8.4°C against a 5°C limit.",
+          "Quarantine the lot, review logger readings, and document the quality review.",
+          "Release, reject, or maintain quarantine. The domain log captures temperature checks, calibration, and QA releases."
+        ],
+        [
+          "**Cloud Reliability**",
+          "Checkout latency reaches 1.8 seconds at p95 against a 400 ms service-level objective.",
+          "Acknowledge the incident, apply a mitigation, and verify recovery.",
+          "Record a verified rollback, failover, or forward fix. The reliability log captures SLO checks, production changes, recovery drills, and incident reviews."
+        ],
+        [
+          "**Reverse Logistics**",
+          "A returned shipment arrives damaged or with a serial number mismatch.",
+          "Receive the return, inspect and grade it, and record a disposition.",
+          "Restock, refurbish, return to supplier, dispose, or record a carrier claim. The recovery log captures inspection grades, refund decisions, claims, and handoffs."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Feature breakdown"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Area",
+          "What the prototype supports"
+        ],
+        [
+          "**Control room and domain logs**",
+          "Explore zones, review prioritized queues, create cases, complete guided resolution steps, and record outcomes. Maintain domain-specific log entries with an owner, status, reference, and notes, then export the register."
+        ],
+        [
+          "**Orders, contracts, and workflow**",
+          "Create and edit records with customer, location, date, amount, cost, reference, and status. Move work through Pending, In progress, Completed, or Cancelled. Combine location, date, search, and status filters, paginate results, and export CSV. Reports can also import new records in the activity ledger format."
+        ],
+        [
+          "**Customers, branches, and action inbox**",
+          "Review customer history and branch performance, see open activity, and follow locally computed insights on pending work, stock thresholds, and direct contribution."
+        ],
+        [
+          "**Billing and cash flow**",
+          "Track invoice due dates, dated receipts, and refunds. Review dated net receipts in cash flow. Direct operational outflows are modeled as paid on completion."
+        ],
+        [
+          "**Inventory and resources**",
+          "Review stock by branch and reorder thresholds. Record receipts, transfers, and order-linked dispatches. Manage shifts, team rosters, operating expenses, and table occupancy where relevant."
+        ],
+        [
+          "**Subscriptions**",
+          "Review recurring tools and services specific to each domain and export the subscription register."
+        ],
+        [
+          "**Financial analysis and reports**",
+          "Explore revenue, cost structure, marketing spend, profitability, cash flow, budgets and forecasts, growth, KPI views, and indicative financial summaries. Export underlying operational and reporting data for review."
+        ],
+        [
+          "**Calculators and scenarios**",
+          "Model cost per order, unit economics, cash runway, CAC and LTV, break-even, pricing, and payroll. Use the contribution scenario planner to see how changes in assumptions affect the estimate."
+        ],
+        [
+          "**Product and market planning**",
+          "Select a product or service and estimate unit contribution, contribution margin, annual break-even volume, total addressable market (TAM), serviceable available market (SAM), and obtainable market (SOM). Save assumptions per item."
+        ],
+        [
+          "**Workspace controls**",
+          "Switch business context, search with Ctrl/Cmd+K, check pending-activity notifications, adjust ambient brightness, use fullscreen, and sign out of the local profile."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Implementation"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Frontend.** React and Vite power the interface, with TypeScript components, CSS and Tailwind styling, Radix dialog primitives, and Lucide icons. Domain configuration supplies workspace terminology, case stages, outcomes, and sample cases."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Data model.** Shared functions handle record seeding, filters, totals, currency formatting, CSV export, and calculator logic. Each workspace begins with 96 sample activity records. USD and INR are workspace settings, and switching contexts loads the corresponding data and currency."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Persistence.** Browser local storage retains changes by normalized profile email and workspace. Session storage restores the active profile. Email entry in the local experience selects a profile on that browser."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Optional collaboration.** With Supabase configured, team members verify email ownership with a one-time code and access workspaces assigned by an administrator. They explicitly load or publish business snapshots. Publishing creates a revision with an actor and timestamp, and stale revisions are rejected."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Deployment.** The Vite build targets static hosting on Vercel. The local prototype works independently of Supabase configuration."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Validation and outcome"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The prototype demonstrates three complete operational contexts within one product. A reviewer can open a sample case, follow its response steps, record a decision, and consult the corresponding domain log. In a parallel workflow, completing an order or contract updates the underlying figures used in customer activity and financial reporting. Both flows can be explored with seeded data."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The repository includes model and session tests, static rendering checks, and DOM interaction checks. Those checks cover data isolation, filter boundaries, completed-record totals, calculator edge cases, CSV formatting, and representative workflows such as record editing and persistence. All 11 model and session tests passed during this review. Render, interaction, and build checks encountered a local filesystem access restriction. The case study describes the implemented prototype, and measured adoption, time savings, and business impact remain unvalidated."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Scope and trade-offs"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Sample-first experience.** The interface uses seeded records and user-entered updates to demonstrate how it would handle temperature, reliability, or returns events."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Local access and collaboration.** Local profiles use browser storage. The optional team path uses verified email, workspace membership, and explicit snapshot exchange."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Operational financial estimates.** Reported contribution and planning outputs depend on entered data and stated assumptions. Unrecorded expenses and taxes are outside those figures. Marketing attribution requires additional data."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Explicit stock movements.** Inventory changes through receipts, transfers, and dispatches. The order model lacks line items, so completing an order leaves stock quantities as recorded."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Looma's central design decision was to share the records and reporting tools while giving each team a control room that matches its work. Quarantine review, incident recovery, and returns inspection each keep their own terminology and decisions, and managers can still use familiar tools to review orders, costs, and performance."
+    }
+  ]
+}

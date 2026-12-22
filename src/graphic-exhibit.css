@@ -1,0 +1,25 @@
+﻿#graphic-design:has(.exhibit){background:#e9e7e3;color:#191817}
+#graphic-design .exhibit{min-height:100svh;grid-template-rows:auto 1fr;align-content:stretch;gap:4svh;padding:7svh 0 0}
+.exhibit-copy{position:relative;z-index:2;display:grid;justify-items:center;gap:2.6svh}
+.exhibit-copy::before{content:"";position:absolute;z-index:-1;left:50%;top:-9svh;width:clamp(65px,12vw,205px);height:calc(100% + 12svh);background:#d64235;translate:-50% 0}
+.exhibit .exhibit-copy h2{position:relative;color:#191817;font:900 clamp(33px,8.5vw,145px)/.94 Montserrat,Arial,sans-serif;letter-spacing:-.075em;text-transform:uppercase;transform:skewY(-4deg);white-space:nowrap}
+.exhibit h2::after{content:attr(data-title);position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px #191817;translate:.016em .31em;pointer-events:none}
+.exhibit .exhibit-copy a{color:#181718;background:#f7f4ee;padding:.52em 1.1em;border-radius:100px;font-weight:600;margin-top:2.8svh}
+#graphic-design .exhibit-stage{width:100%;max-width:none;align-self:stretch;position:relative;perspective:none}
+.exhibit-stage::before{content:"";position:absolute;left:50%;top:84%;translate:-50% 0;width:min(77vw,960px);aspect-ratio:1;border-radius:50%;border:1px solid #21191538;box-shadow:0 0 0 22px #21191508,0 0 0 44px #21191506;pointer-events:none}
+.exhibit-stage .arc{--poster-width:min(22vw,30svh,280px);--fan-radius:min(58vw,80svh);height:100%;min-height:37svh}
+.exhibit-stage .arc figure{border-radius:clamp(8px,1.1vw,17px);box-shadow:0 14px 30px #211b1926;outline:1px solid #42352826}
+.exhibit-stage .arc[data-moving] figure{width:var(--poster-width);top:10%;left:50%;transition:none;--turn:clamp(-74deg,calc(var(--offset)*22deg),74deg);transform:translate3d(calc(-50% + sin(var(--turn))*var(--fan-radius)),calc((1 - cos(var(--turn)))*var(--fan-radius)),0) rotate(var(--turn));opacity:clamp(0,calc(4 - var(--distance)),1)}
+.exhibit-stage .arc figcaption{font:550 clamp(12px,1.1vw,18px)/1.1 Body,sans-serif;opacity:0;transition:opacity .25s}
+@media(hover:hover){.exhibit-stage .arc figure:hover figcaption{opacity:1}}
+@media(max-aspect-ratio:1/1){
+ #graphic-design .exhibit{padding-top:12svh}
+ .exhibit-stage .arc{--poster-width:38vw;--fan-radius:84vw}
+ .exhibit-stage .arc[data-moving] figure{top:22%}
+ .exhibit-stage::before{top:51%;width:122vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .exhibit h2::after{animation:poster-outline 5s ease-in-out infinite alternate}
+ @keyframes poster-outline{to{translate:.025em .42em}}
+}
+@media(prefers-reduced-motion:reduce){.exhibit-stage .arc figcaption{opacity:1}}

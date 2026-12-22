@@ -1,0 +1,29 @@
+﻿.takeoff{position:relative;z-index:3;background:#faf0de;color:#101017}
+.takeoff-page{position:sticky;top:0;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate;padding:6svh 3vw}
+.takeoff-page::before{content:"";position:absolute;inset:0;z-index:-2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.15'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.takeoff-content{position:relative;z-index:1}
+.folio .takeoff h3{font:500 clamp(16px,1.45vw,26px)/1.2 Body,sans-serif;margin:0 0 1.5svh}
+.folio .takeoff h2{font:400 min(8.55vw,16svh)/.99 Body,sans-serif;letter-spacing:-.085em;text-transform:uppercase}
+.takeoff-row{display:flex;align-items:center;gap:.14em;white-space:nowrap;--delay:0;--ink:clamp(0,(var(--takeoff-copy,1) - var(--delay))*2,1);opacity:var(--ink);translate:0 calc((1 - var(--ink))*.19em)}
+.takeoff-row:nth-child(2){--delay:.21;margin-top:.08em}
+.takeoff-row:nth-child(3){--delay:.4;margin-top:.11em}
+.takeoff-last{font-family:Montserrat,Arial,sans-serif;font-weight:900}
+.takeoff-last strong{color:#143dba}
+.takeoff-fan{width:.88em;height:.88em;color:#143dba;animation:takeoff-spin 10s linear infinite}
+@keyframes takeoff-spin{to{transform:rotate(1turn)}}
+.takeoff-course{position:absolute;z-index:0;top:8%;right:3%;width:57%;color:#143dba;pointer-events:none}
+.takeoff-trail{stroke:currentColor;stroke-width:1.7;stroke-dasharray:1;stroke-dashoffset:1}
+.takeoff-plane{opacity:0}
+.folio .takeoff p{font:400 clamp(15px,1.52vw,27px)/1.35 Body,sans-serif;letter-spacing:-.025em;max-width:39em;width:56%;margin:6svh 0 0 auto;opacity:clamp(0,(var(--takeoff-copy,1) - .5)*2,1)}
+@media(prefers-reduced-motion:no-preference){
+ .takeoff{height:248svh}
+ .ascent + .takeoff{margin-top:-76svh;border-radius:clamp(18px,4vw,56px) clamp(18px,4vw,56px) 0 0;box-shadow:0 -12px 52px #09090d2a}
+ .takeoff-page{border-radius:inherit}
+}
+@media(max-aspect-ratio:1/1){
+ .takeoff-page{padding-inline:5vw}
+ .folio .takeoff h2{font-size:11.3vw}
+ .takeoff-course{width:82%;top:14%;right:4%}
+ .folio .takeoff p{width:100%;margin-top:5svh}
+}
+@media(prefers-reduced-motion:reduce){.takeoff-fan{animation:none}}

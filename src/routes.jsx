@@ -1,5 +1,5 @@
-import { createBrowserRouter, Navigate, Outlet, useLocation, useParams } from "react-router";
-import App, { Project } from "./Still";
+import { createBrowserRouter, Navigate, Outlet, useLocation } from "react-router";
+import App, { Project, SectionPage } from "./Still";
 import { BeyondMark } from "./Beyond";
 const loadGallery = async () => ({ Component: (await import("./components/GraphicsGallery")).default });
 import ImageTrail from "./components/ImageTrail";
@@ -7,11 +7,6 @@ import NavigationScroll from "./components/NavigationScroll";
 import DistortionPointer from "./components/DistortionPointer";
 import ThemeSwitch from "./components/ThemeSwitch";
 
-
-function SectionPage() {
-  const {section} = useParams();
-  return <Navigate to={"/#"+section} replace/>;
-}
 
 function PortfolioLayout() {
   const { pathname } = useLocation();

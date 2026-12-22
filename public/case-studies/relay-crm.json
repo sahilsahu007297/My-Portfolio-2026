@@ -1,0 +1,369 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Project type** · B2B SaaS product design and full-stack implementation"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Product** · Revenue operations, customer lifecycle management, and call quality review"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Audience** · Sales reps, sales leads, customer success teams, founders, and workspace administrators"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Relay CRM is a revenue workspace designed around what needs to happen next. It brings leads, deals, customer commitments, and post-sale work into a shared account history. The **Today Queue** prioritizes work by urgency, deal value, and idle time. The **Lifecycle Gap Clock** shows where progress has stalled, who the team is waiting on, and how much pipeline value is at risk. Stage criteria and structured handoffs make the context required to move a deal forward explicit. Calling, call review, and an AI Update Assistant connect conversations to follow-up tasks that teammates can review and act on."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Product screenshot"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Revenue overview in the interactive demo. Customer records and revenue figures are sample data.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Portfolio handoff** · Use `relay-crm-overview.png` (1600 × 1100) as the lead image on the project detail page, below the TL;DR. Copy the PNG into the portfolio’s image assets, keep its aspect ratio, and allow readers to open it at full size so the dashboard labels remain legible on mobile. Use the embedded image’s alt text and caption."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Design a SaaS CRM that connects lead intake, sales execution, customer onboarding, and renewals. A rep should be able to find the next action, understand why it matters, and log the result from the relevant record. A manager should be able to spot stalled work and see what it would take to move it forward. Customer success should inherit the goals, people, and commitments they need to start onboarding."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The central design question was **how can a CRM make a missed next step visible early enough for someone to act on it?** That question shaped the prioritization dashboard, the stage checks, and the handoff flow."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Problem and design goals"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Work across a SaaS account spans conversations, deals, customer promises, support requests, and renewals. A deal stage gives the team a summary of progress, while the work needed to move it forward may sit in notes, email, or another teammate’s queue. The design addresses three recurring coordination problems."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Problem",
+          "Design goal",
+          "Product response"
+        ],
+        [
+          "A lead or deal has gone quiet",
+          "Make waiting time and ownership visible",
+          "Today Queue, Gap Clock, stage-specific stall thresholds, and overdue escalation"
+        ],
+        [
+          "A record advances with incomplete context",
+          "Make stage transitions meaningful",
+          "Stage criteria, outcome logging, follow-up tasks, and lost reasons"
+        ],
+        [
+          "Ownership changes as an account moves across teams",
+          "Carry context through the handoff",
+          "Account timelines, customer commitments, handoff checks, and onboarding checklists"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "These are the product’s design hypotheses. The repository documents the implementation and functional tests. It provides no measured adoption, usability, or revenue outcomes."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The process below is reconstructed from the implemented screens, data model, and workflow rules."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **Map the lifecycle.** Divide the customer journey into four phases: Qualify & Discover, Demo & Proposal, Onboarding & Handover, and Renewal & Expansion. Give each milestone a responsible role or automation. The journey view makes progress visible at the account level, including the steps after a deal closes."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **Define the work each role needs to see.** Give reps a queue of immediate actions, sales leads a view of pipeline and stalled work, customer success a view of activation and renewal risk, founders a lifecycle overview, and administrators controls for access and operations."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **Model a shared account history.** Link contacts, leads, deals, tasks, and activity to accounts. Track buying roles such as champion and decision maker so teammates can understand the people behind an opportunity. Record who owns a task, when it is due, and who it is waiting on."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **Turn milestones into checks and actions.** Attach criteria to deal stages and use events such as a completed demo, sent proposal, or won deal to create follow-up work. Represent stalled, overdue, and incomplete states in the UI so teammates can see what is blocking progress."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. **Build review into automated workflows.** Preview CSV imports before applying them. Ask users to review an AI-generated update before saving it. Give managers a review queue for call analysis and coaching. Preserve manual update paths when the AI provider is unavailable."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "6. **Verify the workflow rules.** Exercise data and service behavior using seeded records and automated tests. Use the browser demo to explore the connected screens or the server-backed workspace to use shared records and configured services."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The solution in action"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **Capture and assign a lead.** Add a lead manually, import a mapped CSV, or receive a website lead event. Intake can detect duplicates using email, phone, and company-domain information. The CSV flow previews skipped rows and asks for an owner before import."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **Make contact and record the outcome.** Open the lead, use the device dialer or start an invited browser call, and log the result. The rep can draft a follow-up in the AI Update Assistant, review the matched record, outcome, task, and due time, then confirm the changes."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **Move the deal through the pipeline.** Advance from qualification through demo, proposal, and negotiation. A completed demo can generate recap and proposal tasks. Stage criteria surface the information needed for the next step, such as a decision maker, a quote, or an agreed close date."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **Hand the account to customer success.** When a deal is won, carry the customer’s goals and key contacts forward and generate onboarding work. The receiving team can follow kickoff, activation, support, and remaining commitments from the account."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. **Track renewal and expansion.** Review subscription dates, customer health, support issues, and usage signals. Configured rules can create renewal tasks or surface churn risk for the account owner."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Feature walkthrough"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Revenue visibility"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Revenue overview and role dashboards** surface relevant pipeline, queue, lifecycle, and operational indicators for each role."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Today Queue** orders actionable tasks using urgency, associated deal value, and idle time. It gives reps a daily entry point across multiple records."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Lifecycle Gap Clock** surfaces stalled leads and deals, waiting states, and revenue at risk. Aging uses configurable thresholds by stage, allowing the workspace to treat a new lead and a deal in negotiation differently."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Reporting and analytics** include interactive pipeline and intake charts, report views and exports, and owner-specific daily or weekly snapshots in the operations workspace. The server can forward scheduled snapshots through a configured delivery connector."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Sales, accounts, and tasks"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Leads and intake** support search and filtering, manual entry, a CSV import of up to 200 data rows with column mapping, duplicate review, and ownership assignment. The operations workspace also supports pasted spreadsheet rows and routing based on workload or preferences such as language and territory."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Pipeline** uses a drag-and-drop board and deal details with stage criteria. The stages run from qualification through demo, proposal, negotiation, and close, with a separate lost outcome."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Accounts and contacts** combine buying roles, linked sales work, activity, and manually logged interactions. Configured mailbox sync can add matching email and calendar activity. Authorized team members can merge contacts within an account."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Tasks and commitments** capture owners, due dates, and whether work is waiting on the team, a customer, or an approver. Relevant completion flows ask for a next step or a lost reason. Operations supports task handoff and linking an activity to the specific customer commitment it fulfills."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Customer lifecycle"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Customer Journeys** show milestones and ownership from discovery through renewal and expansion so teams can see the current phase and the steps ahead."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Trials and usage** track activation, usage events, and expiry. Rules can flag inactivity or a usage milestone for follow-up."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Quotes and contracts** track plans, seats, discounts, and the status of commercial steps."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Onboarding** turns a won deal into assigned work with checklists and deadlines. Handoff checks help carry goals and contact context into customer success."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Subscriptions and support** show recurring revenue, billing status, renewal timing, and tickets connected to account health. Subscription views surface MRR and ARR, and the dashboard can show net revenue retention."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Customer links** let a teammate share an expiring link from an account, lead, or deal. A customer can request a meeting without signing in, and Relay creates a confirmation task for the team."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Conversations and call review"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Calling and Team Huddles** support device dialing, invited one-to-one browser calls, and separate four-person team rooms scoped to a lead. Guests can join an invited call without a workspace account. Browser calls produce no recordings."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**AI Update Assistant** turns a plain-language follow-up into a proposed CRM update. Users can resolve ambiguities and confirm the changes before saving. Local extraction and manual forms are available when the model or usage quota is unavailable."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Call Audit** uses a configured AI model to score call transcripts. The linked recording workspace supports upload and transcription, campaign scorecards, a manager review queue, coaching goals, and transcript-linked follow-up tasks. Retries can reuse the saved transcript."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Callback scheduling** uses supported scheduling phrases from transcripts, with contact time zone context where available. The user reviews the appointment time before saving."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Automation, integrations, and access"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Workflow rules** can schedule retries after a missed call, create demo recaps and proposal tasks, initiate onboarding or renewals, and surface overdue work."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Communication connectors** support outbound email, SMS, WhatsApp, calendar invitations, and reports through configured providers or a delivery adapter. Microsoft Graph can also synchronize matching email and calendar activity into the account timeline. Provider acceptance and customer confirmation are tracked separately."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Workspace access** includes invitation-based enrollment, role-based permissions, and optional email-code and Google sign-in. Admin views cover users, integrations, automation, audit history, and customer links."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Recording controls** include configured retention, access history, and AI usage limits for recording review and CRM assistance."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Interface and interaction design"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The interface uses a dark green navigation rail, light work surfaces, lime accents, and status pills. A persistent navigation structure and open workspace tabs make it easy to return to related screens. Leads and tasks use a list-and-detail layout so a user can scan the queue and inspect a record in the same view. The pipeline gives deals a stage-based layout, and the journey view shows the same activity in the context of the broader account lifecycle."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Important actions are paired with their review state. Imports show what will be added or skipped. Deal transitions show their criteria. The assistant shows the proposed update before writing to the workspace. These patterns give users a chance to catch a wrong record, missing detail, or incorrect date where the decision is made."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Implementation and delivery"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Relay uses modular JavaScript, HTML, and CSS in the browser and a Node.js 24 server backed by SQLite for shared workspace data. WebRTC supports browser voice, and dedicated service modules handle enrollment, events, delivery, mailbox synchronization, and AI-assisted review."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Interactive portfolio demo.** The static build is designed for Vercel and includes sample records. Changes persist in the current browser using local storage."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Server-backed workspace.** The server enables authenticated shared data, configured AI, voice calling, customer links, and integrations. The revenue workspace is available at `/` and `/crm`, with the recording and operations workspace at `/workspace`. A Docker deployment can mount persistent storage for workspace data and uploads."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Validation and outcome"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The repository’s automated suite passed **12 of 12 tests** during preparation of this case study. Coverage includes lead deduplication and routing, stalled deal totals, next-step requirements, repeat-event handling, explicit commitment fulfillment, scheduled report ownership, provider delivery, mailbox synchronization, and sign-in flows."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The implemented product demonstrates a connected lifecycle from lead intake through renewal, with the next action, owner, and supporting account context visible across the workflow. Useful measures for a future rollout would include time to first response, the share of open records with an owner and scheduled next step, time spent stalled by stage, and the share of won deals handed off with complete customer goals and key contacts."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "About copy for a portfolio project card"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Relay CRM is a revenue operations workspace for SaaS teams. It connects lead intake, pipeline management, customer onboarding, and renewals around a shared account record. Its Today Queue and Lifecycle Gap Clock highlight what needs attention, who owns it, and where delays put revenue at risk. The project also includes browser calling, call quality review, AI-assisted follow-ups, and configurable workflow automation."
+    }
+  ]
+}

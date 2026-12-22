@@ -1,0 +1,85 @@
+[
+  {
+    "id": "aangan-studio",
+    "title": "Aangan Studio",
+    "category": "Furniture commerce",
+    "overview": "A furniture store that helps you plan around the room you already have.",
+    "image": "/assets/projects/aangan-storefront.png",
+    "imageAlt": "Aangan Studio storefront with a sunlit living-room hero, room category cards, and floating navigation",
+    "color": "#a17757",
+    "app": "https://aangan-furniture-studio.vercel.app",
+    "minutes": 8
+  },
+  {
+    "id": "bhoomiiq",
+    "title": "BhoomiIQ",
+    "category": "Property intelligence",
+    "overview": "A workspace for evaluating, buying, and managing property in India.",
+    "image": "/assets/projects/bhoomiiq-dashboard.jpg",
+    "imageAlt": "BhoomiIQ desktop dashboard showing the sidebar, portfolio overview, and Pune West market snapshot",
+    "color": "#5675df",
+    "minutes": 9
+  },
+  {
+    "id": "logiflow",
+    "title": "LogiFlow",
+    "category": "Logistics operations",
+    "overview": "A control tower for monitoring shipments, comparing delay recovery options, and running warehouse operations.",
+    "image": "/assets/projects/logiflow-control-tower.png",
+    "imageAlt": "LogiFlow ocean freight dashboard with shipment KPIs, a container ship, and the Mumbai–Dubai route map",
+    "color": "#94ac69",
+    "minutes": 9
+  },
+  {
+    "id": "looma",
+    "title": "Looma",
+    "category": "Operations dashboard",
+    "overview": "A shared operations workspace for monitoring cold-chain exceptions and coordinating the response.",
+    "image": "/assets/projects/looma-control-room.png",
+    "imageAlt": "Looma Cold Chain Logistics control room showing four facility zones, exception counts, and a selected temperature excursion",
+    "color": "#498fa9",
+    "minutes": 8
+  },
+  {
+    "id": "meridian",
+    "title": "Meridian / Aarthik",
+    "category": "Personal finance",
+    "overview": "A financial workspace for managing irregular income and planning ahead.",
+    "image": "/assets/projects/meridian-income-studio-mobile.png",
+    "imageAlt": "Aarthik Income Studio on mobile showing a sample ₹24,000 payment, a color-coded allocation bar and bottom navigation",
+    "color": "#86a35a",
+    "app": "https://aarthik-fintech-app.vercel.app/",
+    "minutes": 9
+  },
+  {
+    "id": "profitline",
+    "title": "Profitline",
+    "category": "Marketing analytics",
+    "overview": "A dashboard that brings profit, spend, and marketing performance into the same view.",
+    "image": "/assets/projects/profitline-dashboard.png",
+    "imageAlt": "Profitline dashboard in dark mode showing the health score, net profit, revenue, month-end outlook, ad spend, CAC, and ROAS",
+    "color": "#ae66c3",
+    "minutes": 9
+  },
+  {
+    "id": "relay-crm",
+    "title": "Relay CRM",
+    "category": "Revenue operations",
+    "overview": "A workspace for identifying stalled deals and tracking customer relationships from demo to renewal.",
+    "image": "/assets/projects/relay-crm-overview.png",
+    "imageAlt": "Relay CRM Revenue overview with the sales rep dashboard, open tasks, idle deals, trials ending, and revenue at risk grouped by who the team is waiting on",
+    "color": "#6aa590",
+    "minutes": 10
+  },
+  {
+    "id": "teamio-workspace",
+    "title": "Teamio",
+    "category": "People operations",
+    "overview": "A people-first workspace for attendance, HR requests, and optional private check-ins.",
+    "image": "/assets/projects/teamio-my-day.webp",
+    "imageAlt": "Teamio My Day dashboard with attendance, an optional mood check-in, and shortcuts for leave, expenses, and HR requests",
+    "color": "#d99c4d",
+    "app": "https://teamio-hrms.vercel.app/",
+    "minutes": 9
+  }
+]

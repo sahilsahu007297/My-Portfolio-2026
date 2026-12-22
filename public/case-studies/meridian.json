@@ -1,0 +1,349 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*A responsive, India-focused personal finance prototype for managing everyday money and planning ahead.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Aarthik brings payments, spending, bills, savings and simulated investing into one financial workspace. Its central design question is simple: after upcoming bills, planned savings and a personal buffer, how much of my balance can I spend? Money Plan answers that question, Income Studio helps allocate irregular earnings, and Money Quests turns setup into achievable actions. The prototype connects 23 screens through a shared INR ledger, with mobile-first navigation, desktop layouts and local persistence. Payment, banking and investment activity is simulated."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Featured screen"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Income Studio previews how an irregular payment can be divided across everyday spending, bills, savings and a tax reserve.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Portfolio handoff.** Use `meridian-income-studio-mobile.png` as the featured screen alongside the case study introduction. Preserve its 390 × 844 portrait aspect ratio and use the alt text above."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "A balance tells someone how much money is available in their wallet. It takes more context to decide how much they can spend today, whether a bill is already covered, or how much of a new freelance payment to put aside. Aarthik explores how one interface can support these decisions alongside routine tasks like sending money, reviewing a receipt or logging a fuel expense."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The brief was to create a working product prototype with connected flows from first use through everyday money management. Someone should be able to open an empty workspace, record funds, complete a simulated transaction and see the result reflected in their balance, activity and planning views."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Project detail",
+          "Scope"
+        ],
+        [
+          "Project name",
+          "Meridian Fintech Mobile App"
+        ],
+        [
+          "Product name",
+          "Aarthik"
+        ],
+        [
+          "Format",
+          "Interactive web prototype for phones and desktop browsers"
+        ],
+        [
+          "Audience considered",
+          "People managing everyday spending, bills and savings, including salaried workers and people with variable income"
+        ],
+        [
+          "Currency",
+          "Indian rupees, with amounts handled to the paise where financial totals are calculated"
+        ],
+        [
+          "Tools",
+          "Figma Make, React 19, TypeScript, Vite, Tailwind CSS v4, CSS and SVG"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Problem and design goals"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Make the next action easy to find.** Give repeat tasks like transfers and activity review prominent entry points, with deeper tools organized around what someone wants to do."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Put the balance in context.** Show upcoming obligations, planned savings and a buffer alongside the amount available to spend."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Make money movement legible.** Let people review recipient, amount and payment method before confirming, then show the resulting status and receipt."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Support a genuine first run.** Start at zero and introduce features through actions such as recording a starting balance, adding a bill or creating a savings goal."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Accommodate uneven paydays.** Give people a way to allocate each new payment across everyday spending, bills, savings and a tax reserve."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The design is organized around tasks and the states people encounter while completing them."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. **Map jobs and navigation.** Group everyday activity, planning and account management into distinct areas. Keep primary destinations and a transfer shortcut in the mobile navigation, and use a grouped sidebar for desktop browsing."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. **Connect complete journeys.** Build onboarding, payments, expenses, savings and bill payments as sequences with an entry point, required information, feedback and a place to review the resulting record."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. **Design for state changes.** Give empty, loading, pending, failed and completed states visible treatments. Use first-entry actions to explain how a blank view will become useful as the user records information."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "4. **Define the money rules.** Use a shared transaction model so a completed payment affects the wallet and linked records together. Check duplicate submissions, reversals, card limits, month-end recurrence and fractional amounts in the model."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "5. **Refine responsive layouts, feedback and motion.** Build reusable fields, sheets, cards and status treatments. Use transaction animation to signal progress and completion, with reduced-motion support for people who prefer it."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "6. **Verify the logic and main journeys.** Use automated state tests for financial rules and a Playwright suite for browser journeys and responsive layouts. The audience and problem statements are design assumptions, and usability outcomes remain unmeasured."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The solution"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Home provides the daily overview and entry points for common tasks. Wallet and Activity let someone act on their balance and check what happened. Planning tools use the same records to explain spending and upcoming commitments. Account controls and help remain available as their own destinations."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Money Plan and the purchase check"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Money Plan starts with the wallet balance, sets aside unpaid active commitments due within 30 days, includes overdue items, subtracts planned savings contributions up to the remaining goal amount and reserves the user’s chosen buffer. It floors the displayed amount at zero. Someone considering a purchase can enter its price to see how it fits within that plan."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "For example, a ₹20,000 balance with ₹8,000 in due commitments, ₹2,000 in planned savings and a ₹3,000 buffer leaves ₹7,000 available to spend. The breakdown makes it easy to see which inputs change the result."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Income Studio"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Income Studio lets freelancers and others with variable income assign percentages to everyday spending, bills, savings and tax reserves. When income is recorded, the allocation is attached to that transaction and the shares add up to the original payment down to the paise. The amounts are planning earmarks within the workspace. They represent neither separate accounts nor an estimate of tax owed."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Money Quests"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Money Quests gives people small setup tasks to complete as they build out the workspace. Progress is tied to actions such as setting up a budget or saving toward a goal. This helps give the first session direction while letting people explore at their own pace."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Feature inventory"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Area",
+          "What the prototype supports"
+        ],
+        [
+          "Home and onboarding",
+          "Overview, quick actions, contextual first-entry prompts, sample sign-in and registration, recovery, and personalization around income, goals and preferred review rhythm."
+        ],
+        [
+          "Wallet and bank accounts",
+          "Balance overview, top-ups, incoming funds, sample account linking, selection of a primary account, and disconnect, reconnect and removal controls."
+        ],
+        [
+          "Payments and recipients",
+          "Send, receive and request flows, saved recipients, amount entry, payment-method selection and a review step. Payment requests can be shared as links or QR codes that open a simulated request."
+        ],
+        [
+          "Activity, receipts and disputes",
+          "Searchable and filterable activity, transaction details, pending and failed states, refunds and reversals, receipt downloads, a printed-receipt animation, dispute entry and CSV or print-friendly statements."
+        ],
+        [
+          "Fuel and travel",
+          "Manual entry for fuel, parking, rides and other travel expenses. Fuel entries can include litres and vehicle information, and the expenses appear in the shared ledger."
+        ],
+        [
+          "Analytics and budgets",
+          "Spending charts driven by recorded activity, period comparisons, merchant and category breakdowns, monthly category limits and threshold notifications."
+        ],
+        [
+          "Bills, reminders and subscriptions",
+          "Upcoming, paid and paused views, editable bills and transfer reminders, monthly recurrence, subscription costs and price changes, and links to providers. The user reviews and confirms recurring payments."
+        ],
+        [
+          "Savings",
+          "Independent named goals, targets, deadlines, contribution plans, manual deposits and withdrawals, and goal history."
+        ],
+        [
+          "Investments",
+          "A simulated portfolio with selectable assets, chart periods and price inspection, positions, buy and sell flows, order history, and cost and return tracking."
+        ],
+        [
+          "Cards",
+          "Virtual card previews, freeze and replacement flows, online and contactless preferences, per-payment limits, sample detail reveal, and card-specific activity."
+        ],
+        [
+          "Profile, security and verification",
+          "Profile editing, a local PIN lock, sample verification and identity review, and sign-out."
+        ],
+        [
+          "Notifications, support and settings",
+          "In-app notices and preferences, light and dark themes, privacy information, local support cases, data export, deletion and workspace closure."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Demos to show in the portfolio"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Send money and follow the result"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Open the transfer action from the wallet or mobile navigation, select or enter a recipient, enter an amount and review the payment. Confirm and follow the sending sequence to the outcome, then open the transaction and its receipt. A pending result can later settle, and the model checks available funds and card controls before applying the movement."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Plan a purchase around upcoming bills"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Record a starting balance, add a bill, create a savings goal and set a buffer. Open Money Plan to inspect the available amount and check a potential purchase. This journey shows how records from several screens inform one decision."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "Allocate a freelance payment"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Set the Income Studio percentages, record a payment and inspect its allocation in the transaction. The wallet reflects the incoming amount while the payment record retains the plan for how to use it."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Visual and interaction design"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Forest green, lime accents and rounded cards carry the visual identity across the workspace. The wallet uses floating banknotes, sculpted coins and card tilt to give the balance screen a distinct appearance. Original illustrations bring recognizable objects such as cars, fuel pumps and homes into relevant categories. The receipt printer turns a completed transaction into a recognizable record that also appears in Activity."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Reusable cards, fields, confirmation sheets and status messages keep common patterns consistent across screens. Mobile navigation keeps labels visible and places Transfer within reach. Larger layouts expose more destinations in the sidebar. Light and dark themes, labeled controls, keyboard dismissal for navigation and reduced-motion treatments support different preferences and interaction needs."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Implementation and validation"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The React workspace uses a shared TypeScript state model for transactions, balances, bills, goals, cards and investment orders. Browser storage preserves the workspace across reloads and migrates compatible data from an earlier prototype. New accounts start with a zero balance and empty records. When a local action changes multiple records, the shared logic updates them together so different screens reflect the same result."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "All 25 state tests passed. They cover zero-state setup, duplicate payment protection, pending settlement, refunds, savings transfers, card limits, bill recurrence, safe-to-spend calculations, income allocation, persistence recovery and simulated investment orders. The repository also includes a Playwright suite for browser journeys and responsive layouts. The browser suite was outside this documentation review."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Outcome and scope"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The result is a working frontend prototype that demonstrates how everyday money management and longer-term planning can share the same interface and transaction history. The strongest portfolio walkthrough starts with an everyday action, such as recording income or paying a bill, then follows the effect through the wallet, receipt, activity and plan."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Bank linking, authentication, identity review, card issuing, payment processing and trading are simulated. Balances and support cases live in the browser, and subscription controls update the local plan. Production use would require provider integrations and backend systems. The outcome described here is the implemented prototype and its verified state behavior. Adoption, usability and business results have yet to be measured."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Portfolio About copy"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Aarthik is an interactive personal finance workspace for managing everyday money in INR. The project brings a wallet, transfers, spending analytics, budgets, bills, subscriptions, savings and simulated investing into a responsive experience. Money Plan shows what’s available after commitments, savings and a buffer, while Income Studio helps people allocate irregular earnings. Across 23 screens, shared financial logic connects everyday actions to the records and plans they affect."
+    }
+  ]
+}

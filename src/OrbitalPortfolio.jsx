@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import studies from "./data/caseStudies.json";
 import { passion, projects } from "./projects";
-import resume from "./Sahil-Sahu-Resume-2026.pdf";
+import resume from "./Sahil-Sahu-Resume-1.pdf";
 import ProjectDetail from "./ProjectDetail";
 import ThemeSwitch from "./components/ThemeSwitch";
 import OrbitalCarousel from "./OrbitalCarousel";

@@ -3,7 +3,7 @@ import RevealWords from "./RevealWords";
 import SceneSky from "./SceneSky";
 import { useLayoutEffect, useRef, useState } from "react";
 import ValleyCamera from "./ValleyCamera";
-import resume from "./Sahil-Sahu-Resume-2026.pdf";
+import resume from "./Sahil-Sahu-Resume-1.pdf";
 import "./valley-flight.css";
 
 const clamp = x => Math.max(0, Math.min(1, x));

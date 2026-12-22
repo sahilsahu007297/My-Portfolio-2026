@@ -1,0 +1,346 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Project type** · HR management system (HRMS) and installable web app prototype"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Primary users** · Employees and HR administrators"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Scope** · Product strategy, workflow design, responsive UI, and interactive implementation"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Context** · India-oriented workforce workflows with English and Hindi assistance"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "TL;DR"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Teamio brings everyday employee actions and HR operations into one workspace. Employees can clock in, check their tasks, ask for support, track decisions, and discover growth opportunities. HR can triage requests, assign reviewers, manage onboarding, explore workforce capacity, and search demo talent records using consent and location filters."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The central feature is an accountable HR request flow. Every request gets an owner and a response deadline. Employees can see what happened, read the reason for a decision, escalate overdue work, and appeal a decline to an independent reviewer. The interactive prototype lets someone walk through the entire journey from both sides using shared browser-local demo data."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Product screenshot"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "*Employee My Day puts attendance and the optional check-in first, with common HR actions directly below.*"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "**Portfolio handoff** · Use `docs/assets/teamio-my-day.webp` as the case study hero image. The 2160 × 1536 WebP is a screenshot of the running desktop prototype in light mode. Preserve the full frame so the sidebar and quick actions remain visible."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "About Teamio"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Teamio is a people-first HR management workspace built around the everyday relationship between employees and HR. It starts with the work each person needs to do today. Employees get attendance, tasks, requests, and recognition in My Day. HR gets a queue organized around decisions and follow-up. Both sides can see the history of a request, giving employees a clear place to check progress and giving reviewers a record of their decisions."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The project extends that approach to employee growth, internal mobility, team planning, and talent sourcing. It gives employees ways to document the work behind their skills, express interest in internal projects, and control whether their talent profile appears in searches. India-day attendance and check-ins, English/Hindi leave drafting, INR planning estimates, and illustrative regional festival planning ground the prototype in a specific operating context."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project brief"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "An employee who submits a request needs to know who owns it, when to expect an answer, and what they can do if the deadline passes or the request is declined. HR needs to see what is waiting, which items need immediate attention, and what has already been decided. The brief was to make those two experiences part of one workflow while preserving a practical home for daily work, employee records, and growth."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The design question was **how can the same HR system help employees get things done and make the company's commitments visible?**"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The prototype had three priorities:"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "1. Make the most frequent employee actions easy to reach on desktop and phone."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "2. Make HR decisions traceable through assignment, deadlines, explanations, and appeals."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "3. Give users explicit choices over optional information such as check-ins and talent visibility."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Process and methodology"
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "1. Map work around the two personas"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The project pairs Employee My Day with HR Overview. My Day begins with attendance and an optional check-in, followed by tasks and requests. HR Overview brings older pending decisions, overdue reviews, onboarding, and policy work forward. Both dashboards link their summaries to the relevant working screen so a count can lead directly to an action."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "2. Define the workflow before building the screens"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The request flow was modeled around submission, review, decision, escalation, and appeal. The rules specify who can act, what gets written to history, and when balances need to be checked. For example, a pending leave request reserves days, a decline releases them, and an appeal that reverses the decline checks the current balance and overlapping leave again. A new request records the response policy in effect at submission so later policy changes keep existing deadlines stable."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "3. Use shared records to connect both sides"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Employee requests and the HR approval queue read from the same local workflow state. When HR records a decision, the employee sees the explanation in the request timeline and receives a link to it in the inbox. The same approach connects task completion to points, marketplace interest to HR selection, and onboarding templates to checklist follow-up. Preview personas make these handoffs easy to demonstrate in one session."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "4. Refine navigation and interaction across screen sizes"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The interface uses translucent cards, fine borders, a light and dark palette, and warm accent colors for prominent actions. The desktop layout provides space for queues, directory views, and side-by-side details. The phone experience uses a dedicated layout with bottom navigation, touch-sized controls, safe-area spacing, and sheets for focused tasks. Keyboard navigation, labelled forms, visible focus, and reduced-motion behavior are carried through key controls. Global feature search and dashboard shortcuts help users reach tools spread across the wider workspace."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading2",
+      "text": "5. Test transitions and edge cases"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The project uses seeded scenarios and automated tests to check what happens when permissions, deadlines, consent, or available balances change. Separate render and DOM interaction scripts cover UI behavior. This is a prototype development methodology based on repository evidence. The project records do not establish discovery interviews, moderated usability sessions, or measured business impact."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "The solution in action"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "An employee opens **My Day**, chooses a leave request, and confirms the dates. **Requests** shows the assigned reviewer, the exact response deadline in IST, and a timestamped history. The request also appears in **HR Approvals**, where HR can filter for pending, overdue, appealed, or resolved items."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The assigned reviewer records a decision and must explain it. If the deadline passes, the employee can escalate with context, and the handoff is recorded. If HR declines the request, the employee can submit one appeal. An independent reviewer receives the appeal with a new deadline. The employee sees the outcome in the original request history and in the in-app notification centre."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The default response commitment is 48 elapsed hours. HR can configure it for future requests and appeals. The inbox also links users to due tasks, appreciation, rewards, marketplace outcomes, and outstanding HR reviews, with read status tracked for each preview persona."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Feature coverage"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Area",
+          "What the prototype demonstrates"
+        ],
+        [
+          "**My Day and attendance**",
+          "Quick clock-in and clock-out, attendance totals, shifts, daily and overdue tasks, sample meetings, leave balances, request shortcuts, and a consent-based mood check-in limited to one per India day."
+        ],
+        [
+          "**Requests and approvals**",
+          "Leave, expense, general HR, flexible-shift, and remote-day requests. Assigned reviewers, response deadlines, overdue escalation, required explanations, timelines, and independent appeal review."
+        ],
+        [
+          "**Employee directory and profiles**",
+          "Add and edit persistent employee records, search and filter by team, location or work arrangement, browse card and grouped views, and open profiles with contact details, reporting connections, reminders, photos, history, and JSON export."
+        ],
+        [
+          "**Recognition and rewards**",
+          "Task-linked points, streaks, badges, team milestones, tagged peer appreciation, and reward requests. Pending redemptions reserve points and return them if declined."
+        ],
+        [
+          "**Skills and internal mobility**",
+          "A role-to-skill map, evidence-linked skill recency, a portable JSON work passport, HR-published gigs, employee expressions of interest, and recorded selection outcomes."
+        ],
+        [
+          "**Workforce and team planning**",
+          "Task-based workload views, editable capacity and headcount scenarios, seeded team-level health signals, coaching prompts, action tracking, opt-in life-event planning, illustrative festival reminders, and meeting-cost estimates in INR."
+        ],
+        [
+          "**Talent sourcing and consent**",
+          "Candidate search by skills, experience, availability, region, radius, or custom area on an offline coordinate map. Ranked match explanations, talent pools, scoped exports, and eligibility checks based on source status, consent, expiry, and withdrawal."
+        ],
+        [
+          "**Onboarding and HR controls**",
+          "Role-based onboarding templates, editable job descriptions, KRAs and offer drafts, completion checklists, structured handovers, peer feedback, policy settings, compliance review tasks, and local audit records."
+        ],
+        [
+          "**Team coordination**",
+          "Daily Sync for local meeting scheduling and follow-up, meeting notes and action items, a Huddle interface, and a path to open an external meeting link."
+        ],
+        [
+          "**Guided assistance**",
+          "Ask Teamio handles supported English/Hindi leave drafts and salary-policy questions. The separate Ask AI guide points users to Teamio features and can optionally match questions semantically on-device using MiniLM."
+        ],
+        [
+          "**Core HR and administration**",
+          "The classic workspace retains Team Pulse, attendance, leave, payroll, billing, settings, profile, and audit demonstration screens."
+        ],
+        [
+          "**Mobile and appearance**",
+          "A dedicated phone experience, persistent light/dark theme, reduced-motion support, and installable PWA build artifacts with an offline app shell after caching."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Privacy and user control"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Mood check-ins are explicitly opt-in, and private notes are excluded from HR dashboards, company reports, and audit events. Team health views use seeded aggregate signals and suppress reporting for small groups. These views illustrate how HR might identify topics for follow-up and track actions."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Talent profiles have a separate consent flow and a record of purpose, version, and expiry. Withdrawal removes the profile from future search results and exports. Search outputs omit raw coordinates and contact details. These controls demonstrate the intended user experience. The underlying demo records remain accessible in the browser that stores them."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Technical implementation"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Frontend** · React, TypeScript, Vite, Tailwind CSS, and custom styles. The app renders dedicated phone screens alongside the desktop workspace and shares data across both layouts."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Workflow rules** · JavaScript transition modules validate actions before persistence. Browser storage retains demo records, and storage events refresh supported views across tabs on the same origin."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Authentication** · Email and phone provide an on-screen code demonstration. The repository also includes a Google sign-in and server session path, with Vercel API routes and Upstash Redis support. Preview personas and browser-local HR records are separate from Google identity."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**Assistant** · A curated guide is available immediately. Optional MiniLM embeddings run in a background worker for on-device matching. The microphone interaction visualizes audio locally."
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "**PWA and backend foundation** · The build generates install assets and an offline shell. An unapplied PostgreSQL/PostGIS schema provides a starting point for moving talent search and consent records to a shared backend."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Outcome and current scope"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The result is a functional HRMS prototype that demonstrates complete workflows across employee and HR views. A portfolio walkthrough can show a request submitted, declined with an explanation, appealed, and resolved in the same session. It can also show how the interface handles a missed deadline or a talent profile whose consent has been withdrawn."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "The repository passed **43 automated tests** covering business rules and authentication, along with render and DOM interaction checks for the employee, HR, and phone experiences. Coverage includes leave balances, review deadlines, appeals, consent, rewards, notification routing, and bilingual drafts. Visual layout, physical-device behavior, and business outcomes remain unverified."
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Teamio uses browser-local workflow records and simulated personas. Payroll, external reward fulfilment, and formal compliance operations remain demonstrations or manual steps. Calendar and sourcing connectors are disconnected. The health rules are illustrative, and the project makes no claim about predicting individual resignations or validating the effectiveness of interventions."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "What a pilot would measure"
+    },
+    {
+      "type": "paragraph",
+      "style": "Normal",
+      "text": "Once the request flow is backed by authenticated roles, shared storage, scheduled notifications, and durable audit history, the first pilot could measure median response time, the share of requests answered within their commitment, and how often employees have to follow up for status. Testing whether an employee can identify the owner, understand a decision, and find the appeal path would show whether the interface makes accountability easier to use. These are proposed measures for evaluating the design."
+    },
+    {
+      "type": "paragraph",
+      "style": "Heading1",
+      "text": "Project references"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Project README](README.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Employee and HR workspace coverage](docs/WORKSPACE_COVERAGE.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Accountable HR service](docs/HR_SERVICE.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Dashboard and notification review](docs/DASHBOARD_REVIEW.md)"
+    },
+    {
+      "type": "paragraph",
+      "style": "ListParagraph",
+      "text": "[Feature and readiness audit](FEATURE_AUDIT.md)"
+    }
+  ]
+}
