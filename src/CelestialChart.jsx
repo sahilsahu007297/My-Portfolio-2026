@@ -34,7 +34,7 @@ export default function CelestialChart(){
         <polyline points={points.map(point=>point.join(",")).join(" ")} strokeDasharray="2 2" opacity=".75"/>
         {points.map(([x,y],j)=><path key={j} d="M-4 0H4M0-4V4M-2-2l4 4m0-4-4 4" transform={`translate(${x} ${y}) scale(${j===1?1.2:.7})`}/>)}
       </g>)}
-      <g transform="translate(-311 -220)">
+      <g transform="translate(0 -428) scale(1.25)">
         <circle r="14"/><circle r="18" opacity=".7"/>
         {Array.from({length:20},(_,i)=><path key={i} d={i%2===0?"M0-19Q-4-26 0-33Q1-25 3-20":"M0-19L0-26"} transform={`rotate(${i*18})`}/>)}
         <path d="M-8 -3q3 -2 6 0m4 0q3-2 6 0M0-2l-2 6h3m-5 3q4 3 8 0" strokeLinecap="round"/>

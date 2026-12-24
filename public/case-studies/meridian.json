@@ -27,11 +27,6 @@
     },
     {
       "type": "paragraph",
-      "style": "Normal",
-      "text": "**Portfolio handoff.** Use `meridian-income-studio-mobile.png` as the featured screen alongside the case study introduction. Preserve its 390 × 844 portrait aspect ratio and use the alt text above."
-    },
-    {
-      "type": "paragraph",
       "style": "Heading1",
       "text": "Project brief"
     },
@@ -54,10 +49,6 @@
         ],
         [
           "Project name",
-          "Meridian Fintech Mobile App"
-        ],
-        [
-          "Product name",
           "Aarthik"
         ],
         [

@@ -1,148 +1,180 @@
-﻿import {useEffect,useLayoutEffect,useRef,useState} from "react"
-import {Link} from "react-router"
-import {useProgress} from "./Flight"
-import "./project-showcase.css"
-import {whenNearby,warmImage} from "./useUpcomingMedia"
+﻿import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { useProgress } from "./Flight";
+import { projectAccent, projectModel } from "./projectModels";
+import { warmImage } from "./useUpcomingMedia";
+import "./project-showcase.css";
 
-const mobileProjects = {
-  "aangan-studio": {ratio: "430 / 1000"},
-  meridian: {ratio: "390 / 844"},
-  canact: {ratio: "240 / 488", screen: "/assets/projects/canact-screen.png"},
+const narrowScreens = {
+  "aangan-studio": true,
+  meridian: true,
+  canact: true,
+};
+const stepHeight = 63;
+const firstStop = .72;
+const stationGap = 580;
+const railSegment = "M-216 26L15 160 216 44";
+const railLink = "L246 26 279 44 320 8 343 16 364 -1";
+const clamp = value => Math.max(0, Math.min(1, value));
+const ease = value => {
+  const time = clamp(value);
+  return time * time * (3 - 2 * time);
+};
+
+function projectScreen({ item, images }) {
+  return item.slug === "canact" ? "/assets/projects/canact-screen.png" : images[0];
 }
 
-function projectBackdrop(work){
-  return work.item.slug==="aangan-studio"
-    ? "/assets/projects/courtyard.jpg"
-    : "/assets/projects/backdrops/"+work.item.slug+".jpg"
+function projectPath({ item }) {
+  return "/projects/" + item.slug;
 }
 
-function projectScreen(work){
-  return mobileProjects[work.item.slug]?.screen ?? work.images[0]
-}
+const Model = memo(function Model({ slug, index }) {
+  return <svg className="workline-model" style={{ "--index": index }} viewBox="-327 -310 654 486" aria-hidden="true">
+    <g dangerouslySetInnerHTML={{ __html: projectModel(slug) }} />
+  </svg>;
+});
 
-function projectPath(work){
-  return "/projects/"+work.item.slug
-}
+export default function ProjectShowcase({ projects }) {
+  const [active, select] = useState(0);
+  const [still, setStill] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [nearby, setNearby] = useState(false);
+  const pendingFocus = useRef(null);
+  const count = projects.length;
 
-function smooth(t){
-  const a=Math.max(0,Math.min(1,t))
-  return a*a*(3-2*a)
-}
+  const root = useProgress((element, progress, reduced) => {
+    const stage = element.firstElementChild;
+    const position = Math.max(0, Math.min(count - 1, progress * (count + .52) - firstStop));
+    const index = Math.floor(position);
+    const part = position - index;
+    const pan = ease((part - .6) / .4);
+    const camera = index + pan;
+    const entry = ease(1 - element.getBoundingClientRect().top / stage.offsetHeight);
+    stage.style.setProperty("--entry", entry);
+    stage.style.setProperty("--camera", camera);
+    stage.style.setProperty("--advance", Math.sin(pan * Math.PI));
+    stage.style.setProperty("--wash-shift", Math.sin(position * .7));
+    stage.style.setProperty("--station-progress", position);
+    stage.style.setProperty("--exploded", ease((part - .09) / .22) * (1 - ease((part - .43) / .19)));
+    stage.style.setProperty("--charge", ease((entry - .16) / .7));
+    stage.style.setProperty("--copy-in", ease((entry - .47) / .53));
+    select(reduced ? 0 : Math.round(camera));
+    setStill(reduced);
+  }, count);
 
-export default function ProjectShowcase({projects}){
-  const [active,select]=useState(0)
-  const [reduced,setReduced]=useState(false)
-  const [selected,setSelected]=useState(null)
-  const dialog=useRef(null)
-  const n=projects.length
-  const project=selected===null?null:projects[selected%n]
-  const backdrop=projects[active]
-  const [readyBackdrop,setReadyBackdrop]=useState("")
-  const [nearby,setNearby]=useState(false)
-  function preview(event,index){
-    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return
-    event.preventDefault()
-    setSelected(index)
-  }
-  useLayoutEffect(()=>{
-    if(selected!==null)dialog.current.showModal()
-  },[selected])
-  function close(){
-    dialog.current.close()
-    setSelected(null)
-  }
-  const root=useProgress((el,p,still)=>{
-    const scene=el.firstElementChild
-    setReduced(still)
-    const t=p*(n+2.35)
-    const raw=Math.min(n-1,Math.max(0,t-2))
-    const position=raw
-    const opening=smooth((t-.85)/.76)
-    scene.style.setProperty("--enter",smooth((t-1.22)/.78))
-    scene.style.setProperty("--intro",smooth((t-.16)/.62))
-    scene.style.setProperty("--label",smooth((t-1.66)/.34))
-    select(still?0:Math.round(position))
-    scene.style.setProperty("--fade",smooth((t-.15)/.51))
-    scene.style.setProperty("--opening",opening)
-    scene.style.setProperty("--title",smooth((t-.37)/.35)*(1-smooth((t-n-1.18)/.85)))
-    scene.style.setProperty("--position",position)
-    scene.style.setProperty("--show",smooth((t-1.22)/.4)*(1-smooth((t-n-1.18)/.85)))
-    scene.toggleAttribute("inert",!still&&(t<1.45||t>n+1.9))
-  },n)
-  useEffect(()=>whenNearby(root.current,()=>setNearby(true)),[root])
-  useEffect(()=>{
-    if(!nearby||reduced)return
-    let latest=true
-    const image=new Image()
-    image.src=projectBackdrop(projects[active])
-    image.decode().then(()=>{
-      if(latest)setReadyBackdrop(image.src)
-    },()=>{})
-    for(const index of [active-1,active+1,active+2]){
-      const next=projects[index]
-      if(next){
-        warmImage(projectBackdrop(next))
-        warmImage(projectScreen(next))
-      }
+  useEffect(() => {
+    if (still) return;
+    const element = root.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setNearby(true);
+    }, { rootMargin: "75% 0px" });
+    const stage = element.firstElementChild;
+    const visibility = new IntersectionObserver(([entry]) => stage.toggleAttribute("data-visible", entry.isIntersecting));
+    observer.observe(stage);
+    visibility.observe(stage);
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+    };
+  }, [root, still]);
+
+  useEffect(() => {
+    if (still || !nearby) return;
+    for (const index of [active - 1, active, active + 1]) {
+      if (projects[index]) warmImage(projectScreen(projects[index]));
     }
-    return ()=>{latest=false}
-  },[active,nearby,projects,reduced])
-  useLayoutEffect(()=>{
-    const scene=root.current.firstElementChild
-    function horizontalWheel(event){
-      if(reduced||scene.hasAttribute("inert")||event.ctrlKey||Math.abs(event.deltaX)<=Math.abs(event.deltaY))return
-      event.preventDefault()
-      const unit=event.deltaMode===1?16:event.deltaMode===2?innerHeight:1
-      window.scrollBy({top:event.deltaX*unit,behavior:"instant"})
+  }, [active, nearby, projects, still]);
+
+  useEffect(() => {
+    if (still) return;
+    const stage = root.current.firstElementChild;
+    function panWithTrackpad(event) {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+      window.scrollBy({ top: event.deltaX * unit, behavior: "instant" });
     }
-    scene.addEventListener("wheel",horizontalWheel,{passive:false})
-    return ()=>scene.removeEventListener("wheel",horizontalWheel)
-  },[reduced])
-  function jump(i,focusCard=false){
-    root.current.querySelectorAll(".stack-stop")[i]?.scrollIntoView({behavior:focusCard?"instant":"smooth",block:"start",inline:"nearest"})
-    if(focusCard)root.current.querySelectorAll(".orbit-card")[i]?.focus({preventScroll:true})
+    stage.addEventListener("wheel", panWithTrackpad, { passive: false });
+    return () => stage.removeEventListener("wheel", panWithTrackpad);
+  }, [root, still]);
+
+  useLayoutEffect(() => {
+    if (pendingFocus.current !== active) return;
+    pendingFocus.current = null;
+    root.current.querySelectorAll(".workline-screen")[active]?.focus({ preventScroll: true });
+  }, [active, root]);
+
+  function jump(index, focus = false) {
+    if (focus && index !== active) pendingFocus.current = index;
+    root.current.querySelectorAll(".workline-stop")[index]?.scrollIntoView({
+      behavior: focus ? "instant" : "smooth",
+      block: "start",
+    });
   }
-  return <section ref={root} id="more-projects" aria-label="More projects I’ve worked on" style={{"--n":n}}>
-    <div className="orbit-stage">
-      <h2 className="reel-title" aria-label="Projects I’ve worked on"><span className="reel-prefix"><small>More</small>Pr</span><span className="reel-o" aria-hidden="true">O</span><span className="reel-suffix">jects <small>I’ve worked on</small></span></h2>
-      <div className="orbit-panel" style={backdrop.colors} onKeyDown={event=>{
-        if(reduced||!["ArrowLeft","ArrowRight"].includes(event.key))return
-        event.preventDefault()
-        jump(Math.max(0,Math.min(n-1,active+(event.key==="ArrowRight"?1:-1))),true)
-      }}>
-        {readyBackdrop&&<img className="orbit-bg" src={readyBackdrop} alt="" decoding="async"/>}
-        <div className="orbit-depth">
-          {projects.map(({item,images},i)=>{
-            const mobile=mobileProjects[item.slug]
-            const src=mobile?.screen ?? images[0]
-            return <Link key={i} className="orbit-card" onClick={event=>preview(event,i)} style={{...projects[i].colors,"--index":i}} aria-current={i===active?"true":undefined} aria-label={item.title} to={projectPath(projects[i])}
-              tabIndex={reduced||i===active?0:-1}>
-              <div className={mobile?"orbit-screen orbit-phone":"orbit-screen orbit-desktop"} style={mobile?{"--screen-ratio":mobile.ratio}:undefined}>
-                <img src={src} alt="" loading="lazy" decoding="async"/>
-              </div>
-              <span>{item.title}</span>
-              {reduced&&<small className="orbit-card-note">{projects[i].note}</small>}
-            </Link>
-          })}
+
+  function navigateWithArrows(event) {
+    if (still || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    jump(Math.max(0, Math.min(count - 1, active + (event.key === "ArrowRight" ? 1 : -1))), true);
+  }
+
+  return <section id="more-projects" aria-labelledby="workline-title" ref={root}
+    style={{ "--travel": (count + .52) * stepHeight + "svh" }}>
+    <div className="workline-stage" style={{ "--accent": projectAccent(projects[active].item.slug) }} onKeyDown={navigateWithArrows}>
+      <div className="workline-field" aria-hidden="true" />
+      <div className="workline-scene" aria-hidden="true">
+        <div className="workline-floor" />
+        <svg className="workline-rail" viewBox="-327 -310 654 486" aria-hidden="true">
+          {projects.map(({ item }, index) => <g key={item.slug} transform={`translate(${index * stationGap} 0)`}
+            style={{ "--index": index, "--rail-accent": projectAccent(item.slug) }}>
+            <g className="workline-rail-station">
+              <path className="workline-rail-base" d={railSegment + (index < count - 1 ? railLink : "")} />
+              <path className="workline-rail-trace" pathLength="1" d={railSegment} />
+              <path className="workline-rail-growth" pathLength="1" d={railSegment + (index < count - 1 ? railLink : "")} />
+              <path className="workline-rail-signal" pathLength="1" d={railSegment + (index < count - 1 ? railLink : "")} />
+            </g>
+          </g>)}
+        </svg>
+        <div className="workline-models">
+          {!still && nearby && projects.map(({ item }, index) => Math.abs(index - active) <= 1 &&
+            <Model key={item.slug} slug={item.slug} index={index} />)}
         </div>
-        <Link className="orbit-name" onClick={event=>preview(event,active)} to={projectPath(projects[active])}>
-          <span style={{color:["#f2fa4a","#ffb3a6","#91edfa","#c9c2ff"][active%4]}}>{projects[active].item.title}</span></Link>
-        <p className="orbit-description" aria-live="polite">{backdrop.note}</p>
+      </div>
+      <h2 id="workline-title">Projects I’ve worked on</h2>
+      <div className="workline-cards">
+        {projects.map((work, index) => {
+          const current = index === active;
+          const { item } = work;
+          return <article key={item.slug} id={still ? item.id : undefined}
+            className="workline-card" data-active={current} data-long={item.title.length > 10}
+            inert={!still && !current} aria-hidden={!still && !current}
+            style={{ "--index": index, "--card-accent": projectAccent(item.slug) }}>
+            <div className="workline-copy">
+              <h3>{item.title}</h3>
+              <div>
+                <p className="workline-category">{work.type}</p>
+                <p className="workline-note">{work.note}</p>
+              </div>
+            </div>
+            <Link className="workline-screen" data-device={narrowScreens[item.slug] ? "phone" : "desktop"}
+              aria-label={"View whole case study: " + item.title} to={projectPath(work)}>
+              <div className="workline-display">
+                <img src={projectScreen(work)} alt={work.study?.imageAlt ?? item.title + " interface"}
+                  decoding="async" loading="lazy" />
+              </div>
+              <span className="workline-preview">View whole case study <span aria-hidden="true">↗</span></span>
+            </Link>
+            <a className="workline-visit" href={item.url} target="_blank" rel="noreferrer"
+              aria-label={"Visit " + item.title + " project"}>
+              Visit project <span aria-hidden="true">↗</span>
+            </a>
+          </article>;
+        })}
       </div>
     </div>
-    <dialog ref={dialog} className="project-peek" aria-labelledby="peek-title"
-      onCancel={event=>{event.preventDefault();close()}}>
-      {project&&<>
-        <button className="peek-back" onClick={close}>← Back</button>
-        <img src={project.images[0]} alt={project.item.title+" interface"} style={{viewTransitionName:"showcase-"+project.item.slug}}/>
-        <div style={project.colors}>
-          <small>{project.type}</small>
-          <h3 id="peek-title">{project.item.title}</h3>
-          <p>{project.note}</p>
-          <Link to={projectPath(project)} viewTransition>See more <span>↗</span></Link>
-        </div>
-      </>}
-    </dialog>
-    {projects.map(({item},i)=><div className="stack-stop" key={item.slug} id={item.id} style={{top:(i+2)*52+"svh"}}/>)}
-  </section>
+    {!still && projects.map(({ item }, index) => <div className="workline-stop" key={item.slug}
+      id={item.id} style={{ top: (index + firstStop) * stepHeight + "svh" }} />)}
+  </section>;
 }

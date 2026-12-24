@@ -47,8 +47,8 @@ html[data-theme=dark]{
 [data-theme=dark] .gallery-heading>p,[data-theme=dark] .bay-labels{color:var(--ink)}
 [data-theme=dark] .study-collection{background:#101519;color:var(--ink)}
 [data-theme=dark] .artwork-collection{background:#0a0f13}
-[data-theme=dark] :is(.study-index li,.reader-byline,.reader-table,.reader-text h2,.reader-end,.reader-table td,.reader-table th,.reader-contents summary,.reader-top){border-color:var(--edge)}
-[data-theme=dark] :is(.study-category,.study-action,.collection-heading p,.reader-deck,.reader-contents li,.reader-note,.reader-nav>span){color:var(--muted)}
+[data-theme=dark] :is(.study-index li,.reader-byline,.reader-table,.reader-text h2,.reader-end,.reader-table td,.reader-table th){border-color:var(--edge)}
+[data-theme=dark] :is(.study-category,.study-action,.collection-heading p,.reader-deck,.reader-note,.reader-nav>span){color:var(--muted)}
 [data-theme=dark] .study-index-link:hover h3,[data-theme=dark] .reader-note strong{color:var(--ice)}
 [data-theme=dark] .study-action strong{color:var(--ink)}
 [data-theme=dark] .artwork-preview img{background:var(--panel)}

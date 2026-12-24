@@ -32,99 +32,136 @@ try {
     for(const inset of [box.x,box.y,width-box.x-box.width])assert.ok(Math.abs(inset-gutter)<.1);
     assert.ok(Math.abs(box.y+box.height+gutter-height)<.1);
     await expect(frame.locator(".skyline img")).toHaveCSS("object-fit","cover");
-    await expect(frame.locator(".toggle")).toHaveAttribute("aria-expanded","false");
-    const nav = await frame.locator(".mast > .mast-row").boundingBox();
-    const heading = await frame.locator("h1").boundingBox();
+    const aircraft = frame.locator(".hero-aircraft img");
+    await expect.poll(() => aircraft.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    const nav = await view.getByRole("navigation", { name: "Portfolio navigation" }).boundingBox();
+    const heading = await frame.locator(".vista-title").boundingBox();
     const copy = await frame.locator(".vista-copy").boundingBox();
     assert.ok(heading.y + heading.height < copy.y);
-    assert.ok(copy.y + copy.height < nav.y);
+    assert.ok(nav.y >= box.y && nav.y + nav.height <= heading.y);
     assert.ok(Math.abs(nav.x + nav.width / 2 - width / 2) < 1);
-    assert.ok(height - nav.y - nav.height <= 32);
+    assert.ok(nav.y - box.y <= 24);
   }
   await checkHero(page);
-  await page.locator(".toggle").click();
-  const menu = page.getByRole("dialog", { name: "Portfolio menu" });
-  await expect(menu).toBeVisible();
-  assert.deepEqual(await menu.boundingBox(), { x: 0, y: 0, ...page.viewportSize() });
-  await expect(menu.getByRole("link")).toHaveCount(7);
-  await expect(menu.locator("a[download]")).toBeInViewport();
-  await expect(menu.getByRole("button", { name: "Close menu" })).toBeFocused();
-  const workPreview = menu.getByRole("link", { name: "Work", exact: true });
-  await workPreview.hover();
-  await expect(workPreview.locator(".menu-preview")).toHaveCSS("clip-path", "inset(0px)");
-  await page.keyboard.press("Escape");
-  await expect(menu).toBeHidden();
-  await expect(page.locator(".toggle")).toHaveAttribute("aria-expanded","false");
-  await expect(page.locator(".toggle")).toBeFocused();
+  const nav = page.getByRole("navigation", { name: "Portfolio navigation" });
+  const expanded = await nav.boundingBox();
+  await expect(nav.getByRole("link")).toHaveCount(8);
+  await expect(nav.locator("a[download]")).toBeInViewport();
+  await page.evaluate(() => scrollTo({top:220,behavior:"instant"}));
+  await expect(nav.getByRole("link")).toHaveCount(2);
+  await expect(nav.getByRole("link", { name: "Contact me" })).toBeInViewport();
+  await expect.poll(async () => (await nav.boundingBox()).width).toBeLessThan(expanded.width / 2);
+  assert.equal((await nav.boundingBox()).y, expanded.y);
+  await page.evaluate(() => scrollTo({top:160,behavior:"instant"}));
+  await expect(nav.getByRole("link", { name: "Work", exact: true })).toBeInViewport();
+  await nav.getByRole("link", { name: "Contact me" }).click();
+  await expect(page.locator("#contact")).toBeInViewport({ratio:.97});
+  await nav.getByRole("link", { name: "Sahil Sahu" }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.locator(".vista-copy")).toBeInViewport();
   await expect(page.locator("#case-studies")).toHaveCount(0);
   await page.locator(".vista-copy a").click();
-  await expect(page.locator("#work-statement h3")).toBeInViewport();
-  const phone = page.locator(".du-scene figure[data-ready] img");
+  await expect(page.getByRole("heading", { name: "Selected work", exact: true })).toBeInViewport();
+  const dearScene = page.locator(".du-scene");
+  await expect(dearScene.locator(".du-circle")).toHaveCSS("opacity", "0");
+  await expect(dearScene.locator(".du-phone")).toHaveCSS("opacity", "0");
+  const phone = dearScene.locator(".du-phone img");
   await expect.poll(() => phone.evaluate(image => {
     const box = image.getBoundingClientRect();
     return Math.abs(box.width / box.height - 780 / 1688);
   })).toBeLessThan(.002);
+  await page.locator(".du-sequence").evaluate(section => {
+    window.scrollBy({ top: section.getBoundingClientRect().top + innerHeight * .49, behavior: "instant" });
+  });
+  await expect(dearScene.locator(".du-circle")).toBeInViewport({ ratio: .99 });
+  await expect(dearScene.locator(".du-phone")).toBeInViewport({ ratio: .99 });
   await expect(page.locator("#dearuniverse .universe-stats")).toContainText("1 lakh+");
   await expect(page.locator("#dearuniverse a")).toHaveAttribute("href","https://dearuniverse.co/");
   await expect(page.locator("#featured-teamio")).toHaveCount(1);
-  const cards=page.locator(".orbit-card:not([aria-hidden=true])");
+  const cards=page.locator(".workline-screen");
   await expect(cards).toHaveCount(13);
-  const showcase=page.getByRole("region", { name: "More projects I’ve worked on" });
+  const showcase=page.getByRole("region", { name: "Projects I’ve worked on", exact: true });
   await expect(showcase.getByRole("heading", { level: 2 })).toHaveCount(1);
-  const stops=page.locator(".stack-stop");
+  const stops=page.locator(".workline-stop");
   await stops.first().evaluate(el=>el.scrollIntoView({behavior:"instant"}));
-  await expect(cards.first()).toHaveCSS("opacity","1");
   await expect(cards.first()).toBeInViewport({ratio:.99});
-  await expect.poll(async()=>{const box=await cards.first().boundingBox();return Math.abs(box.y+box.height/2-page.viewportSize().height/2)}).toBeLessThan(1);
-  await expect(cards.first()).toHaveAttribute("aria-label","DTPS");
-  await expect(showcase.locator(".orbit-nav")).toHaveCount(0);
+  await expect(cards.first()).toHaveAttribute("aria-label","View whole case study: DTPS");
+  await expect(showcase.locator(".workline-model")).not.toHaveCount(0);
+  await expect(showcase.getByRole("navigation",{name:"Jump to project"})).toHaveCount(0);
+  await expect(showcase.getByRole("link",{name:"Visit DTPS project"})).toHaveAttribute("href","https://dtps.tech/");
   await cards.first().press("ArrowRight");
-  await expect(cards.nth(1)).toHaveAttribute("aria-current","true");
-  await expect(showcase.locator(".orbit-description")).toContainText("A furniture store");
+  await expect(cards.nth(1)).toBeFocused();
+  await expect(cards.nth(1).locator("..")).toHaveAttribute("data-active","true");
+  await expect(cards.nth(1).locator("..").locator(".workline-note")).toContainText("A furniture store");
 
   await expect(page).toHaveURL(/#featured$/);
   for(const index of [0,1,2,3,4,3,4]){
     await stops.nth(index).evaluate(el=>el.scrollIntoView({behavior:"instant"}));
-    await expect(cards.nth(index)).toHaveAttribute("aria-current","true");
+    await expect(cards.nth(index).locator("..")).toHaveAttribute("data-active","true");
     await expect(cards.nth(index)).toBeInViewport();
     await expect.poll(()=>cards.nth(index).locator("img").evaluate(async img=>{img.loading="eager";await img.decode();return img.naturalWidth})).toBeGreaterThan(0);
 
   }
   await stops.last().evaluate(el=>el.scrollIntoView({behavior:"instant"}));
-  await expect(cards.last()).toHaveAttribute("aria-current","true");
+  await expect(cards.last().locator("..")).toHaveAttribute("data-active","true");
   await cards.last().click();
-  const peek=page.locator(".project-peek");
-  await expect(peek.getByRole("heading")).toHaveText("Algae Tree");
-  await peek.getByRole("button",{name:/Back/}).click();
-  await expect(peek).toBeHidden();
-  await cards.last().click();
-  await peek.getByRole("link",{name:/See more/}).click();
   await expect(page.locator(".feature h1")).toBeVisible();
   await page.locator(".feature nav a").first().click();
   await expect(cards.last()).toBeInViewport();
+  await stops.nth(1).evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+  await expect(cards.nth(1).locator("..")).toHaveAttribute("data-active","true");
+  await page.evaluate(() => {
+    window.__routeFrames = [];
+    function sample() {
+      window.__routeFrames.push({ path: location.pathname, scrollY });
+      if (window.__routeFrames.length < 240) requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  });
+  await cards.nth(1).click();
+  await expect(page.locator(".feature .reader-text h2").first()).toBeVisible();
+  await expect(page).toHaveURL(/\/projects\/aangan-studio$/);
+  await page.waitForTimeout(50);
+  const staleScrollFrames = await page.evaluate(() =>
+    window.__routeFrames.filter(frame => frame.path === "/projects/aangan-studio" && frame.scrollY !== 0)
+  );
+  assert.deepEqual(staleScrollFrames, []);
+  await expect(page.locator(".vista")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator(".reader-contents")).toHaveCount(0);
+  const projectStudy = page.locator(".feature .reader-text");
+  await expect(projectStudy).toHaveCSS("text-align", "left");
+  await expect(projectStudy).toHaveCSS("max-width", "850px");
+  await expect(projectStudy.locator("h2").first()).toHaveCSS("color", "rgb(161, 119, 87)");
+  await expect(projectStudy.locator("h3").first()).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileStudy = await projectStudy.boundingBox();
+  assert.ok(mobileStudy.x >= 0 && mobileStudy.x + mobileStudy.width <= 390);
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/#workflow");
-  await expect(page.locator("#run")).toHaveCount(0);
   const workflow = page.locator("#workflow");
-  await expect(workflow.locator("#track")).toHaveCount(0);
-  await expect.poll(() => workflow.evaluate(el => el.style.getPropertyValue("--factory-dark"))).toBe("0");
   await expect(workflow.getByRole("heading", { name: "Observe" })).toBeInViewport();
-  await page.mouse.wheel(0, await workflow.evaluate(el => (el.offsetHeight - innerHeight) * .19));
-  await expect(workflow.getByRole("heading", { name: "Frame" })).toBeVisible();
-  const seekRelease = progress => workflow.evaluate((el, fraction) => {
-    const release = (12.5 + 4 * fraction) / 16.5;
-    window.scrollTo({ top: scrollY + el.getBoundingClientRect().top + (el.offsetHeight - innerHeight) * release, behavior: "instant" });
-  }, progress);
-  await seekRelease(.68);
-  await expect(workflow.locator(".factory-jet")).toBeVisible();
-  await expect.poll(() => workflow.locator(".jet-smoke-puff").evaluateAll(puffs =>
-    Math.max(...puffs.map(puff => Number(puff.style.opacity)))
-  )).toBeGreaterThan(.25);
-  await seekRelease(.99);
-  await expect(workflow.locator(".factory-jet")).toBeHidden();
-  await expect.poll(() => workflow.locator("svg > g").first().evaluate(world =>
-    Number(getComputedStyle(world).opacity)
-  )).toBe(0);
+  const camera = workflow.locator(".workflow-render");
+  await expect(camera).toHaveAttribute("style", /scale[(]0[.]50*[)]/);
+  await page.mouse.move(720, 450);
+  await page.mouse.wheel(0, 2);
+  const seekWorkflow = chapter => workflow.evaluate((el, progress) => {
+    const distance = el.offsetHeight - el.firstElementChild.offsetHeight;
+    window.scrollTo({ top: scrollY + el.getBoundingClientRect().top + distance * progress / 6, behavior: "instant" });
+  }, chapter);
+  await seekWorkflow(1.32);
+  await expect(workflow.getByRole("heading", { name: "Frame" })).toBeInViewport();
+  await expect(camera).toHaveAttribute("style", /rotate[(]2(?:[.]0+)?deg[)]/);
+  await seekWorkflow(3.18);
+  await expect(workflow.getByRole("heading", { name: "Prototype" })).toBeVisible();
+  await expect(camera).toHaveAttribute("style", /rotate[(]-/);
+  await seekWorkflow(3.47);
+  await expect(camera).toHaveAttribute("style", /rotate[(]1[.]80*deg[)]/);
+  await seekWorkflow(5.76);
+  await expect(workflow.getByRole("heading", { name: "Release" })).toBeVisible();
+  await expect(workflow.locator('[data-part=cutaway]')).toBeVisible();
+  await seekWorkflow(.29);
+  await expect(workflow.getByRole("heading", { name: "Observe" })).toBeVisible();
   await page.goto(base + "/#services");
   const services = page.locator(".ascent");
   await expect(services.getByRole("heading", { name: "Design has many flight paths." })).toBeInViewport();
@@ -135,6 +172,8 @@ try {
   await expect(services.locator(".jet")).toHaveCount(12);
   await expect(services.locator(".globe")).toBeInViewport();
   await expect(services.getByText("Project management")).toHaveCSS("opacity","1");
+  await expect(services.locator(".skill-label").last()).toHaveCSS("opacity","1");
+  await expect(page.locator(".ascent + .takeoff")).not.toBeInViewport();
   await page.goto(base + "/#contact");
   const footer = page.locator("#contact");
   await expect(footer.locator(":scope > .footer-card .footer-name")).toHaveText("Sahil Sahu");
@@ -151,12 +190,14 @@ try {
     await page.goto(base+"/case-studies/"+study.id);
     await expect(page.locator(".reader-cover h1")).toHaveText(study.title);
     await expect(page.locator(".reader-text h2").first()).toBeVisible();
+    await expect(page.locator(".reader-contents")).toHaveCount(0);
     await expect.poll(()=>page.locator(".reader-project-screen img").evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
   }
   const studyUrls=studies.map(study=>base+"/case-studies/"+study.id);
   for (const url of studyUrls) {
     await page.goto(url);
     await expect(page.locator(".reader-text h2").first()).toBeVisible();
+    await expect(page.locator(".reader-contents")).toHaveCount(0);
     const pdf = await page.locator(".reader-download").getAttribute("href");
     const [download] = await Promise.all([page.waitForEvent("download"), page.locator(".reader-download").click()]);
     assert.ok(download.suggestedFilename().endsWith(".pdf"));
@@ -197,10 +238,16 @@ try {
   await mobile.goto(base);
   await checkHero(mobile);
   await expect(mobile.locator(".folio > canvas")).toHaveCount(0);
-  await mobile.locator(".toggle").click();
-  await mobile.getByRole("dialog", { name: "Portfolio menu" }).getByRole("link", { name: "Process" }).click();
+  const disclosure = mobile.getByRole("button", { name: "Menu", exact: true });
+  await disclosure.click();
+  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
+  await mobile.keyboard.press("Escape");
+  await expect(disclosure).toBeFocused();
+  await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+  await disclosure.click();
+  await mobile.locator("#hero-nav-menu").getByRole("link", { name: "Process" }).click();
   const mobileWorkflow = mobile.locator("#workflow");
-  await mobileWorkflow.evaluate(el => window.scrollBy(0, el.offsetHeight - innerHeight));
+  await mobileWorkflow.getByRole("button", { name: "Release" }).click();
   const release = mobileWorkflow.getByRole("heading", { name: "Release" });
   await expect(release).toBeInViewport();
   await expect(release.locator("+ p")).toBeInViewport({ ratio: 1 });
@@ -212,8 +259,8 @@ try {
   await expect(mobileServices.getByRole("heading", { level: 2 })).toBeInViewport();
   await expect(mobileServices.getByText("Feature prioritization", { exact: true })).toBeVisible();
   await mobile.goto(base + "/#featured-talio");
-  await mobile.locator(".orbit-card:not([aria-hidden=true])[href='/projects/talio']").click();
-  await mobile.locator(".project-peek a").click();
+  await mobile.locator(".workline-screen[href='/projects/talio']").click();
+  await expect(mobile.locator(".feature h1")).toHaveText("Keeping team decisions close to the work.");
   await expect(mobile.locator(".feature")).toBeVisible();
   const touchPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await touchPage.goto(base+"/projects");

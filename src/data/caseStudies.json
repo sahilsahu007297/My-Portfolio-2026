@@ -32,7 +32,7 @@
     "color": "#ccc5de",
     "source": "aarthik case study",
     "app": "https://aarthik-fintech-app.vercel.app/",
-    "note": "The supplied study originally used the working name Meridian. The original research and design account is followed by a review of the current Aarthik demo. Its visible navigation and sample-data flows have evolved from the design specification; bank connectivity, money movement and paid usage are not established by the demo.",
+    "note": "The original research and design account is followed by a review of the current Aarthik demo. Its visible navigation and sample-data flows have evolved from the design specification; bank connectivity, money movement and paid usage are not established by the demo.",
     "overview": "A clearer answer to “What can I afford today?” for people with irregular income.",
     "minutes": 17,
     "blocks": 136

@@ -1,0 +1,100 @@
+#workflow{
+ position:relative;height:575svh;color:#262624;background:#fbfbfa;
+}
+.workflow-stage{
+ position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;
+}
+.workflow-heading,.workflow-controls{
+ position:absolute;z-index:2;inset-inline:clamp(20px,5vw,96px);
+}
+.workflow-heading{top:max(87px,12svh);pointer-events:none}
+.folio .workflow-label{
+ display:flex;align-items:center;gap:.7em;margin-bottom:1.25svh;
+ font:600 11px/1.15 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;
+}
+.workflow-label::before{content:"";width:6px;height:6px;border-radius:50%;background:#ba4527}
+.workflow-caption{display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.workflow-caption h2{
+ font:700 min(9vw,11svh)/.9 Body,Arial,sans-serif;letter-spacing:-.07em;
+}
+.folio .workflow-caption p{
+ max-width:25ch;font:400 clamp(16px,1.65vw,28px)/1.21 Body,Arial,sans-serif;letter-spacing:-.025em;text-wrap:pretty;
+}
+.workflow-stage::after,.workflow-stage::before{
+ content:"";position:absolute;z-index:1;inset-inline:0;pointer-events:none;
+}
+.workflow-stage::before{top:0;height:23%;background:linear-gradient(#fbfbfa 36%,#fbfbfa00)}
+.workflow-stage::after{bottom:0;height:13%;background:linear-gradient(#fbfbfa00,#fbfbfa 80%)}
+.workflow-machine,.workflow-pointers{position:absolute;inset:0;pointer-events:none}
+.workflow-drawing{
+ position:absolute;left:50%;top:55%;width:min(max(101vw,151svh),163svh);aspect-ratio:1440/800;overflow:visible;
+ transform:translate(-50%,-50%);
+}
+.workflow-render{
+ position:absolute;inset:-50% auto auto -50%;display:block;width:200%;height:200%;
+ overflow:visible;transform:scale(.5);transform-origin:50% 50%;
+}
+.workflow-machine[data-camera-moving] .workflow-render{will-change:transform}
+.workflow-machine.workflow-closeup{
+ mask-image:linear-gradient(transparent calc(var(--safe-top) - 36px),#000 var(--safe-top),#000 var(--safe-bottom),transparent calc(var(--safe-bottom) + 26px));
+}
+.workflow-machine:is([data-subject=rocket],[data-subject=release]) [data-part=aircraft]{opacity:.12}
+.workflow-machine[data-subject=plane] [data-part=vehicle]{opacity:.21}
+.workflow-machine[data-subject=release] :is(.belt,[data-part=bay5]){opacity:.24}
+.workflow-closeup .arm{opacity:.23}
+.workflow-drawing .belt{opacity:.48}
+.workflow-drawing [data-part]{transform-box:view-box;transform-origin:0 0}
+.workflow-drawing [data-part=load] .wf-iso-edge{stroke:#575755}
+.workflow-drawing .wf-iso-line{stroke-width:.78;animation:none}
+.workflow-drawing .wf-iso-dots circle[data-pulse]{animation:none}
+.workflow-drawing .spin{transform-origin:0 0;transform:rotate(var(--mechanical-turn,0deg))}
+.workflow-drawing .wind{stroke-dasharray:72 28}
+.workflow-drawing :is(.laser,.burn){opacity:.65}
+.workflow-drawing .brass{--anatomy-top:#ead399;--anatomy-shade-0:#ab8756;--anatomy-shade-1:#bda06c;--anatomy-shade-2:#cfb078;--anatomy-shade-3:#dfc695}
+.workflow-drawing .steel{--anatomy-top:#9fb2ba;--anatomy-shade-0:#364c60;--anatomy-shade-1:#465b70;--anatomy-shade-2:#576f81;--anatomy-shade-3:#73889b}
+.workflow-pointers{z-index:2}
+.workflow-pointers svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.workflow-pointers line{stroke:#b94125;stroke-width:1}
+.workflow-pointers circle{fill:#b94125;stroke:#fbfbfa;stroke-width:1.5}
+.workflow-pointers span{
+ position:absolute;top:0;left:0;max-width:min(23vw,190px);padding:6px 9px;
+ background:#fbfbfaef;color:#292827;border-bottom:1px solid #b94125;
+ font:500 clamp(12px,1.05vw,16px)/1.24 Body,Arial,sans-serif;
+}
+.workflow-pointers span:empty{display:none}
+.workflow-controls{
+ bottom:3.4%;display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.workflow-controls nav{display:flex;flex-wrap:wrap;gap:clamp(2px,1vw,16px)}
+.folio .workflow-controls button{
+ display:inline-grid;place-items:center;min-height:38px;padding:4px 8px;border-radius:4px;
+ font:600 11px/1.25 Body,Arial,sans-serif;color:#53534e;white-space:nowrap;
+}
+.folio .workflow-controls button[aria-current=step]{color:#922d18;background:#f4e9e2}
+.workflow-controls button:hover{background:#efefeb}
+.workflow-controls button:focus-visible{outline:2px solid #aa4227;outline-offset:2px}
+.folio .workflow-controls .workflow-next{color:#252523;font-weight:700}
+@media(max-aspect-ratio:13/10){.workflow-drawing{width:116vw}}
+@media(max-width:650px){
+ .workflow-heading{top:max(87px,12svh)}
+ .workflow-caption{display:block}
+ .workflow-caption h2{font-size:min(15vw,10svh);margin-bottom:9px}
+ .folio .workflow-caption p{max-width:27ch;font-size:clamp(15px,4.15vw,20px)}
+ .workflow-drawing{top:55%;width:132vw}
+ .workflow-controls{inset-inline:14px;gap:4px}
+ .workflow-controls nav{flex-wrap:nowrap}
+ .folio .workflow-controls nav button{width:32px;min-height:38px;padding:0}
+ .workflow-controls nav button span{font-size:0}
+ .workflow-controls nav button::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;grid-area:1/1}
+ .workflow-controls nav button span{grid-area:1/1}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .workflow-heading{top:81px}
+ .workflow-caption h2{font-size:11svh}
+ .folio .workflow-caption p{font-size:13px}
+ .workflow-controls{bottom:1%}
+}
+@media(prefers-reduced-motion:reduce){
+ #workflow{height:auto}
+ .workflow-stage{position:relative}
+}

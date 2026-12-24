@@ -1,0 +1,66 @@
+/* Light palette and SVG rendering from the supplied Workflow Anatomy artwork. */
+.workflow-drawing{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.wf-iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.wf-iso-svg path, .wf-iso-svg circle{vector-effect:non-scaling-stroke}
+.wf-iso-fill{fill:var(--anatomy-paper);stroke:none}
+.wf-iso-solid[data-lit]>.wf-iso-fill{fill:var(--anatomy-face)}
+.wf-iso-shade, .wf-iso-top{stroke:none}
+.wf-iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.wf-iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.wf-iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.wf-iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.wf-iso-top{fill:var(--anatomy-top)}
+.wf-iso-solid[data-lit]>.wf-iso-top{fill:var(--anatomy-lit-top)}
+.wf-iso-solid[data-lit]>.wf-iso-shade{fill:var(--anatomy-lit-shade)}
+.wf-iso-solid[data-seamless]>.wf-iso-shade, .wf-iso-solid[data-seamless]>.wf-iso-top{stroke-width:.4;stroke-linejoin:round}
+.wf-iso-solid[data-seamless]>.wf-iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.wf-iso-solid[data-seamless]>.wf-iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.wf-iso-solid[data-seamless]>.wf-iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.wf-iso-solid[data-seamless]>.wf-iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.wf-iso-solid[data-seamless]>.wf-iso-top{stroke:var(--anatomy-top)}
+.wf-iso-solid[data-seamless][data-lit]>.wf-iso-top{stroke:var(--anatomy-lit-top)}
+.wf-iso-solid[data-seamless][data-lit]>.wf-iso-shade{stroke:var(--anatomy-lit-shade)}
+.wf-iso-solid[data-lit]>.wf-iso-edge{stroke:var(--anatomy-lit)}
+.wf-iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.wf-iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.wf-iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.wf-iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.wf-iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.wf-iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.wf-iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.wf-iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.wf-iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.wf-iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.wf-iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.wf-iso-line[data-dashed]{stroke-dasharray:3 3}
+.wf-iso-line[data-flow]{stroke-dasharray:2 6}
+.wf-iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.wf-iso-wire[data-tone="hi"] .wf-iso-wire-end{stroke:var(--anatomy-hi)}
+.wf-iso-wire[data-tone="mid"] .wf-iso-wire-end{stroke:var(--anatomy-mid)}
+.wf-iso-wire[data-tone="faint"] .wf-iso-wire-end{stroke:var(--anatomy-faint)}
+.wf-iso-wire[data-tone="lit"] .wf-iso-wire-end{stroke:var(--anatomy-lit)}
+.wf-iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.wf-iso-dots[data-tone="hi"] circle{opacity:.85}
+.wf-iso-dots[data-tone="mid"] circle{opacity:.45}
+.wf-iso-dots[data-tone="lo"] circle{opacity:.22}
+.wf-iso-dots[data-tone="faint"] circle{opacity:.12}
+.wf-iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.wf-iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.wf-iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.wf-iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.wf-tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.wf-tb-shine{fill:var(--anatomy-top);stroke:none}
+.wf-tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.wf-tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.wf-tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.wf-tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.wf-tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}

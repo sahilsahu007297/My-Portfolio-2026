@@ -10,3 +10,5 @@
 /Graphic Files/
 *.tsbuildinfo
 *.log
+
+.vercel

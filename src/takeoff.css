@@ -17,7 +17,7 @@
 .folio .takeoff p{font:400 clamp(15px,1.52vw,27px)/1.35 Body,sans-serif;letter-spacing:-.025em;max-width:39em;width:56%;margin:6svh 0 0 auto;opacity:clamp(0,(var(--takeoff-copy,1) - .5)*2,1)}
 @media(prefers-reduced-motion:no-preference){
  .takeoff{height:248svh}
- .ascent + .takeoff{margin-top:-76svh;border-radius:clamp(18px,4vw,56px) clamp(18px,4vw,56px) 0 0;box-shadow:0 -12px 52px #09090d2a}
+ .ascent + .takeoff{border-radius:clamp(18px,4vw,56px) clamp(18px,4vw,56px) 0 0}
  .takeoff-page{border-radius:inherit}
 }
 @media(max-aspect-ratio:1/1){

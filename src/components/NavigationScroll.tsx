@@ -76,7 +76,7 @@ export default function NavigationScroll() {
     const timer = window.setTimeout(finish, 4000)
     window.addEventListener("wheel", finish, { passive: true, once: true })
     window.addEventListener("pointerdown", finish, { passive: true, once: true })
-    if (graphicHome) restore()
+    restore()
     schedule()
     return () => { cancelAnimationFrame(frame); observer.disconnect(); window.clearTimeout(timer); window.clearTimeout(settleTimer); window.removeEventListener("wheel", finish); window.removeEventListener("pointerdown", finish) }
   }, [location.key, location.hash, location.pathname])

@@ -1,4 +1,5 @@
 import Takeoff from "./Takeoff"
+import SceneHeading from "./SceneHeading"
 ﻿import {useId,useLayoutEffect,useRef} from "react"
 import "./flight.css"
 
@@ -56,6 +57,7 @@ function flight(el,p){
   const range=(start,end)=>Math.min(1,Math.max(0,(p-start)/(end-start)))
   el.style.setProperty("--heading-exit",range(.09,.25))
   const approach=Math.max(0,1-el.getBoundingClientRect().top/innerHeight)
+  el.style.setProperty("--heading-entry",Math.min(1,approach*1.4))
   el.style.setProperty("--tool-ink",Math.min(1,approach*.7+range(0,.075)*.3))
   el.querySelectorAll("[data-wire]").forEach((line,i)=>{
     const start=.12+i*.006
@@ -85,9 +87,7 @@ export default function Flight(){
   return <>
     <section className="ascent"  ref={root}>
       <div>
-        <h2 className="skills-title">
-          <span className="skills-title-lead">Design has many</span>
-          <span className="skills-title-main">flight paths.</span>
+        <SceneHeading className="skills-title" lead="Design has many" title="flight paths.">
           <svg className="skills-tool" viewBox="0 0 180 144" aria-hidden="true" fill="none" stroke="currentColor">
             <path className="tool-guide" pathLength="1" d="M14 114 73 49m33 29 60-60"/>
             <path className="tool-curve" pathLength="1" d="M14 114C73 49 106 78 166 18"/>
@@ -99,7 +99,7 @@ export default function Flight(){
               <circle cx="106" cy="78" r="3"/>
             </g>
           </svg>
-        </h2>
+        </SceneHeading>
         <svg className="globe" viewBox="0 0 1000 1000" fill="none" stroke="white" aria-hidden="true">
           <defs>{routes.map(({path},i)=><mask key={i} id={maskId+i} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
             <path className="route-reveal" d={path} pathLength="1" strokeWidth="10"/>

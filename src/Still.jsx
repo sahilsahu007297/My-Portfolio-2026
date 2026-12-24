@@ -1,25 +1,26 @@
+import { CaseStudyContent } from "./components/CaseStudyContent";
 import "./graphic-exhibit.css"
 import { whenNearby } from "./useUpcomingMedia"
 import "./portfolio-refinements.css"
 import featuredStudies from "./data/featuredStudies.json";
 import CelestialChart from './CelestialChart';
-import Statement from "./Statement";
-import RippleCursor from "./components/RippleCursor"
+import HeroNavigation from "./HeroNavigation";
 import SkillFlight,{useProgress} from "./Flight";
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router";
+import { Link, Navigate, useParams } from "react-router";
 import { featured } from "./projects";
 import { graphicWorks } from "./components/graphicWorks";
 import { graphicThumbnail } from "./components/graphicImages";
-import resume from "./Sahil-Sahu-Resume-1.pdf";
 import { arrivalQuote, startArrival } from "./vivere";
 
-import { mountLine } from "./assembly";
-import { bindShockwave } from "./Shockwave";
+import WorkflowAnatomy from "./WorkflowAnatomy";
+import SceneHeading from "./SceneHeading";
+import { bindOpening } from "./openingMotion";
 import { PortfolioFooter } from "./PortfolioEnd";
 import ProjectShowcase from "./ProjectShowcase";
 import "./base.css";
 import "./still.css";
+import "./hero-flight.css";
 import "./transitions.css";
 
 const email = "mailto:sahusahil500@gmail.com";
@@ -34,125 +35,35 @@ const menuLinks=[
   ["Services","services"],
   ["Contact","contact"],
 ];
-const menuDestination = section => section === "contact" ? "/#contact" : "/sections/" + section;
-
-function Header(){
-  const navigate=useNavigate();
-  const [open,setOpen]=useState(false);
-  const menu=useRef(null);
-  const toggle=useRef(null);
-  const closeButton=useRef(null);
-  const expanding=useRef(false);
-  const closing=useRef(false);
-
-  function openMenu(){
-    toggle.current.focus({preventScroll:true});
-    const dialog=menu.current;
-    const bounds=toggle.current.getBoundingClientRect();
-    dialog.style.setProperty("--pill-top",bounds.top+"px");
-    dialog.style.setProperty("--pill-bottom",innerHeight-bounds.bottom+"px");
-    dialog.showModal();
-    closeButton.current.focus({preventScroll:true});
-    setOpen(true);
-  }
-
-  async function closeMenu(){
-    if(expanding.current || closing.current)return;
-    closing.current=true;
-    const dialog=menu.current;
-    const animations=dialog.getAnimations({subtree:true}).filter(animation=>
-      ["stretch-menu","menu-arrive"].includes(animation.animationName) && animation.currentTime > 0);
-    for(const animation of animations){
-      animation.playbackRate=-1.24;
-      animation.play();
-    }
-    await Promise.allSettled(animations.map(animation=>animation.finished));
-    dialog.close();
-    closing.current=false;
-    setOpen(false);
-  }
-
-  async function openSection(event,section){
-    if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
-    event.preventDefault();
-    if(expanding.current || closing.current)return;
-    const destination=menuDestination(section);
-    const tile=event.currentTarget;
-    if(reduced()){
-      menu.current.close();
-      setOpen(false);
-      await navigate(destination);
-      return;
-    }
-
-    expanding.current=true;
-    const dialog=menu.current;
-    const {top,left,width,height}=tile.getBoundingClientRect();
-    const title=tile.querySelector(".menu-preview");
-    const curtain=title.cloneNode(true);
-    curtain.className="section-expansion";
-    curtain.setAttribute("aria-hidden","true");
-    const tileStyle=getComputedStyle(tile);
-    curtain.style.background=tileStyle.backgroundImage;
-    curtain.style.filter=tileStyle.filter;
-    dialog.dataset.expanding="true";
-    dialog.append(curtain);
-    try {
-      const easing="cubic-bezier(.76,0,.2,1)";
-      await curtain.animate([
-        {top:top+"px",left:left+"px",width:width+"px",height:height+"px",fontSize:getComputedStyle(title).fontSize,borderRadius:tileStyle.borderRadius},
-        {top:"0px",left:"0px",width:"100%",height:"100%",fontSize:"min(13vw,24vh)",borderRadius:"0px"}
-      ],{duration:650,easing,fill:"forwards"}).finished;
-      if(!dialog.isConnected)return;
-      document.body.append(curtain);
-      dialog.close();
-      setOpen(false);
-      await navigate(destination,{flushSync:true});
-      if(section !== "contact") window.scrollTo({top:0,behavior:"instant"});
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      await curtain.animate([
-        {transform:"translateY(0)"},
-        {transform:"translateY(-101%)"}
-      ],{duration:780,easing,fill:"forwards"}).finished;
-    } finally {
-      curtain.remove();
-      delete dialog.dataset.expanding;
-      expanding.current=false;
-    }
-  }
-
-  return <header className="mast">
-    <button ref={toggle} className="mast-row toggle" type="button" aria-controls="portfolio-menu" aria-haspopup="dialog"
-      aria-expanded={open} onClick={openMenu}>Menu <span className="menu-dots" aria-hidden="true"/></button>
-    <dialog ref={menu} className="mast-menu" id="portfolio-menu" aria-label="Portfolio menu"
-      onCancel={event=>{event.preventDefault();closeMenu()}}>
-      <nav className="navlinks" aria-label="Portfolio">
-        {menuLinks.map(([name,section])=><Link key={section} to={menuDestination(section)} onClick={event=>openSection(event,section)}>
-          <span className="menu-preview">{name}</span>
-          <span className="menu-arrow" aria-hidden="true">&#8599;</span>
-        </Link>)}
-      </nav>
-      <div className="mast-menu-dock">
-        <a href={resume} download>Résumé <span aria-hidden="true">↓</span></a>
-        <button ref={closeButton} className="menu-close" type="button" aria-label="Close menu" onClick={closeMenu}>Close <span aria-hidden="true">×</span></button>
-      </div>
-    </dialog>
-  </header>;
-}
+const heroLinks = menuLinks.filter(([, section]) => section !== "contact");
 
 function Landscape({arrival}){
+  const art=useRef(null);
+  useLayoutEffect(()=>{
+    const layer=art.current;
+    const visibility=new IntersectionObserver(([entry])=>{
+      layer.toggleAttribute("data-outside",!entry.isIntersecting);
+    });
+    visibility.observe(layer);
+    return ()=>visibility.disconnect();
+  },[]);
+
   return <section className="vista" data-arrival={arrival}>
-    <RippleCursor/>
-    <picture className="skyline">
-      <source media="(min-aspect-ratio:19/10)" srcSet="/orbital-art/further-panorama.webp"/>
-      <source media="(max-aspect-ratio:1/1)" srcSet="/orbital-art/further-portrait.webp"/>
-      <img fetchPriority="high" src="/orbital-art/further-hero.webp" srcSet="/orbital-art/further-hero.webp 1672w, /orbital-art/further-still-3840.webp 3840w" alt="A lone observer watches a rocket rise over a moonlit meadow."/></picture>
-    <picture className="grass"><source media="(max-aspect-ratio:1/1)" srcSet="/orbital-art/landscape/grass-portrait.webp"/>
-      <img src="/orbital-art/landscape/grass.webp" alt="" decoding="async"/></picture>
-    <div className="hero-meteors" aria-hidden="true">
-      <div className="meteor-sky">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
+    <div className="hero-flight-art" ref={art}>
+      <picture className="skyline">
+        <img fetchPriority="high" src="/assets/hero-sky-1600.webp"
+          srcSet="/assets/hero-sky-1600.webp 1600w, /assets/hero-sky-3840.webp 3840w"
+          sizes="(max-aspect-ratio: 1/1) 178vh, 100vw" width="3840" height="2160"
+          alt="Towering evening clouds in a blue and peach sky."/>
+      </picture>
+      <div className="hero-clouds" aria-hidden="true"/>
+      <div className="hero-aircraft">
+        <div className="hero-exhaust" aria-hidden="true">
+          {Array.from({length:5},(_,i)=><i key={i} style={{"--puff":i}}/>)}
+        </div>
+        <img src="/assets/hero-aircraft.webp" width="1120" height="452" alt="A vintage blue propeller plane in flight."/>
+      </div>
     </div>
-    <Header/>
     <h1 aria-label="Further Still."><span className="vista-title">Fur<span className="vista-title-accent">ther</span> Still.</span></h1>
     <div className="vista-copy"><div><strong>I make complex ideas<br/>feel like second nature.</strong>
       <a href="#featured">Explore work ↘</a></div>
@@ -193,65 +104,101 @@ const works=[
   ...legacyWorks.filter(({item})=>!["dtps","teamio"].includes(item.slug))
 ];
 
-function WorkStories(){
-  const tone=useProgress((el,p)=>el.style.setProperty("--tone",Math.min(1,p*1.4)))
-  const build=useProgress((el,p)=>{
-    const cue=(key,start,end)=>{
-      const time=Math.min(1,Math.max(0,(p-start)/(end-start)))
-      el.style.setProperty(key,time*time*(3-2*time))
-    }
-    cue("--building",0,.17)
-    cue("--brand",.09,.3)
-    cue("--circle",.29,.54)
-    cue("--phone",.51,.84)
-  })
-  return <section id="featured" aria-label="Portfolio projects">
-    <div ref={tone} className="story-universe" id="work-statement"><Statement/></div>
-    <article id="dearuniverse">
-      <div className="du-sequence" ref={build}>
-      <div className="du-scene">
-        <p className="du-status">In active development</p>
-        <h2>
-          <span className="du-building">Building</span>
-          <span className="du-brand"><img src="/dearuniverse-logo.svg" width="1545" height="1660" alt=""/><span>DearUniverse</span></span>
-        </h2>
-        <svg className="du-river" viewBox="0 0 1400 360" preserveAspectRatio="none" aria-hidden="true" fill="none">
-          <defs>
-            <linearGradient id="dear-river-ink" gradientUnits="userSpaceOnUse" x1="0" x2="950" y1="0" y2="140" spreadMethod="reflect">
-              <stop stopColor="#e8bf75"/>
-              <stop offset=".28" stopColor="#f3d797"/>
-              <stop offset=".55" stopColor="#ce923e"/>
-              <stop offset=".76" stopColor="#d4b2c5"/>
-              <stop offset="1" stopColor="#efcfa0"/>
-            </linearGradient>
-            <linearGradient id="dear-river-moving" href="#dear-river-ink">
-              <animateTransform attributeName="gradientTransform" type="translate" from="-1900 0" to="0 280" dur="24s" repeatCount="indefinite"/>
-            </linearGradient>
-          </defs>
-          <g>
-            <path d="M-60 145C185-14 334 125 504 170S776 277 962 156 1235 43 1460 105C1233 78 1141 124 968 219S717 291 494 219 222 85-60 180Z"/>
-          </g>
+function WorkFlight(){
+  const flight=useProgress((el,p,calm)=>{
+    const time=calm?0:p;
+    el.style.setProperty("--taxi",easeBetween(time,.06,.31));
+    el.style.setProperty("--climb",easeBetween(time,.18,.63));
+    el.parentElement.style.setProperty("--sky-zoom",easeBetween(time,.11,.88));
+    el.style.setProperty("--terrain-out",easeBetween(time,.34,.87));
+  });
+  return <div ref={flight} className="story-universe" id="work-statement">
+    <div className="work-flight">
+      <h3 aria-label="Selected work">
+        <span>Selected</span>{" "}<span>work<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 0h6c0 13 4 17 17 17v6c-13 0-17 4-17 17h-6c0-13-4-17-17-17v-6C13 17 17 13 17 0Z" fill="currentColor"/></svg></span>
+      </h3>
+      <div className="work-land" aria-hidden="true">
+        <img className="work-meadow" src="/assets/work-meadow.webp" alt=""/>
+        <div className="work-plane-shadow"/>
+        <img className="work-plane" src="/assets/work-plane.webp" alt=""/>
+      </div>
+      <span className="work-method">I ask why. I test early. I build with you.</span>
+      <div className="work-daylight" aria-hidden="true"/>
+    </div>
+  </div>;
+}
+
+function easeBetween(value,start,end){
+  const time=Math.min(1,Math.max(0,(value-start)/(end-start)));
+  return time*time*(3-2*time);
+}
+
+function WorkflowIntro(){
+  const heading=useProgress((el,_,calm)=>{
+    const entry=1-el.getBoundingClientRect().top/innerHeight;
+    el.style.setProperty("--heading-entry",calm?1:easeBetween(entry,.12,.86));
+  });
+  return <section className="process-intro" ref={heading}>
+    <div className="process-intro-frame">
+      <SceneHeading className="process-title" lead="From insight" title="to liftoff.">
+        <svg className="process-heading-art" viewBox="0 0 220 128" aria-hidden="true" fill="none" stroke="currentColor">
+          <path pathLength="1" opacity=".35" d="M7 119h130M70 125 193 8"/>
+          <path pathLength="1" d="M9 108c57 0 89-21 103-43s38-37 86-55m-18-2 21 1-13 16"/>
+          <path pathLength="1" d="M89 90l8 10M113 64l12 6M147 35l8 12"/>
+          <circle cx="112" cy="65" r="4" fill="#22363b"/>
         </svg>
-        <div className="du-circle" aria-hidden="true"><CelestialChart/></div>
-        <figure><img src="/dear-mobile.webp" fetchPriority="low" decoding="async" width="780" height="1688" alt="DearUniverse mobile homepage in Hindi" onLoad={event=>{event.currentTarget.parentElement.dataset.ready=""}}/></figure>
-      </div>
-      </div>
-      <div className="du-editorial">
-        <div>
-          <h3>What I’m building</h3>
-          <p>I’m designing and building DearUniverse, an astrology app that helps people explore career questions through their birth chart.</p>
+      </SceneHeading>
+    </div>
+  </section>;
+}
+
+function WorkStories(){
+  const build=useProgress((el,_,calm)=>{
+    const entry=calm?1.5:1-el.getBoundingClientRect().top/innerHeight;
+    el.style.setProperty("--building",easeBetween(entry,.07,.48));
+    el.style.setProperty("--brand",easeBetween(entry,.14,.59));
+    el.style.setProperty("--description",easeBetween(entry,.22,.71));
+    el.style.setProperty("--circle",easeBetween(entry,.41,1.26));
+    el.style.setProperty("--phone",easeBetween(entry,.62,1.43));
+  });
+  return <section id="featured" aria-label="Portfolio projects">
+    <div className="featured-sky-sequence">
+      <div className="featured-sky" aria-hidden="true"/>
+      <WorkFlight/>
+      <article id="dearuniverse">
+        <div className="du-sequence" ref={build}>
+          <div className="du-scene">
+            <header className="du-heading">
+              <p className="du-status">In active development</p>
+              <h2>
+                <span className="du-building">Building</span>
+                <span className="du-brand"><img src="/dearuniverse-logo.svg" width="1545" height="1660" alt=""/><span>DearUniverse</span></span>
+              </h2>
+              <p className="du-description">An astrology app for exploring career questions through your birth chart.</p>
+            </header>
+            <div className="du-art">
+              <div className="du-circle" aria-hidden="true"><CelestialChart/></div>
+              <figure className="du-phone"><img src="/dear-mobile.webp" fetchPriority="low" decoding="async" width="780" height="1688" alt="DearUniverse mobile homepage in Hindi" /></figure>
+            </div>
+          </div>
         </div>
-        <div>
-          <h3>What?s live today</h3>
-          <p>The website takes visitors from a career question to a personalized PDF report in Hindi or English.</p>
+        <div className="du-editorial">
+          <div>
+            <h3>What I’m building</h3>
+            <p>DearUniverse helps people use their birth chart to explore career decisions, from whether to change jobs to when to start a business.</p>
+          </div>
+          <div>
+            <h3>What’s live today</h3>
+            <p>Visitors can start with a career question and download a personalized PDF report in Hindi or English.</p>
+          </div>
         </div>
-      </div>
-      <div className="du-data">
-        <dl className="universe-stats"><div><dt>Visitors</dt><dd>1 lakh+</dd></div><div><dt>PDF reports sold</dt><dd>100+</dd></div></dl>
-        <a href="https://dearuniverse.co/">Visit DearUniverse &#8599;</a>
-      </div>
-    </article>
-    <ProjectShowcase projects={works}/>
+        <div className="du-data">
+          <dl className="universe-stats"><div><dt>Visitors</dt><dd>1 lakh+</dd></div><div><dt>PDF reports sold</dt><dd>100+</dd></div></dl>
+          <a href="https://dearuniverse.co/">Visit DearUniverse &#8599;</a>
+        </div>
+      </article>
+      <ProjectShowcase projects={works}/>
+    </div>
   </section>;
 }
 
@@ -264,48 +211,12 @@ export function Project(){
   return <main className="folio feature" style={colors}>
     <nav><Link to={"/#"+item.id}>← All projects</Link><a href={item.url} target="_blank" rel="noreferrer">Visit {item.title} ↗</a></nav>
     <header><div>{item.title}　 /　 {item.category}</div><h1>{title}</h1><p>{note}</p></header>
-    <a href={item.screen||images[0]}><img className="feature-preview" src={images[0]} alt={study?.imageAlt||item.title+" interface"}
-      style={{viewTransitionName:"showcase-"+item.slug}}/></a>
-    {study?<section>
-      <h2>Case study</h2>
-      <div className="feature-actions"><Link to={"/case-studies/"+study.id}>Read the full case study &#8599;</Link></div>
-    </section>:<section><h2>{item.headline}</h2><p>{item.galleryDescription}</p></section>}
+    <a href={item.screen||images[0]}><img className="feature-preview" src={images[0]} alt={study?.imageAlt||item.title+" interface"}/></a>
+    {!study && <section><h2>{item.headline}</h2><p>{item.galleryDescription}</p></section>}
     {images.length>1&&<div className="pair">{images.slice(1,3).map((url,i)=><img key={url} src={url} alt={item.title+(i?" cover":" device study")}/>)}</div>}
+    {study && <CaseStudyContent study={study}/>}
     <nav><Link to={"/#"+item.id}>← All projects</Link><Link to={"/projects/"+next.slug}>Next　{next.title} ↗</Link></nav>
   </main>
-}
-
-function WorkflowIntro(){
-  const root=useProgress((el,progress,reduced)=>{
-    const arrival=Math.max(0,1-el.getBoundingClientRect().top/innerHeight)
-    el.style.setProperty("--process-draw",reduced?1:Math.min(1,arrival*.78+progress*.7))
-  })
-  return <section className="workflow-intro" aria-labelledby="workflow-intro-heading" ref={root}>
-    <div className="workflow-intro-frame">
-      <h2 id="workflow-intro-heading">
-        <span className="workflow-intro-lead">My design process</span>
-        <span>From question</span>
-        <strong>to takeoff.</strong>
-      </h2>
-      <svg className="workflow-tool" viewBox="0 0 260 180" fill="none" stroke="currentColor" aria-hidden="true">
-        <path pathLength="1" d="M25 142h190a20 20 0 1 0 0-40H25a20 20 0 1 0 0 40Z"/>
-        <path pathLength="1" d="M25 122h190M43 101V59h48v42m25 0V46l23-15 22 15v55m24 0V73l24-24 21 24v33"/>
-        <path pathLength="1" d="m49 59 18-16 19 16m35-13h35m34 27h35M26 152v12m190-12v12M12 164h218"/>
-        <circle r="4" fill="currentColor" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M25 122H215"/></circle>
-      </svg>
-    </div>
-  </section>
-}
-
-function Factory({ flyover = false }){
-  const root=useRef();
-  useLayoutEffect(()=>mountLine(root.current, flyover),[flyover]);
-  return <section id="workflow" ref={root} aria-label="Design process">
-    <div className="factory">
-      <div id="copies"/>
-      <svg id="svg" role="img" aria-label="A C-17 and a rocket travel through six assembly stations. The rocket launches first, then the belt becomes a runway for the aircraft."/>
-    </div>
-  </section>
 }
 
 const posters=[33,5,70,18,38,7,34,56,40,62,12,36,22,65,35,43,6,41];
@@ -418,36 +329,26 @@ function bindMotion(root){
   const intro=root.querySelector("#about");
   const stories=root.querySelectorAll(".work-story");
   const clamp=x=>Math.min(1,Math.max(0,x));
-  const workflow=root.querySelector("#workflow");
   const services=root.querySelector(".portfolio-services[data-flyover]");
   const servicesAnchor=services?.querySelector("#services");
-  const wave=vista && bindShockwave(root);
+  const opening=vista && bindOpening(root);
+  const motion=matchMedia("(prefers-reduced-motion: no-preference)");
   let raf;
   function update(){
     raf=0;
     const h=innerHeight;
-    const move=reduced()?0:1;
-    if(vista){
-      const heroProgress=move*clamp(-vista.getBoundingClientRect().top/vista.offsetHeight);
-      vista.style.setProperty("--hero-progress",heroProgress);
-    }
+    const move=motion.matches;
     if(intro){
       const y=intro.getBoundingClientRect().top/h;
       intro.style.setProperty("--read",move?clamp((.81-y)/.81):1);
     }
-    wave?.update(move);
+    opening?.update(move);
     for(const story of stories){
       const rect=story.getBoundingClientRect();
       const center=(rect.top+rect.height/2)/h;
       const offset=(clamp(center)-.5)*move;
       story.style.setProperty("--story-drift",-72*offset+"px");
       story.style.setProperty("--story-tilt",offset*4+"deg");
-    }
-    if(workflow){
-      const frameHeight=workflow.firstElementChild.offsetHeight || h;
-      const entry=clamp(1-workflow.getBoundingClientRect().top/frameHeight);
-      workflow.toggleAttribute("data-assembling",entry<1);
-      workflow.style.setProperty("--approach",entry*entry*(3-2*entry));
     }
     if(services && move){
       const distance=servicesAnchor.offsetTop;
@@ -465,13 +366,19 @@ function bindMotion(root){
   function schedule(){if(!raf)raf=requestAnimationFrame(update)}
   update();
   addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);
-  return ()=>{wave?.dispose();cancelAnimationFrame(raf);removeEventListener("scroll",schedule);removeEventListener("resize",schedule)};
+  motion.addEventListener("change",schedule);
+  return ()=>{
+    opening?.dispose();
+    cancelAnimationFrame(raf);
+    removeEventListener("scroll",schedule);
+    removeEventListener("resize",schedule);
+    motion.removeEventListener("change",schedule);
+  };
 }
 
 function Introduction({spark=false}){
   return <section id="about"><div><div className="intro-surface"><Reveal text="Between the tap and the doubt, there’s a moment when people wonder if it worked. I design the small responses that let them carry on with confidence."/></div>
     {spark && <div className="spark-scene" aria-hidden="true">
-      <div className="spark-sky"/>
       <div className="spark-line">
         <span>Everything</span> <span>starts</span> <span>with</span> <span>a</span>
       </div>
@@ -490,7 +397,7 @@ export function SectionPage(){
     return bindMotion(page);
   },[section]);
   const content={
-    featured:<WorkStories/>, workflow:<Factory/>, about:<Introduction/>,
+    featured:<WorkStories/>, workflow:<><WorkflowIntro/><WorkflowAnatomy/></>, about:<Introduction/>,
     "graphic-design":<Graphics/>, services:<SkillFlight/>,
   };
   if(!Object.hasOwn(content,section))return <Navigate to={"/#"+section} replace/>;
@@ -513,14 +420,14 @@ export default function Still(){
   },[loading]);
   return <><main id="top" className="folio" ref={root}>
     {loading&&<canvas ref={canvas} aria-label={arrivalQuote.join(" ") + " Marcus Aurelius, Meditations 5.1. Click or press Escape to skip."}/>}
+    <HeroNavigation links={heroLinks} loading={loading}/>
     <div className="opening">
       <Landscape arrival={arrival}/>
       <Introduction spark/>
     </div>
     <WorkStories/>
-    <div className="pressure-ring" aria-hidden="true"/>
     <WorkflowIntro/>
-    <Factory flyover/>
+    <WorkflowAnatomy/>
     <SkillFlight/>
     <Graphics/>
   </main><PortfolioFooter email={email}/></>
