@@ -75,6 +75,10 @@
 .workflow-controls button:focus-visible{outline:2px solid #aa4227;outline-offset:2px}
 .folio .workflow-controls .workflow-next{color:#252523;font-weight:700}
 @media(max-aspect-ratio:13/10){.workflow-drawing{width:116vw}}
+@media(hover:none) and (pointer:coarse){
+ .workflow-stage{height:100dvh}
+ .workflow-machine[data-camera-moving] .workflow-render{will-change:auto}
+}
 @media(max-width:650px){
  .workflow-heading{top:max(87px,12svh)}
  .workflow-caption{display:block}

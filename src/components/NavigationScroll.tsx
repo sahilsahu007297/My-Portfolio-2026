@@ -35,10 +35,9 @@ export default function NavigationScroll() {
       }
     })
     history.scrollRestoration = "manual"
-    window.addEventListener("scroll", save, { passive: true })
     window.addEventListener("portfolio:before-navigation", capture)
     document.addEventListener("click", captureLink, true)
-    return () => { unsubscribe(); window.removeEventListener("scroll", save); window.removeEventListener("portfolio:before-navigation", capture); document.removeEventListener("click", captureLink, true) }
+    return () => { unsubscribe(); window.removeEventListener("portfolio:before-navigation", capture); document.removeEventListener("click", captureLink, true) }
   }, [])
 
   useLayoutEffect(() => {
