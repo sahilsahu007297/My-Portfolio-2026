@@ -16,7 +16,7 @@ export function Manifesto({ entered, anchor = false }) {
         <span className="manifesto-line"><em>Then</em><b>LOOK CLOSER</b></span>
         <span className="manifesto-line"><b>AT THE PAUSE</b><em>before the tap.</em></span>
       </h2>
-      <p>I'm Sahil, a product designer who looks up every time a plane goes by. On a screen, it's the hesitation that catches my eye. That little pause before someone taps a button? I'll happily spend an afternoon on it.</p>
+      <p>I'm Sahil, a product designer and UX researcher who looks up every time a plane goes by. On a screen, it's the hesitation that catches my eye. That little pause before someone taps a button? I'll happily spend an afternoon on it.</p>
     </div>
   </section>;
 }

@@ -1,7 +1,7 @@
 {
   "name": "sahil-portfolio",
   "version": "1.0.0",
-  "description": "Sahil Sahu’s product and graphic design portfolio.",
+  "description": "Sahil Sahu’s product design and UX research portfolio.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

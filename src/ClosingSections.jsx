@@ -29,7 +29,7 @@ export function ContactFooter() {
     <img className="prairie-print" src="/assets/raptor-prairie.webp" alt="An engraved F-22 flies above a lone rider crossing the prairie." loading="lazy"/>
     <div className="prairie-columns">
       <div className="prairie-brand"><a href="#top"><span aria-hidden="true">&#10022;</span> Sahil Sahu</a>
-        <p>Product and graphic designer<br/>based in India.</p></div>
+        <p>Product designer and UX researcher<br/>based in India.</p></div>
       {footerLinks.map(([title,links])=><nav key={title} aria-label={title+" footer links"}><h2>{title}</h2>
         {links.map(([label,url])=><a key={label} href={url}>{label}</a>)}</nav>)}
       <div className="prairie-contact"><h2>Get in touch</h2><p>Have a project in mind?</p>

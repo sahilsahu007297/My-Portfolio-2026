@@ -1,5 +1,5 @@
 import Takeoff from "./Takeoff"
-import SceneHeading from "./SceneHeading"
+import SceneHeading,{formHeading,SceneSwitch} from "./SceneHeading"
 ﻿import {useId,useLayoutEffect,useRef} from "react"
 import "./flight.css"
 
@@ -7,10 +7,13 @@ export function useProgress(draw, count=1){
   const root=useRef(null)
   useLayoutEffect(()=>{
     const el=root.current, motion=matchMedia("(prefers-reduced-motion: reduce)")
-    let frame
+    let frame, outside
     function update(){
       frame=0
       const {top,height}=el.getBoundingClientRect()
+      const side=top>innerHeight*1.25?1:top+height<0?-1:0
+      if(side&&side===outside)return
+      outside=side
       const h=el.firstElementChild.offsetHeight
       draw(el,motion.matches?1:Math.max(0,Math.min(1,-top/(height-h))),motion.matches)
     }
@@ -18,12 +21,13 @@ export function useProgress(draw, count=1){
     update()
     addEventListener("scroll",schedule)
     addEventListener("resize",schedule)
-    motion.addEventListener("change",schedule)
+    function refresh(){outside=0;schedule()}
+    motion.addEventListener("change",refresh)
     return ()=>{
       cancelAnimationFrame(frame)
       removeEventListener("scroll",schedule)
       removeEventListener("resize",schedule)
-      motion.removeEventListener("change",schedule)
+      motion.removeEventListener("change",refresh)
     }
   },[count])
   return root
@@ -53,12 +57,14 @@ const routes=skills.map((_,index)=>{
   return {points,path:points.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join("")}
 })
 
-function flight(el,p){
+function flight(el,p,calm){
   const range=(start,end)=>Math.min(1,Math.max(0,(p-start)/(end-start)))
-  el.style.setProperty("--heading-exit",range(.09,.25))
-  const approach=Math.max(0,1-el.getBoundingClientRect().top/innerHeight)
-  el.style.setProperty("--heading-entry",Math.min(1,approach*1.4))
-  el.style.setProperty("--tool-ink",Math.min(1,approach*.7+range(0,.075)*.3))
+  el.style.setProperty("--heading-exit",calm?0:range(.075,.245))
+  const approach=calm?1:Math.max(0,1-el.getBoundingClientRect().top/innerHeight)
+  const reveal=Math.min(1,Math.max(0,(approach-.62)/.38))
+  formHeading(el,reveal*reveal*(3-2*reveal))
+  if(p===0&&el.hasAttribute("data-resting"))return
+  el.toggleAttribute("data-resting",p===0)
   el.querySelectorAll("[data-wire]").forEach((line,i)=>{
     const start=.12+i*.006
     line.style.strokeDashoffset=1-range(start,start+.18)
@@ -87,19 +93,7 @@ export default function Flight(){
   return <>
     <section className="ascent"  ref={root}>
       <div>
-        <SceneHeading className="skills-title" lead="Design has many" title="flight paths.">
-          <svg className="skills-tool" viewBox="0 0 180 144" aria-hidden="true" fill="none" stroke="currentColor">
-            <path className="tool-guide" pathLength="1" d="M14 114 73 49m33 29 60-60"/>
-            <path className="tool-curve" pathLength="1" d="M14 114C73 49 106 78 166 18"/>
-            <path className="tool-nib" pathLength="1" d="m82 94 13-40 28-12 14 14-12 28-43 10Zm0 0 24-24m17-28 8-8 14 14-8 8M109 67a3 3 0 1 0 0 .1Z"/>
-            <g className="tool-points" fill="#09090d">
-              <rect x="10" y="110" width="8" height="8" rx="1"/>
-              <rect x="162" y="14" width="8" height="8" rx="1"/>
-              <circle cx="73" cy="49" r="3"/>
-              <circle cx="106" cy="78" r="3"/>
-            </g>
-          </svg>
-        </SceneHeading>
+        <SceneHeading className="skills-title" lead="My design" title="skills."/>
         <svg className="globe" viewBox="0 0 1000 1000" fill="none" stroke="white" aria-hidden="true">
           <defs>{routes.map(({path},i)=><mask key={i} id={maskId+i} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
             <path className="route-reveal" d={path} pathLength="1" strokeWidth="10"/>
@@ -115,6 +109,7 @@ export default function Flight(){
           <span className="skill-label">{skill}</span>
         </li>)}</ul>
       </div>
+    <SceneSwitch/>
       <span id="services"/>
     </section>
     <Takeoff useProgress={useProgress}/>

@@ -1,5 +1,5 @@
 #workflow{
- position:relative;height:575svh;color:#262624;background:#fbfbfa;
+ position:relative;height:740svh;color:#262624;background:#fbfbfa;
 }
 .workflow-stage{
  position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;
@@ -58,7 +58,7 @@
 .workflow-pointers circle{fill:#b94125;stroke:#fbfbfa;stroke-width:1.5}
 .workflow-pointers span{
  position:absolute;top:0;left:0;max-width:min(23vw,190px);padding:6px 9px;
- background:#fbfbfaef;color:#292827;border-bottom:1px solid #b94125;
+ color:#191919;text-shadow:0 0 2px #fbfbfa,0 0 5px #fbfbfa,0 0 8px #fbfbfa;
  font:500 clamp(12px,1.05vw,16px)/1.24 Body,Arial,sans-serif;
 }
 .workflow-pointers span:empty{display:none}

@@ -44,7 +44,7 @@ function Hero() {
       <div><p className="further-statement">I make complex ideas<br/> feel like second nature.</p>
         <Link className="further-explore" to="/#featured">Explore work <span aria-hidden="true">↘</span></Link>
       </div>
-      <div className="further-bio"><p><strong>Sahil Sahu</strong>  /  Product Designer</p>
+      <div className="further-bio"><p><strong>Sahil Sahu</strong>  /  Product Designer & UX Researcher</p>
         <p>I notice the second tap, the step someone retraces, the pause after pressing Save.</p>
       </div>
     </div>
@@ -106,7 +106,7 @@ function Footer({focused}) {
     <div className="orb-board"><Scenery name="footer" alt="A rider crosses an engraved lunar plain beneath a red moon and a passing starship."/>
       <i className="orb-engraved-trail" data-to="trail" aria-hidden="true"/>
     </div>
-    <div className="orb-footer-grid"><div><h2 id="footer-title"><a href={focused ? "/" : "#top"}>Sahil Sahu</a></h2><p>Product and graphic designer based in India.</p><FooterStream/></div>
+    <div className="orb-footer-grid"><div><h2 id="footer-title"><a href={focused ? "/" : "#top"}>Sahil Sahu</a></h2><p>Product designer and UX researcher based in India.</p><FooterStream/></div>
       <nav aria-label="Work"><h3>Work</h3><a href={focused ? "/sections/featured" : "#featured"}>Featured works</a><a href={focused ? "/sections/passion" : "#passion"}>Independent projects</a><a href={focused ? "/sections/case-studies" : "#case-studies"}>Case studies</a><a href="/graphic-design">Graphic design</a></nav>
       <nav aria-label="About"><h3>About</h3><a href={focused ? "/sections/about" : "#about"}>Introduction</a><a href={focused ? "/sections/workflow" : "#workflow"}>How I design</a><a href={focused ? "/sections/planes" : "#planes"}>Love for planes</a><a href={resume} download>Résumé ↗</a></nav>
       <nav aria-label="Contact"><h3>Contact</h3><a href="mailto:sahusahil500@gmail.com">Email me ↗</a><a href="tel:+917999740033">+91 79997 40033</a></nav>

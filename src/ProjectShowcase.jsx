@@ -1,4 +1,5 @@
-﻿import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {projectFlight} from "./portfolioSpace";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useProgress } from "./Flight";
 import { projectAccent, projectModel } from "./projectModels";
@@ -10,11 +11,8 @@ const narrowScreens = {
   meridian: true,
   canact: true,
 };
-const stepHeight = 63;
+const stepHeight = 95;
 const firstStop = .72;
-const stationGap = 580;
-const railSegment = "M-216 26L15 160 216 44";
-const railLink = "L246 26 279 44 320 8 343 16 364 -1";
 const clamp = value => Math.max(0, Math.min(1, value));
 const ease = value => {
   const time = clamp(value);
@@ -39,6 +37,8 @@ export default function ProjectShowcase({ projects }) {
   const [active, select] = useState(0);
   const [still, setStill] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [nearby, setNearby] = useState(false);
+  const space = useRef(null);
+  const pose = useRef([0,0]);
   const pendingFocus = useRef(null);
   const count = projects.length;
 
@@ -47,14 +47,12 @@ export default function ProjectShowcase({ projects }) {
     const position = Math.max(0, Math.min(count - 1, progress * (count + .52) - firstStop));
     const index = Math.floor(position);
     const part = position - index;
-    const pan = ease((part - .6) / .4);
-    const camera = index + pan;
+    const camera = index + ease((part - .24) / .76);
     const entry = ease(1 - element.getBoundingClientRect().top / stage.offsetHeight);
     stage.style.setProperty("--entry", entry);
     stage.style.setProperty("--camera", camera);
-    stage.style.setProperty("--advance", Math.sin(pan * Math.PI));
-    stage.style.setProperty("--wash-shift", Math.sin(position * .7));
-    stage.style.setProperty("--station-progress", position);
+    pose.current = [camera, entry];
+    space.current?.draw(camera, entry);
     stage.style.setProperty("--exploded", ease((part - .09) / .22) * (1 - ease((part - .43) / .19)));
     stage.style.setProperty("--charge", ease((entry - .16) / .7));
     stage.style.setProperty("--copy-in", ease((entry - .47) / .53));
@@ -87,18 +85,17 @@ export default function ProjectShowcase({ projects }) {
     }
   }, [active, nearby, projects, still]);
 
-  useEffect(() => {
-    if (still) return;
-    const stage = root.current.firstElementChild;
-    function panWithTrackpad(event) {
-      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-      event.preventDefault();
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-      window.scrollBy({ top: event.deltaX * unit, behavior: "instant" });
-    }
-    stage.addEventListener("wheel", panWithTrackpad, { passive: false });
-    return () => stage.removeEventListener("wheel", panWithTrackpad);
-  }, [root, still]);
+  useLayoutEffect(() => {
+    if (still || !nearby) return;
+    const host = root.current.querySelector(".workline-scene");
+    const scene = projectFlight(host, projects.map(({item}) => projectAccent(item.slug)));
+    space.current = scene;
+    scene.draw(...pose.current);
+    return () => {
+      space.current = null;
+      scene.dispose();
+    };
+  }, [root, still, nearby, projects]);
 
   useLayoutEffect(() => {
     if (pendingFocus.current !== active) return;
@@ -125,22 +122,10 @@ export default function ProjectShowcase({ projects }) {
     <div className="workline-stage" style={{ "--accent": projectAccent(projects[active].item.slug) }} onKeyDown={navigateWithArrows}>
       <div className="workline-field" aria-hidden="true" />
       <div className="workline-scene" aria-hidden="true">
-        <div className="workline-floor" />
-        <svg className="workline-rail" viewBox="-327 -310 654 486" aria-hidden="true">
-          {projects.map(({ item }, index) => <g key={item.slug} transform={`translate(${index * stationGap} 0)`}
-            style={{ "--index": index, "--rail-accent": projectAccent(item.slug) }}>
-            <g className="workline-rail-station">
-              <path className="workline-rail-base" d={railSegment + (index < count - 1 ? railLink : "")} />
-              <path className="workline-rail-trace" pathLength="1" d={railSegment} />
-              <path className="workline-rail-growth" pathLength="1" d={railSegment + (index < count - 1 ? railLink : "")} />
-              <path className="workline-rail-signal" pathLength="1" d={railSegment + (index < count - 1 ? railLink : "")} />
-            </g>
-          </g>)}
-        </svg>
-        <div className="workline-models">
-          {!still && nearby && projects.map(({ item }, index) => Math.abs(index - active) <= 1 &&
-            <Model key={item.slug} slug={item.slug} index={index} />)}
-        </div>
+        {!still && nearby && projects.map(({ item }, index) =>
+          <div className="model-anchor" key={item.slug}>
+            <Model slug={item.slug} index={index} />
+          </div>)}
       </div>
       <h2 id="workline-title">Projects I’ve worked on</h2>
       <div className="workline-cards">

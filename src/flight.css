@@ -48,12 +48,6 @@
 }
 .work-flight h3>span:last-child{--start:.43;--right:-.41em}
 .work-flight h3 svg{position:absolute;left:100%;top:-.06em;width:.35em;height:.35em}
-.work-method{
- position:absolute;bottom:5svh;inset-inline:6vw;color:#fff;text-shadow:0 1px 8px #152912,0 2px 16px #152912;
- font:500 clamp(13px,1.15vw,19px)/1.2 Body,sans-serif;
- opacity:calc(var(--heading-in,1) * (1 - var(--terrain-out,0)));
- translate:0 calc(var(--terrain-out,0) * 32svh);
-}
 .work-daylight{
  background:radial-gradient(ellipse at 50% 48%,#fff 12%,#fffaf1b0 54%,transparent 95%);
  opacity:calc(.3 * var(--daylight,0));
@@ -140,14 +134,8 @@
 }
 .ascent{position:relative;z-index:2;background:#09090d;color:white;height:440svh}
 .ascent #services{position:absolute;top:0}
-.ascent>div{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.ascent>div{--skill-radius:min(39vw,42svh)}
-.folio .skills-title{grid-area:1/1;position:relative;z-index:2;margin:0;padding:0 13vw 0 3vw;font:900 clamp(47px,10.35vw,166px)/.84 Montserrat,Arial,sans-serif;letter-spacing:-.087em;text-transform:uppercase;opacity:calc(1 - var(--heading-exit,0));translate:0 calc(-65svh * var(--heading-exit,0))}
-.skills-tool{position:absolute;width:clamp(65px,16vw,236px);right:0;bottom:.05em;color:#e8fd7c;overflow:visible;stroke-width:1.5}
-.skills-tool path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--tool-ink,1))}
-.skills-tool .tool-guide{opacity:.47}
-.skills-tool .tool-curve{stroke-width:2}
-.tool-points{opacity:clamp(0,calc((var(--tool-ink,1) - .52) * 2.2),1)}
+.ascent>div:first-child{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.ascent>div:first-child{--skill-radius:min(39vw,42svh)}
 .globe{position:absolute;width:calc(1.61 * var(--skill-radius));height:auto;opacity:.86}
 .globe [data-wire],.route-reveal{stroke-dasharray:1;stroke-dashoffset:1}
 .globe [data-wire]{opacity:.55}
@@ -160,9 +148,7 @@
  .du-data{flex-wrap:wrap;font-size:min(3.5vw,2svh)}
  .du-data p{max-width:none}
  .universe-stats dd{font-size:6vw}
- .ascent>div{--skill-radius:min(36vw,39svh)}
- .folio .skills-title{font-size:10.3vw;padding-right:16vw}
- .skills-tool{width:20vw}
+ .ascent>div:first-child{--skill-radius:min(36vw,39svh)}
  .ascent li span{padding:.5em;font-size:clamp(9px,2.45vw,13px)}
 
 }
@@ -179,5 +165,5 @@
  .du-sequence{height:auto}
  .work-flight h3{--heading-in:1}
  .work-daylight{display:none}
- .ascent #services{top:0}.folio .skills-title{opacity:1;translate:none;align-self:start;margin-top:3svh;font-size:clamp(26px,4vw,55px)}.ascent>div{--skill-radius:min(34vw,32svh)}
+ .ascent #services{top:0}.folio .skills-title{opacity:1;translate:none;align-self:start;margin-top:3svh;font-size:clamp(26px,4vw,55px)}.ascent>div:first-child{--skill-radius:min(34vw,32svh)}
 }

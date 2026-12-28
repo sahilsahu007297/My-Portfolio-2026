@@ -72,59 +72,13 @@
    radial-gradient(ellipse at 93% 16%,#a8cdf1ba,transparent 66%),
    radial-gradient(ellipse at 89% 94%,#afdca86e,transparent 62%),
    radial-gradient(ellipse at 13% 91%,#f6bd7c82,transparent 63%);
-  translate:calc(var(--wash-shift,0) * 4%) 0;
-  animation:workline-wash 20s ease-in-out infinite alternate paused;
  }
- .workline-stage[data-visible] .workline-field::before{animation-play-state:running}
- @keyframes workline-wash{from{transform:translate3d(-1%,0,0)}to{transform:translate3d(2%,-2.6%,0)}}
- .workline-scene{
-  container-type:size;left:54%;right:auto;top:24%;bottom:10%;
-  width:min(82vw,126svh);
-  --scene-unit:min(100cqw / 654,100cqh / 486);
-  --model-step:calc(580 * var(--scene-unit));
-  --rise-step:calc(27 * var(--scene-unit));
-  opacity:var(--charge);
-  translate:-50% calc(3svh * (1 - var(--entry)) + 11px * var(--advance));
-  scale:calc(1 + .018 * var(--advance));
- }
- .workline-floor{
-  position:absolute;inset:66% -70% -32%;
-  background:linear-gradient(#7b857d35 1px,transparent 1px),linear-gradient(90deg,#7b857d35 1px,transparent 1px);
-  background-size:58px 58px;
-  transform-origin:50% 0;
-  transform:perspective(620px) rotateX(57deg) translateX(calc(-16px * var(--camera)));
-  mask-image:radial-gradient(ellipse at 50% 39%,#0008 8%,transparent 71%);
- }
- .workline-rail,.workline-model{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
- .workline-rail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
- .workline-rail{transform:translateX(calc(-1 * var(--camera) * var(--model-step)))}
- .workline-rail-station{
-  --offset:calc(var(--index) - var(--camera));
-  transform:translateY(calc(-27px * var(--offset)));
- }
- .workline-rail-base{stroke:#465443;stroke-opacity:.32;stroke-width:1}
- .workline-rail-growth{
-  --grown:clamp(0,(var(--station-progress) - var(--index) + .07) * 1.06,1);
-  stroke:var(--rail-accent);stroke-width:calc(1px + .55px * var(--grown));
-  stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--grown));opacity:.64;
- }
- .workline-rail-trace{
-  stroke:var(--rail-accent);stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--charge));
-  opacity:clamp(.13,.76 - max(var(--offset),-1 * var(--offset)) * .6,.76);
- }
- .workline-rail-signal{
-  --along:clamp(0,var(--station-progress) - var(--index),1);
-  stroke:var(--rail-accent);stroke-width:1.6;stroke-dasharray:.072 .928;
-  stroke-dashoffset:calc(-1 * (.023 + .9 * var(--along)));
-  opacity:calc(.73 * clamp(0,(var(--station-progress) - var(--index) + .12) * 7,1) * clamp(0,(1.03 - var(--along)) * 8,1));
- }
- .workline-models{position:absolute;inset:0;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+ .workline-scene{opacity:var(--charge)}
+ .model-anchor{width:654px;height:486px;pointer-events:none!important}
  .workline-model{
-  --offset:calc(var(--index) - var(--camera));--distance:max(var(--offset),-1 * var(--offset));
+  width:100%;height:100%;overflow:visible;
+  --distance:abs(var(--index) - var(--camera));
   --lift:calc(var(--exploded) * max(0,1 - var(--distance)) * 28px);
-  transform:translate(calc(var(--offset) * var(--model-step)),calc(-1 * var(--offset) * var(--rise-step)))
-    scale(clamp(.9,1 - .065 * var(--offset),1.06));
-  opacity:clamp(0,1 - var(--distance) * .85,1);
  }
  .workline-part{
   --draw:clamp(0,(var(--charge) - var(--part) * .0022) * 2,1);
@@ -140,7 +94,7 @@
  .workline-card{
   --offset:calc(var(--index) - var(--camera));--distance:max(var(--offset),-1 * var(--offset));
   position:absolute;inset:0;display:block;padding:0;border:0;background:none;
-  transform:translateY(calc(var(--offset) * -24px + (1 - var(--charge)) * 20px));
+  transform:translateY(calc(var(--offset) * -9svh + (1 - var(--charge)) * 20px)) scale(calc(1 - var(--offset) * .16));
   opacity:calc(var(--copy-in) * clamp(0,1 - var(--distance) * 2.4,1));
   pointer-events:none;
  }
@@ -164,7 +118,6 @@
 
 @media(prefers-reduced-motion:no-preference) and (max-width:780px) and (orientation:portrait){
  .workline-stage{--space:clamp(18px,5vw,30px)}
- .workline-scene{left:50%;top:28%;bottom:35%;width:106vw}
  .workline-callout{display:none}
  .workline-copy{
   top:max(88px,12svh);left:var(--space);right:var(--space);translate:none;
@@ -181,7 +134,6 @@
  .workline-visit{left:50%;top:65.5%;bottom:auto;padding-block:7px}
 }
 @media(prefers-reduced-motion:no-preference) and (max-height:640px) and (orientation:portrait){
- .workline-scene{top:35%;bottom:36%}
  .workline-screen{height:21svh}
 }
 @media(prefers-reduced-motion:no-preference) and (max-height:530px) and (orientation:landscape){
@@ -189,7 +141,6 @@
  .workline-copy h3,.workline-card[data-long=true] h3{font-size:clamp(24px,9svh,47px)}
  .folio .workline-category{font-size:15px}
  .folio .workline-note{font-size:12px}
- .workline-scene{top:34%;bottom:7%}
  .workline-screen{height:min(31svh,158px);top:67%}
  .workline-visit{bottom:2%;padding-block:5px}
 }

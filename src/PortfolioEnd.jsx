@@ -47,7 +47,7 @@ function FooterContent({ email }) {
     <div className="footer-card">
       <div className="footer-intro">
         <p className="footer-name">Sahil Sahu</p>
-        <p>Product and graphic designer based in India.</p>
+        <p>Product designer and UX researcher based in India.</p>
       </div>
       <nav className="footer-nav" aria-label="Explore the portfolio"><strong>Work</strong>
         <Link to="/#featured">Projects</Link>

@@ -1,3 +1,4 @@
+import {SceneSwitch} from "./SceneHeading"
 ﻿import "./takeoff.css"
 
 function drawTakeoff(section, progress, reduced){
@@ -40,5 +41,6 @@ export default function Takeoff({useProgress}){
         </g>
       </svg>
     </div>
+    <SceneSwitch/>
   </section>
 }

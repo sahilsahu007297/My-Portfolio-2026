@@ -35,7 +35,7 @@ export const graphicWorks: GraphicWork[] = [
   },
   {
     "id": "05",
-    "title": "Ambreâ€™s floating cherry fizz",
+    "title": "Ambre’s floating cherry fizz",
     "src": "/graphic-work/05.webp",
     "width": 1024,
     "height": 1536,
@@ -43,7 +43,7 @@ export const graphicWorks: GraphicWork[] = [
   },
   {
     "id": "06",
-    "title": "Ambreâ€™s golden mango moment",
+    "title": "Ambre’s golden mango moment",
     "src": "/graphic-work/06.webp",
     "width": 1024,
     "height": 1536,
@@ -51,7 +51,7 @@ export const graphicWorks: GraphicWork[] = [
   },
   {
     "id": "07",
-    "title": "Ambreâ€™s peachy champagne moment",
+    "title": "Ambre’s peachy champagne moment",
     "src": "/graphic-work/07.webp",
     "width": 1024,
     "height": 1536,
@@ -443,7 +443,7 @@ export const graphicWorks: GraphicWork[] = [
   },
   {
     "id": "56",
-    "title": "Mitti Rasoiâ€™s Complete Veg Thali",
+    "title": "Mitti Rasoi’s Complete Veg Thali",
     "src": "/graphic-work/56.webp",
     "width": 1122,
     "height": 1402,

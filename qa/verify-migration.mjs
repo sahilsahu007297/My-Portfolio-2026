@@ -139,6 +139,7 @@ try {
   assert.ok(mobileStudy.x >= 0 && mobileStudy.x + mobileStudy.width <= 390);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/#workflow");
+  await expect(page.locator(".process-title")).toHaveAccessibleName("How I design.");
   const workflow = page.locator("#workflow");
   await expect(workflow.getByRole("heading", { name: "Observe" })).toBeInViewport();
   const camera = workflow.locator(".workflow-render");
@@ -164,7 +165,7 @@ try {
   await expect(workflow.getByRole("heading", { name: "Observe" })).toBeVisible();
   await page.goto(base + "/#services");
   const services = page.locator(".ascent");
-  await expect(services.getByRole("heading", { name: "Design has many flight paths." })).toBeInViewport();
+  await expect(services.getByRole("heading", { name: "My design skills." })).toBeInViewport();
   const fly = fraction => services.evaluate((el,p)=>scrollBy({top:el.getBoundingClientRect().top+p*(el.offsetHeight-innerHeight),behavior:"instant"}),fraction);
   await fly(.3);
   await expect(services.locator(".globe")).toBeInViewport();

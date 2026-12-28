@@ -170,37 +170,6 @@ html:has(.vista[data-arrival=loading]){overflow:hidden}
 .feature p{max-width:38ch;line-height:1.38}
 .feature img{width:100%;box-shadow:0 1vw 4vw #00222329;border-radius:1.3vw}
 .pair img{width:48%;aspect-ratio:1.5;object-fit:cover}
-#graphic-design{background:#000;color:#fff}
-.exhibit{
- position:relative;height:auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;
- gap:clamp(28px,7svh,76px);padding:clamp(42px,8svh,100px) 0;text-align:center;overflow:hidden
-}
-.exhibit-copy{padding-inline:5vw}
-.exhibit h2{font:400 clamp(40px,min(6vw,11svh),90px)/.98 Editorial,Georgia,serif;letter-spacing:-.045em}
-.exhibit h2 em{font-style:inherit;font-weight:inherit}
-.exhibit p{margin:14px 0;color:#c5c5c5;font-size:clamp(14px,1.15vw,18px)}
-.exhibit-copy a{display:inline-block;color:white;font-size:clamp(14px,1.15vw,18px);text-underline-offset:5px}
-.exhibit-stage{width:min(100vw,1320px);max-width:100%;perspective:1050px}
-.arc{display:flex;justify-content:center;align-items:center;gap:clamp(7px,2vw,30px);transform-style:preserve-3d}
-.arc figure{
- position:relative;min-width:0;flex:0 0 min(17vw,220px,33svh);aspect-ratio:3/4;margin:0;overflow:hidden;
- border-radius:clamp(9px,1.6vw,24px);
- transform:translateY(calc(var(--distance)*7px)) rotateY(calc(var(--offset)*-23deg)) scale(calc(1 - var(--distance)*.075));
- transition:transform .45s cubic-bezier(.2,.7,.2,1)
-}
-.arc figure{background-position:center;background-size:cover}
-.arc figcaption{
- position:absolute;inset:auto 0 0;padding:26% 9% 11%;color:white;
- background:linear-gradient(transparent,#000b);font:400 clamp(13px,1.6vw,23px)/1.13 Editorial,Georgia,serif;text-wrap:balance
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .arc figure:hover{transform:translateY(-10px) rotateY(calc(var(--offset)*-12deg)) scale(1.02)}
-}
-@media(max-width:650px){
- .arc figure{flex-basis:35vw}
- .arc figcaption{font-size:clamp(12px,3.3vw,18px)}
-}
-
 .folio:has(.vista){--hero-gutter:10px;padding-top:var(--hero-gutter);background:var(--paper)}
 
 @media(max-aspect-ratio:1/1),(max-width:760px){
@@ -239,19 +208,6 @@ html:has(.vista[data-arrival=loading]){overflow:hidden}
 .feature>a,.feature .pair{display:flex;max-width:1500px;margin:auto}
 .feature img{display:block;min-width:0}
 @media(max-width:760px){.feature .pair{flex-direction:column}.feature nav{gap:8px}.feature nav a{padding:.7em .9em}}
-
-.arc:not([data-moving]) figure:nth-child(n+6){display:none}
-.arc[data-moving]{display:block;height:calc(min(17vw,220px,33svh)*4/3)}
-.arc[data-moving] figure{
- position:absolute;left:50%;top:0;width:min(17vw,220px,33svh);
- transform:translate3d(calc(-50% + var(--travel,0px)),calc(var(--distance)*7px),0)
-   rotateY(clamp(-58deg,calc(var(--offset)*-20deg),58deg)) scale(calc(1 - var(--distance)*.075));
- transition:none
-}
-@media(max-width:650px){
- .arc[data-moving]{height:calc(35vw*4/3)}
- .arc[data-moving] figure{width:35vw}
-}
 
 .feature .feature-preview{max-height:84svh;width:auto;max-width:100%;margin-inline:auto;object-fit:contain}
 .feature .feature-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}

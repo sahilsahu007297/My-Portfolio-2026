@@ -1,7 +1,7 @@
 // Pace the document itself so sticky panels, links, and scroll-driven artwork
 // all read the same position. A trackpad's momentum tail shares its gesture budget.
 export function pacePortfolioScroll(root, reduced) {
-  const home = root.closest(".orbital-home");
+  const home = root.closest(".orbital-home") || root;
   let target = scrollY, written = scrollY, frame = 0, lastFrame = 0;
   let direction = 0, lastInput = -Infinity;
   function stop() {
@@ -28,7 +28,10 @@ export function pacePortfolioScroll(root, reduced) {
     if (Math.abs(scrollY - written) > 1) target = written = scrollY;
     if (!frame) lastFrame = performance.now();
     const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    target = Math.max(0, Math.min(max, target + delta));
+    // Cap queued travel so sustained wheel input cannot rush past a section reveal.
+    const queuedDistance = innerHeight * .24;
+    const next = Math.max(scrollY - queuedDistance, Math.min(scrollY + queuedDistance, target + delta));
+    target = Math.round(Math.max(0, Math.min(max, next)));
     if (reduced) { scrollTo({top:target, behavior:"instant"}); written = scrollY; }
     else if (!frame) frame = requestAnimationFrame(step);
   }
@@ -51,7 +54,7 @@ export function pacePortfolioScroll(root, reduced) {
     const now=performance.now();
     const limit=Math.min(innerHeight*.176, Math.max(8, (now-lastInput)*1.45));
     lastInput=now;
-    advance(Math.sign(delta)*Math.min(Math.abs(delta),limit));
+    advance(Math.sign(delta)*Math.min(Math.abs(delta)*(home.matches(".folio") ? .72 : 1),limit));
   }
   if(reduced) return;
   home.addEventListener("wheel",wheel,{passive:false});

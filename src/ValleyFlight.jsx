@@ -62,14 +62,14 @@ export function ValleyHero({ reduced }) {
       <div className="valley-image" />{!reduced && <ValleyCamera progress={cameraProgress} />}
       <div className="valley-exposure" aria-hidden="true"/><div className="valley-night-air" aria-hidden="true"/><SceneSky/><div className="valley-cover" inert={phase !== 0}>
         <div className="valley-nav"><a href="#top">Sahil Sahu</a><a className="valley-pill" href={resume} download>Resume</a></div>
-        <span className="valley-role valley-pill"><i /><strong>Product designer</strong><span>B2B &amp; B2C SaaS, e-commerce and AI tools</span></span>
+        <span className="valley-role valley-pill"><i /><strong>Product designer and UX researcher</strong><span>B2B &amp; B2C SaaS, e-commerce and AI tools</span></span>
         
         <footer><div><a className="valley-pill" href="#featured">Explore work ↗</a><small>Based in India</small></div><a href="#about" aria-label="Scroll to introduction">↓</a></footer>
       </div>
       <div className="title-dock"><h1><small>Out of the</small>Ordinary</h1><p>I design the parts of software people never have to think about.</p></div>
       <div className="valley-intro" inert={phase !== 1}>
         <div><h2><RevealWords text="Between the tap and the doubt."/></h2>
-        <p><span>I’m Sahil, a product designer. I notice the second tap, the step someone retraces,</span> <span>the pause after pressing Save. I design the small responses that let people carry on with confidence.</span></p></div>
+        <p><span>I’m Sahil, a product designer and UX researcher. I notice the second tap, the step someone retraces,</span> <span>the pause after pressing Save. I design the small responses that let people carry on with confidence.</span></p></div>
       </div>
     </div><span id="about" tabIndex={-1} />
   </section>;

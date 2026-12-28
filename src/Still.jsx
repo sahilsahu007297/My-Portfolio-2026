@@ -1,6 +1,7 @@
 import { CaseStudyContent } from "./components/CaseStudyContent";
-import "./graphic-exhibit.css"
-import { whenNearby } from "./useUpcomingMedia"
+
+import {pacePortfolioScroll} from "./portfolioScroll"
+import Graphics from "./Graphics"
 import "./portfolio-refinements.css"
 import featuredStudies from "./data/featuredStudies.json";
 import CelestialChart from './CelestialChart';
@@ -9,12 +10,10 @@ import SkillFlight,{useProgress} from "./Flight";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { featured } from "./projects";
-import { graphicWorks } from "./components/graphicWorks";
-import { graphicThumbnail } from "./components/graphicImages";
 import { arrivalQuote, startArrival } from "./vivere";
 
 import WorkflowAnatomy from "./WorkflowAnatomy";
-import SceneHeading from "./SceneHeading";
+import SceneHeading,{formHeading,SceneSwitch} from "./SceneHeading";
 import { bindOpening } from "./openingMotion";
 import { PortfolioFooter } from "./PortfolioEnd";
 import ProjectShowcase from "./ProjectShowcase";
@@ -67,7 +66,7 @@ function Landscape({arrival}){
     <h1 aria-label="Further Still."><span className="vista-title">Fur<span className="vista-title-accent">ther</span> Still.</span></h1>
     <div className="vista-copy"><div><strong>I make complex ideas<br/>feel like second nature.</strong>
       <a href="#featured">Explore work ↘</a></div>
-      <div><b>Sahil Sahu</b>  /  Product Designer<p>I notice the second tap, the step someone retraces, the pause after pressing Save.</p></div>
+      <div><b>Sahil Sahu</b>  /  Product Designer & UX Researcher<p>I notice the second tap, the step someone retraces, the pause after pressing Save.</p></div>
     </div>
   </section>
 }
@@ -122,7 +121,6 @@ function WorkFlight(){
         <div className="work-plane-shadow"/>
         <img className="work-plane" src="/assets/work-plane.webp" alt=""/>
       </div>
-      <span className="work-method">I ask why. I test early. I build with you.</span>
       <div className="work-daylight" aria-hidden="true"/>
     </div>
   </div>;
@@ -136,19 +134,14 @@ function easeBetween(value,start,end){
 function WorkflowIntro(){
   const heading=useProgress((el,_,calm)=>{
     const entry=1-el.getBoundingClientRect().top/innerHeight;
-    el.style.setProperty("--heading-entry",calm?1:easeBetween(entry,.12,.86));
+    el.style.setProperty("--heading-exit",calm?0:easeBetween(entry,1.4,2.18));
+    formHeading(el,calm?1:easeBetween(entry,.62,1));
   });
   return <section className="process-intro" ref={heading}>
     <div className="process-intro-frame">
-      <SceneHeading className="process-title" lead="From insight" title="to liftoff.">
-        <svg className="process-heading-art" viewBox="0 0 220 128" aria-hidden="true" fill="none" stroke="currentColor">
-          <path pathLength="1" opacity=".35" d="M7 119h130M70 125 193 8"/>
-          <path pathLength="1" d="M9 108c57 0 89-21 103-43s38-37 86-55m-18-2 21 1-13 16"/>
-          <path pathLength="1" d="M89 90l8 10M113 64l12 6M147 35l8 12"/>
-          <circle cx="112" cy="65" r="4" fill="#22363b"/>
-        </svg>
-      </SceneHeading>
+      <SceneHeading className="process-title" lead="How I" title="design."/>
     </div>
+    <SceneSwitch/>
   </section>;
 }
 
@@ -178,7 +171,7 @@ function WorkStories(){
             </header>
             <div className="du-art">
               <div className="du-circle" aria-hidden="true"><CelestialChart/></div>
-              <figure className="du-phone"><img src="/dear-mobile.webp" fetchPriority="low" decoding="async" width="780" height="1688" alt="DearUniverse mobile homepage in Hindi" /></figure>
+              <figure className="du-phone"><img src="/dear-mobile-current.png" fetchPriority="low" decoding="async" width="780" height="1688" alt="DearUniverse mobile homepage with personalized birth chart report" /></figure>
             </div>
           </div>
         </div>
@@ -217,78 +210,6 @@ export function Project(){
     {study && <CaseStudyContent study={study}/>}
     <nav><Link to={"/#"+item.id}>← All projects</Link><Link to={"/projects/"+next.slug}>Next　{next.title} ↗</Link></nav>
   </main>
-}
-
-const posters=[33,5,70,18,38,7,34,56,40,62,12,36,22,65,35,43,6,41];
-function Graphics(){
-  const carousel=useRef(null);
-  useLayoutEffect(()=>{
-    const row=carousel.current;
-    const cards=[...row.children];
-    const motion=matchMedia("(prefers-reduced-motion: reduce)");
-    let frame=0,previous=0,position=2,visible=false;
-    const prepare=card=>{
-      if(!card.style.backgroundImage)card.style.backgroundImage="url("+card.dataset.art+")";
-    };
-    const stopWarming=whenNearby(row,()=>cards.slice(0,7).forEach(prepare));
-
-    function draw(now){
-      if(previous)position=(position+Math.min(now-previous,48)/6200)%cards.length;
-      previous=now;
-      cards.forEach((card,index)=>{
-        const offset=((index-position+cards.length*1.5)%cards.length)-cards.length/2;
-        const distance=Math.abs(offset);
-        card.style.setProperty("--offset",offset);
-        card.style.setProperty("--distance",Math.min(distance,3));
-        card.style.zIndex=String(10-Math.round(distance));
-        if(distance<5)prepare(card);
-        card.style.visibility=distance<4?"visible":"hidden";
-      });
-      frame=requestAnimationFrame(draw);
-    }
-
-    function update(){
-      cancelAnimationFrame(frame);
-      previous=0;
-      const moving=visible&&!motion.matches;
-      row.toggleAttribute("data-moving",moving);
-      if(moving)frame=requestAnimationFrame(draw);
-      else cards.forEach((card,index)=>{
-        card.style.visibility="";
-        card.style.setProperty("--offset",index-2);
-        card.style.setProperty("--distance",Math.abs(index-2));
-      });
-    }
-
-    const observer=new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting;
-      update();
-    });
-    observer.observe(row);
-    motion.addEventListener("change",update);
-    return ()=>{
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      stopWarming();
-      motion.removeEventListener("change",update);
-    };
-  },[]);
-  return <section id="graphic-design"><div className="exhibit">
-    <div className="exhibit-copy">
-      <h2>My graphic side.</h2>
-      <Link to="/graphic-design">Explore the gallery <span aria-hidden="true">↗</span></Link>
-    </div>
-    <div className="exhibit-stage">
-      <div className="arc" ref={carousel}>
-        {posters.map((number,index)=>{
-          const work=graphicWorks[number-1];
-          return <figure key={work.id} data-art={graphicThumbnail(work)} style={{"--offset":index-2,"--distance":Math.abs(index-2),}}>
-            <figcaption>{work.title}</figcaption>
-          </figure>;
-        })}
-      </div>
-    </div>
-  </div></section>
 }
 
 function Flight(){
@@ -331,6 +252,7 @@ function bindMotion(root){
   const clamp=x=>Math.min(1,Math.max(0,x));
   const services=root.querySelector(".portfolio-services[data-flyover]");
   const servicesAnchor=services?.querySelector("#services");
+  const stopPacing=pacePortfolioScroll(root,reduced());
   const opening=vista && bindOpening(root);
   const motion=matchMedia("(prefers-reduced-motion: no-preference)");
   let raf;
@@ -368,6 +290,7 @@ function bindMotion(root){
   addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);
   motion.addEventListener("change",schedule);
   return ()=>{
+    stopPacing?.();
     opening?.dispose();
     cancelAnimationFrame(raf);
     removeEventListener("scroll",schedule);

@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation } from "react-router";
+import NavigationCurtain from "./NavigationCurtain";
 import App, { Project, SectionPage } from "./Still";
 import { BeyondMark } from "./Beyond";
 const loadGallery = async () => ({ Component: (await import("./components/GraphicsGallery")).default });
@@ -15,6 +16,7 @@ function PortfolioLayout() {
   return (
     <>
       <Outlet />
+      <NavigationCurtain/>
 
       {(graphicGallery || pathname.startsWith("/case-studies/")) && <ThemeSwitch />}
       {(graphicGallery || pathname.startsWith("/case-studies/")) && <BeyondMark />}
